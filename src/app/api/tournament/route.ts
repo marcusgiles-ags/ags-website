@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   getSupabaseServerClient,
-  hashIp,
+  safeIpHash,
   CURRENT_POLICY_VERSION,
   type DbConsentLogInsert,
 } from '@/lib/supabase';
@@ -29,7 +29,8 @@ export async function POST(request: Request) {
     }
 
     const rawIp  = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-    const ipHash = hashIp(rawIp);
+    const ipHash = safeIpHash(rawIp);
+    const userAgent = (request.headers.get('user-agent') || '').slice(0, 500) || null;
 
     const db = getSupabaseServerClient();
 
@@ -58,21 +59,23 @@ export async function POST(request: Request) {
     try {
       const consentRows: DbConsentLogInsert[] = [
         {
-          email:          d.email,
-          consent_type:   'privacy',
+          email:          d.email.trim().slice(0, 254),
+          consent_type:   'privacy_policy',
           consent_given:  true,
           policy_version: CURRENT_POLICY_VERSION,
           ip_hash:        ipHash,
+          user_agent:     userAgent,
           source_form:    'tournament-signup',
         },
       ];
       if (d.marketing_consent) {
         consentRows.push({
-          email:          d.email,
+          email:          d.email.trim().slice(0, 254),
           consent_type:   'marketing',
           consent_given:  true,
           policy_version: CURRENT_POLICY_VERSION,
           ip_hash:        ipHash,
+          user_agent:     userAgent,
           source_form:    'tournament-signup',
         });
       }

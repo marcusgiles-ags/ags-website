@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   getSupabaseServerClient,
-  hashIp,
+  safeIpHash,
   CURRENT_POLICY_VERSION,
   type DbConsentLogInsert,
   type DbBehavioralEvtInsert,
@@ -37,7 +37,8 @@ export async function POST(req: Request) {
     }
 
     const rawIp  = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-    const ipHash = hashIp(rawIp);
+    const ipHash = safeIpHash(rawIp);
+    const userAgent = (req.headers.get('user-agent') || '').slice(0, 500) || null;
 
     const refCode = (d.referralCode || d.metadata?.ref || '').trim().toUpperCase();
     const utmSource = d.metadata?.utm_source?.trim() || d.metadata?.lead_source || null;
@@ -46,25 +47,28 @@ export async function POST(req: Request) {
     const firstLanding = d.metadata?.first_landing_page?.trim() || '';
     const sourceUrl = (d.metadata?.landing_page || firstLanding || '').slice(0, 500);
 
-    // ── 1. Insert guide download lead ──────────────────────────────
+    const guideMsgParts = [
+      refCode ? `[Partner Ref: ${refCode}] Portfolio Guide Download` : 'Portfolio Guide Download',
+      sourceUrl ? `[Source: ${sourceUrl}]` : null,
+    ].filter(Boolean);
+
+    // ── 1. Insert guide download lead (exact live Postgres schema) ──
     let db: ReturnType<typeof getSupabaseServerClient> | null = null;
     let leadId: number | null = null;
     let dbPersisted = false;
+    let dbErrorDetail = '';
     try {
       db = getSupabaseServerClient();
       const { data, error } = await db
         .from('web_inquiries')
         .insert({
-          name:              d.name,
-          email:             d.email,
-          destination:       d.region  || null,
-          source_url:        sourceUrl || null,
-          message:           refCode ? `[Partner Ref: ${refCode}] Portfolio Guide Download` : null,
-          inquiry_type:      'guide',
-          privacy_consent:   true,
-          marketing_consent: d.marketing_consent,
-          policy_version:    CURRENT_POLICY_VERSION,
-          ip_hash:           ipHash,
+          name:            d.name.trim().slice(0, 150),
+          email:           d.email.trim().slice(0, 254),
+          destination:     d.region ? d.region.trim().slice(0, 100) : null,
+          message:         guideMsgParts.join(' | '),
+          inquiry_type:    'guide',
+          privacy_consent: true,
+          ip_hash:         ipHash,
         })
         .select('id')
         .single();
@@ -72,7 +76,9 @@ export async function POST(req: Request) {
       if (error) throw error;
       leadId = data?.id ?? null;
       dbPersisted = leadId !== null;
-    } catch (dbErr) {
+    } catch (dbErr: unknown) {
+      const errObj = dbErr as { code?: string; message?: string };
+      dbErrorDetail = [errObj?.code, errObj?.message].filter(Boolean).join(': ') || String(dbErr);
       console.error('[guide-lead] CRITICAL Supabase insert failed:', dbErr);
     }
 
@@ -81,25 +87,30 @@ export async function POST(req: Request) {
       if (db) {
         const consentRows: DbConsentLogInsert[] = [
           {
-            email:          d.email,
-            consent_type:   'privacy',
+            lead_id:        leadId,
+            email:          d.email.trim().slice(0, 254),
+            consent_type:   'privacy_policy',
             consent_given:  true,
             policy_version: CURRENT_POLICY_VERSION,
             ip_hash:        ipHash,
+            user_agent:     userAgent,
             source_form:    'guide-download',
           },
         ];
         if (d.marketing_consent) {
           consentRows.push({
-            email:          d.email,
+            lead_id:        leadId,
+            email:          d.email.trim().slice(0, 254),
             consent_type:   'marketing',
             consent_given:  true,
             policy_version: CURRENT_POLICY_VERSION,
             ip_hash:        ipHash,
+            user_agent:     userAgent,
             source_form:    'guide-download',
           });
         }
-        await db.from('consent_logs').insert(consentRows);
+        const { error: consentErr } = await db.from('consent_logs').insert(consentRows);
+        if (consentErr) console.warn('[guide-lead] Consent log insert error:', consentErr);
       }
     } catch (consentErr) {
       console.warn('[guide-lead] Consent log failed:', consentErr);
@@ -109,17 +120,18 @@ export async function POST(req: Request) {
     try {
       if (db) {
         const evtRow: DbBehavioralEvtInsert = {
-          session_id:   ipHash ?? 'anon',
+          session_id:   ipHash,
           event_type:   'guide_download',
           entity_type:  'general',
-          entity_slug:  refCode ? `ags-guide-2026:${refCode.toLowerCase()}` : 'ags-guide-2026',
+          entity_slug:  (refCode ? `ags-guide-2026:${refCode.toLowerCase()}` : 'ags-guide-2026').slice(0, 200),
           lead_id:      leadId,
-          utm_source:   utmSource,
-          utm_medium:   utmMedium,
-          utm_campaign: utmCampaign,
-          referrer:     firstLanding || sourceUrl || null,
+          utm_source:   utmSource ? utmSource.slice(0, 100) : null,
+          utm_medium:   utmMedium ? utmMedium.slice(0, 100) : null,
+          utm_campaign: utmCampaign ? utmCampaign.slice(0, 100) : null,
+          referrer:     (firstLanding || sourceUrl || '').slice(0, 500) || null,
         };
-        await db.from('behavioral_events').insert(evtRow);
+        const { error: evtErr } = await db.from('behavioral_events').insert(evtRow);
+        if (evtErr) console.warn('[guide-lead] Behavioral event insert error:', evtErr);
       }
     } catch { /* non-critical */ }
 
@@ -137,7 +149,7 @@ export async function POST(req: Request) {
         'Marketing':          d.marketing_consent ? '✅ Opted In' : 'No',
         'Time':               new Date().toISOString(),
         'Lead ID':            String(leadId ?? 'DB_OFFLINE'),
-        'DB Persisted':       dbPersisted ? 'Yes' : 'NO — CHECK SUPABASE',
+        'DB Persisted':       dbPersisted ? 'Yes' : `NO — CHECK SUPABASE (${dbErrorDetail || 'unknown error'})`,
       });
       const subjectSuffix = refCode ? ` [Ref: ${refCode}]` : '';
       await sendDualNotification(`📥 New AGS Guide Download — Lead Captured${subjectSuffix}`, html);

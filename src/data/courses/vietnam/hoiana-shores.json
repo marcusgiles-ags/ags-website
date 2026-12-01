@@ -115,6 +115,59 @@
     "href": "/destinations/vietnam/unfiltered-hoiana-shores-vs-ba-na-hills/",
     "label": "Head-to-Head Comparison: Hoiana Shores vs. Ba Na Hills (2026/27)"
   },
+  "decisionTables": {
+    "costHeading": "Hoiana Shores Golf Club 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Quoted in USD (international benchmark) with approximate AUD conversions for Australian touring groups. Covers championship green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers (excludes customary $20–$25 USD / approx. ~$31–$38 AUD post-round cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$195 – $285 USD pp",
+        "roundBandAudNote": "(approx. ~$300 – $440 AUD)",
+        "stayPlayUsd": "From $1,650 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,540 AUD twin-share)",
+        "includedHighlights": "4 Central Coast rounds (anchored by Hoiana Shores), 6 nights Hoi An 5-star resort or beachfront villa, luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$185 – $270 USD pp",
+        "roundBandAudNote": "(approx. ~$285 – $415 AUD)",
+        "stayPlayUsd": "From $1,550 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,390 AUD twin-share)",
+        "includedHighlights": "Priority 07:30–08:15 AM consecutive links tee times, shared private touring vehicle savings (-6% pp), pre-briefed senior caddies"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$175 – $255 USD pp",
+        "roundBandAudNote": "(approx. ~$270 – $395 AUD)",
+        "stayPlayUsd": "From $1,485 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,290 AUD twin-share)",
+        "includedHighlights": "Three consecutive morning tee times, optional 36-hole replay scheduling, clubhouse dining & full touring logistics (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "Hoiana Shores Links Playability & Coastal Wind Strategy",
+    "playabilityRows": [
+      {
+        "factor": "Best Tee-Time Window",
+        "recommendation": "07:30 AM – 08:30 AM Morning Start",
+        "tacticalNote": "East Sea breezes build steadily after 11:30 AM. Early starts deliver glass-smooth greens before holes 14–18 turn into an 18–22 knot shoreline test."
+      },
+      {
+        "factor": "Tee Box & Handicap Fit",
+        "recommendation": "Blue (6,554 yds) or White (~6,000 yds)",
+        "tacticalNote": "Wide, forgiving Zeon Zoysia links corridors with zero forced jungle carries—playable for all handicaps provided you keep approaches low under the wind."
+      },
+      {
+        "factor": "Green Speed & Caddie Value",
+        "recommendation": "Lean on caddie bump-and-run reads",
+        "tacticalNote": "Firm, tightly mown TifEagle surrounds reward putting from off the green rather than high flop shots into ocean gusts."
+      },
+      {
+        "factor": "Transfer & Circuit Pairing",
+        "recommendation": "15–20 min Hoi An / 45 min Da Nang Airport",
+        "tacticalNote": "Play Hoiana Shores on Day 1 and Day 6 of your Central Coast itinerary, paired inland with Ba Na Hills and Montgomerie Links."
+      }
+    ]
+  },
   "scorecard": {
     "itemName": "Hoiana Shores Golf Club",
     "itemImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/hoiana-shores/hoiana-shores-golf-club-dunes-hoi-an-4.webp",

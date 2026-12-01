@@ -53,11 +53,20 @@ export default function InlineFastInquiry({
       if (raw) telemetryProfile = JSON.parse(raw);
     } catch { /* silent */ }
 
-    const isEmail = contact.includes("@");
+    const trimmedContact = contact.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
+    const digitsOnly = trimmedContact.replace(/[^0-9]/g, "");
+    if (!isEmail && digitsOnly.length < 6) {
+      setErrorMsg("Please enter a valid email address or WhatsApp/phone number (at least 6 digits).");
+      setIsSubmitting(false);
+      return;
+    }
+
     const payload = {
-      name,
-      email: isEmail ? contact : `${contact.replace(/[^0-9]/g, "")}@whatsapp-lead.ags`,
-      phone: !isEmail ? contact : "",
+      name: name.trim(),
+      email: isEmail ? trimmedContact : `${digitsOnly}@whatsapp-lead.ags`,
+      phonePrefix: isEmail ? "+61" : "",
+      phone: !isEmail ? trimmedContact : "",
       destination,
       groupSize,
       travelMonth,
@@ -80,7 +89,7 @@ export default function InlineFastInquiry({
     };
 
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("/api/leads/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -122,6 +131,7 @@ export default function InlineFastInquiry({
     <section
       id="fast-inquiry"
       style={{
+        scrollMarginTop: "6.5rem",
         margin: "4rem 0",
         padding: "3rem 2rem",
         backgroundColor: "rgba(5, 11, 26, 0.85)",

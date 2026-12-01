@@ -177,11 +177,31 @@ export default function Courses() {
                         <Link href="/blog/caddie-culture-southeast-asia/" style={{ textDecoration: 'none' }} className="hover-gold">
                             <div style={{ backgroundColor: 'rgba(5, 11, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.25)', borderRadius: '8px', padding: '1.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                                 <div>
-                                    <span style={{ color: '#D4AF37', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600 }}>Course Etiquette & Protocol</span>
-                                    <h3 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: '1.25rem', color: '#F8FAFC', margin: '0.5rem 0' }}>Southeast Asia Caddie Culture</h3>
-                                    <p style={{ color: 'rgba(248, 250, 252, 0.65)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>Everything you need to know about tipping etiquette, green-reading, and course communication.</p>
+                                    <span style={{ color: '#D4AF37', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600 }}>Course Etiquette &amp; Protocol</span>
+                                    <h3 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: '1.25rem', color: '#F8FAFC', margin: '0.5rem 0' }}>2026 Asia Caddie Tipping &amp; Etiquette</h3>
+                                    <p style={{ color: 'rgba(248, 250, 252, 0.65)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>Everything you need to know about tipping etiquette, local cash protocols, and course communication.</p>
                                 </div>
                                 <span style={{ color: '#D4AF37', fontSize: '0.85rem', fontWeight: 600, marginTop: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>Read Guide &rarr;</span>
+                            </div>
+                        </Link>
+                        <Link href="/blog/top-10-golf-courses-vietnam-2026/" style={{ textDecoration: 'none' }} className="hover-gold">
+                            <div style={{ backgroundColor: 'rgba(5, 11, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.25)', borderRadius: '8px', padding: '1.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                                <div>
+                                    <span style={{ color: '#D4AF37', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600 }}>2026/27 Vietnam Rankings</span>
+                                    <h3 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: '1.25rem', color: '#F8FAFC', margin: '0.5rem 0' }}>Top 10 Golf Courses in Vietnam</h3>
+                                    <p style={{ color: 'rgba(248, 250, 252, 0.65)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>Marcus Giles&apos;s verified rankings, architects, green-fee bands, and 4/8/12-golfer trip cost math.</p>
+                                </div>
+                                <span style={{ color: '#D4AF37', fontSize: '0.85rem', fontWeight: 600, marginTop: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>View Rankings &rarr;</span>
+                            </div>
+                        </Link>
+                        <Link href="/blog/top-10-golf-courses-thailand-2026/" style={{ textDecoration: 'none' }} className="hover-gold">
+                            <div style={{ backgroundColor: 'rgba(5, 11, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.25)', borderRadius: '8px', padding: '1.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                                <div>
+                                    <span style={{ color: '#D4AF37', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600 }}>2026/27 Thailand Rankings</span>
+                                    <h3 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: '1.25rem', color: '#F8FAFC', margin: '0.5rem 0' }}>Top 10 Golf Courses in Thailand</h3>
+                                    <p style={{ color: 'rgba(248, 250, 252, 0.65)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>Compare Bangkok, Hua Hin, Pattaya, Phuket, and Chiang Mai&apos;s top tracks with USD/AUD group pricing.</p>
+                                </div>
+                                <span style={{ color: '#D4AF37', fontSize: '0.85rem', fontWeight: 600, marginTop: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>View Rankings &rarr;</span>
                             </div>
                         </Link>
                     </div>

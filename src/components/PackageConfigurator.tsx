@@ -69,7 +69,7 @@ export default function PackageConfigurator({
   );
 
   const [selectedDuration, setSelectedDuration] = useState<string>('mid');
-  const [currency, setCurrency] = useState<'AUD' | 'USD'>('AUD');
+  const [currency, setCurrency] = useState<'USD' | 'AUD'>('USD');
 
   const activeGroup = GROUP_OPTIONS.find(g => g.id === selectedGroup) || GROUP_OPTIONS[0];
   const activeDuration = durationOptions.find(d => d.id === selectedDuration) || durationOptions[1];
@@ -89,7 +89,8 @@ export default function PackageConfigurator({
   });
 
   return (
-    <div style={{
+    <div id="configure-trip" style={{
+      scrollMarginTop: '6.5rem',
       backgroundColor: '#020617',
       border: '1px solid rgba(212, 175, 55, 0.3)',
       borderRadius: '8px',
@@ -107,25 +108,8 @@ export default function PackageConfigurator({
           </h2>
         </div>
         
-        {/* Currency Switcher */}
+        {/* Currency Switcher (USD International Standard Primary) */}
         <div style={{ display: 'inline-flex', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '4px', padding: '0.25rem', border: '1px solid rgba(212,175,55,0.2)' }}>
-          <button
-            type="button"
-            onClick={() => setCurrency('AUD')}
-            style={{
-              padding: '0.35rem 0.85rem',
-              borderRadius: '3px',
-              border: 'none',
-              backgroundColor: currency === 'AUD' ? '#D4AF37' : 'transparent',
-              color: currency === 'AUD' ? '#050B1A' : 'rgba(248,250,252,0.7)',
-              fontWeight: 600,
-              fontSize: '0.8rem',
-              cursor: 'pointer',
-              transition: 'all 0.2s'
-            }}
-          >
-            AUD ($)
-          </button>
           <button
             type="button"
             onClick={() => setCurrency('USD')}
@@ -142,6 +126,23 @@ export default function PackageConfigurator({
             }}
           >
             USD ($)
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrency('AUD')}
+            style={{
+              padding: '0.35rem 0.85rem',
+              borderRadius: '3px',
+              border: 'none',
+              backgroundColor: currency === 'AUD' ? '#D4AF37' : 'transparent',
+              color: currency === 'AUD' ? '#050B1A' : 'rgba(248,250,252,0.7)',
+              fontWeight: 600,
+              fontSize: '0.8rem',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            AUD ($)
           </button>
         </div>
       </div>
@@ -277,12 +278,12 @@ export default function PackageConfigurator({
           <div style={{ fontSize: '0.85rem', color: 'rgba(248,250,252,0.6)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Tailored Configuration ({activeGroup.label} &bull; {activeDuration.label})
           </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', marginTop: '0.25rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.6rem', marginTop: '0.25rem' }}>
             <span style={{ fontSize: '2.2rem', fontWeight: 300, color: '#F8FAFC' }}>
-              {currency === 'AUD' ? `~$${calculatedAud.toLocaleString()} AUD` : `$${calculatedUsd.toLocaleString()} USD`}
+              {currency === 'USD' ? `$${calculatedUsd.toLocaleString()} USD` : `~$${calculatedAud.toLocaleString()} AUD`}
             </span>
-            <span style={{ fontSize: '1rem', color: '#D4AF37', fontWeight: 500 }}>
-              {currency === 'AUD' ? `($${calculatedUsd.toLocaleString()} USD)` : `(~$${calculatedAud.toLocaleString()} AUD)`}
+            <span style={{ fontSize: '0.95rem', color: '#D4AF37', fontWeight: 500 }}>
+              {currency === 'USD' ? `(approx. ~$${calculatedAud.toLocaleString()} AUD)` : `($${calculatedUsd.toLocaleString()} USD)`}
             </span>
             <span style={{ fontSize: '0.85rem', color: 'rgba(248,250,252,0.5)' }}>/ golfer</span>
           </div>

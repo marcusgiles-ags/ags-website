@@ -124,8 +124,10 @@ export default function ThailandCourses() {
                         <h2 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: '#F8FAFC', margin: '0.5rem 0 1rem' }}>
                             Thailand Courses
                         </h2>
-                        <p style={{ color: 'rgba(248,250,252,0.7)', fontSize: '1.05rem', maxWidth: '750px', margin: '0 auto', lineHeight: 1.7 }}>
-                            With over 300 courses and three decades of international tournament pedigree, Thailand represents Southeast Asia's most mature golf destination. The Kingdom combines championship designs by Schmidt-Curley, Jack Nicklaus, and Pete Dye with world-renowned private caddie hospitality and pristine clubhouse standards.
+                        <p style={{ color: 'rgba(248,250,252,0.75)', fontSize: '1.05rem', maxWidth: '780px', margin: '0 auto', lineHeight: 1.7 }}>
+                            With over 300 courses and three decades of international tournament pedigree, Thailand represents Southeast Asia&apos;s most mature golf destination. Compare our insider verdicts, USD/AUD group budgets, and playability notes in our{' '}
+                            <Link href="/blog/top-10-golf-courses-thailand-2026/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Top 10 Golf Courses in Thailand (2026/27 Ranking)</Link>, or check seasonal green-fee savings in our{' '}
+                            <Link href="/blog/best-time-to-golf-in-thailand/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Best Time to Golf in Thailand Chart</Link>.
                         </p>
                     </div>
 

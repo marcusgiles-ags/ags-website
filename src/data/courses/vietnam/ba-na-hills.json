@@ -115,6 +115,59 @@
     "href": "/destinations/vietnam/unfiltered-hoiana-shores-vs-ba-na-hills/",
     "label": "Head-to-Head Comparison: Hoiana Shores vs. Ba Na Hills Night Golf"
   },
+  "decisionTables": {
+    "costHeading": "Ba Na Hills Golf Club 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Standard rates are quoted in USD (international golf travel benchmark) with approximate AUD conversions for Australian groups. Pricing includes 18-hole green fee, mandatory 1-on-1 caddie fee, shared cart, floodlight twilight allocation where scheduled, and luxury private touring vehicles (excludes customary $20–$25 USD / approx. ~$31–$38 AUD cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$165 – $225 USD pp",
+        "roundBandAudNote": "(approx. ~$255 – $345 AUD)",
+        "stayPlayUsd": "From $1,550 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,390 AUD twin-share)",
+        "includedHighlights": "4 Central Coast rounds (incl. Ba Na Hills twilight), 6 nights 5-star Da Nang/Hoi An stay, dedicated luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$155 – $210 USD pp",
+        "roundBandAudNote": "(approx. ~$240 – $325 AUD)",
+        "stayPlayUsd": "From $1,460 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,250 AUD twin-share)",
+        "includedHighlights": "Back-to-back twilight tee times, shared private touring vehicle savings (-6% pp), private villa or 5-star resort block"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$150 – $200 USD pp",
+        "roundBandAudNote": "(approx. ~$230 – $310 AUD)",
+        "stayPlayUsd": "From $1,395 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,150 AUD twin-share)",
+        "includedHighlights": "Three consecutive tee slots, on-course scoring/prizes coordination, full luxury private touring fleet & airport VIP baggage handling (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "Ba Na Hills Playability, Night Golf & Tee-Time Strategy",
+    "playabilityRows": [
+      {
+        "factor": "Best Tee-Time Slot",
+        "recommendation": "2:15 PM – 2:45 PM Twilight-to-Floodlit",
+        "tacticalNote": "Play Luke Donald's forested front nine in natural mountain light, then watch the full 18-hole LED floodlights ignite over the water-laced back nine."
+      },
+      {
+        "factor": "Tee Box & Handicap Fit",
+        "recommendation": "Blue (6,609 yds) or White (6,022 yds)",
+        "tacticalNote": "Ignore the 7,858-yard Black tips. Blue and White tees showcase the dramatic downhill par 3s and risk-reward doglegs for 8–24 handicaps."
+      },
+      {
+        "factor": "Microclimate & Wind",
+        "recommendation": "5–8°C cooler than Da Nang coast",
+        "tacticalNote": "Sheltered Truong Son foothill valleys remove coastal gale stress—ideal midday/afternoon anchor round during warm May–August months."
+      },
+      {
+        "factor": "Transfer & Circuit Pairing",
+        "recommendation": "30–35 min Da Nang / 50 min Hoi An",
+        "tacticalNote": "Pair with coastal links Hoiana Shores and BRG Da Nang (Norman) so your group experiences contrasting mountain valley and seaside duneland."
+      }
+    ]
+  },
   "scorecard": {
     "itemName": "Ba Na Hills Golf Club",
     "itemImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-da-nang-vietnam-1.webp",

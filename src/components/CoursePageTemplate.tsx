@@ -36,7 +36,7 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
       <Navbar />
 
       {/* Heritage Hero */}
-      <header className="hero" style={{ minHeight: "85vh" }}>
+      <header className="hero" style={{ minHeight: "66vh", paddingTop: "6.5rem", paddingBottom: "3.5rem" }}>
         <div
           style={{
             position: "absolute",
@@ -55,18 +55,18 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
             className="badge"
             style={{
               display: "inline-block",
-              padding: "0.5rem 1rem",
+              padding: "0.45rem 1rem",
               border: "1px solid var(--color-gold)",
               color: "var(--color-gold)",
               fontSize: "0.75rem",
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              marginBottom: "1.5rem",
+              marginBottom: "1.15rem",
             }}
           >
             {course.hero.badge}
           </div>
-          <h1 style={{ marginBottom: "1rem", fontSize: "clamp(3rem, 6vw, 5.5rem)" }}>
+          <h1 style={{ marginBottom: "0.9rem", fontSize: "clamp(2.6rem, 5.5vw, 4.75rem)" }}>
             {course.hero.h1Line1}
             {course.hero.h1Gold ? (
               <>
@@ -77,13 +77,79 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
           </h1>
           {course.hero.quote ? (
             <p
-              style={{ fontSize: "1.25rem", maxWidth: "700px", fontStyle: "italic", color: "#ccc" }}
+              style={{ fontSize: "1.15rem", maxWidth: "700px", fontStyle: "italic", color: "#ddd", marginBottom: "1.4rem" }}
               itemProp="description"
               id="exec-summary"
             >
               {course.hero.quote}
             </p>
           ) : null}
+
+          {/* Above-the-Fold Quick Spec & Trust Strip */}
+          <div
+            style={{
+              display: "inline-flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "0.5rem 1rem",
+              padding: "0.6rem 1.1rem",
+              marginBottom: "1.5rem",
+              borderRadius: "6px",
+              backgroundColor: "rgba(2, 6, 23, 0.78)",
+              border: "1px solid rgba(212, 175, 55, 0.38)",
+              backdropFilter: "blur(8px)",
+              fontSize: "0.84rem",
+              color: "#F8FAFC",
+            }}
+          >
+            <span><strong style={{ color: "#D4AF37" }}>Par {course.schema.par}</strong> &bull; {course.schema.courseLength.toLocaleString()} yds</span>
+            <span style={{ color: "rgba(248,250,252,0.4)" }}>|</span>
+            <span>Designer: <strong style={{ color: "#F8FAFC" }}>{course.schema.designer}</strong></span>
+            <span style={{ color: "rgba(248,250,252,0.4)" }}>|</span>
+            <span style={{ color: "#D4AF37", fontWeight: 600 }}>{inspectionBadge}</span>
+          </div>
+
+          {/* Dual Above-the-Fold CTAs */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", alignItems: "center" }}>
+            <a
+              href="#fast-inquiry"
+              style={{
+                display: "inline-block",
+                padding: "0.9rem 1.85rem",
+                backgroundColor: "#D4AF37",
+                color: "#020617",
+                fontWeight: 700,
+                fontSize: "0.84rem",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                borderRadius: "4px",
+                textDecoration: "none",
+                boxShadow: "0 4px 14px rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              Check 2026/27 Tee Times &amp; Pricing &darr;
+            </a>
+            <Link
+              href={`/quote/?title=${encodeURIComponent(course.schema.name)}&destination=${encodeURIComponent(course.countryName)}`}
+              rel="nofollow"
+              style={{
+                display: "inline-block",
+                padding: "0.9rem 1.65rem",
+                backgroundColor: "rgba(2, 6, 23, 0.75)",
+                color: "#F8FAFC",
+                fontWeight: 600,
+                fontSize: "0.84rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                borderRadius: "4px",
+                border: "1px solid rgba(212, 175, 55, 0.6)",
+                textDecoration: "none",
+                backdropFilter: "blur(6px)",
+              }}
+            >
+              Build Custom Tour Quote &rarr;
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -163,6 +229,116 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
           </div>
         </div>
       </section>
+
+      {/* Decision-Grade Group Cost (USD + Approx. AUD) & Playability Matrices */}
+      {course.decisionTables && (
+        <section
+          className="section"
+          style={{
+            paddingTop: "1rem",
+            paddingBottom: "3.5rem",
+            borderTop: "1px solid rgba(212, 175, 55, 0.12)",
+          }}
+        >
+          <div className="container" style={{ maxWidth: "1060px", margin: "0 auto" }}>
+            <div style={{ marginBottom: "2.5rem" }}>
+              <span
+                style={{
+                  color: "#D4AF37",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  fontWeight: 700,
+                  display: "block",
+                  marginBottom: "0.5rem",
+                }}
+              >
+                2026/27 Group Planning &amp; Cost Benchmarks
+              </span>
+              <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.35rem)", marginBottom: "0.75rem", color: "#F8FAFC" }}>
+                {course.decisionTables.costHeading}
+              </h2>
+              <p style={{ color: "rgba(248, 250, 252, 0.78)", fontSize: "1rem", lineHeight: 1.7, maxWidth: "820px", marginBottom: "1.5rem" }}>
+                {course.decisionTables.costIntro}
+              </p>
+              <div style={{ overflowX: "auto", borderRadius: "8px", border: "1px solid rgba(212, 175, 55, 0.25)", backgroundColor: "rgba(5, 11, 26, 0.75)" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.94rem", textAlign: "left" }}>
+                  <thead>
+                    <tr style={{ backgroundColor: "rgba(212, 175, 55, 0.1)", color: "#D4AF37" }}>
+                      <th style={{ padding: "0.9rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.25)" }}>Group Size</th>
+                      <th style={{ padding: "0.9rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.25)" }}>All-In 18-Hole Round (USD / Approx. AUD)</th>
+                      <th style={{ padding: "0.9rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.25)" }}>7-Day / 4-Round Tour Band pp</th>
+                      <th style={{ padding: "0.9rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.25)" }}>Included AGS Logistics</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {course.decisionTables.costRows.map((row, idx) => (
+                      <tr
+                        key={row.groupSize}
+                        style={{
+                          borderBottom: "1px solid rgba(248, 250, 252, 0.08)",
+                          backgroundColor: idx % 2 === 1 ? "rgba(248, 250, 252, 0.02)" : "transparent",
+                        }}
+                      >
+                        <td style={{ padding: "0.9rem 1rem", fontWeight: 700, color: "#F8FAFC", whiteSpace: "nowrap" }}>
+                          {row.groupSize}
+                        </td>
+                        <td style={{ padding: "0.9rem 1rem", color: "#F8FAFC" }}>
+                          <div style={{ fontWeight: 700, color: "#D4AF37" }}>{row.roundBandUsd}</div>
+                          <div style={{ fontSize: "0.8rem", color: "rgba(248, 250, 252, 0.65)", marginTop: "0.15rem" }}>
+                            {row.roundBandAudNote}
+                          </div>
+                        </td>
+                        <td style={{ padding: "0.9rem 1rem", color: "#F8FAFC" }}>
+                          <div style={{ fontWeight: 700 }}>{row.stayPlayUsd}</div>
+                          <div style={{ fontSize: "0.8rem", color: "rgba(248, 250, 252, 0.65)", marginTop: "0.15rem" }}>
+                            {row.stayPlayAudNote}
+                          </div>
+                        </td>
+                        <td style={{ padding: "0.9rem 1rem", color: "rgba(248, 250, 252, 0.82)", lineHeight: 1.55 }}>
+                          {row.includedHighlights}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ fontFamily: "var(--font-primary-serif)", fontSize: "clamp(1.45rem, 2.5vw, 1.85rem)", color: "#D4AF37", marginBottom: "1rem" }}>
+                {course.decisionTables.playabilityHeading}
+              </h3>
+              <div style={{ overflowX: "auto", borderRadius: "8px", border: "1px solid rgba(212, 175, 55, 0.2)", backgroundColor: "rgba(5, 11, 26, 0.65)" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.93rem", textAlign: "left" }}>
+                  <thead>
+                    <tr style={{ backgroundColor: "rgba(212, 175, 55, 0.08)", color: "#D4AF37" }}>
+                      <th style={{ padding: "0.85rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.22)", width: "22%" }}>Planning Factor</th>
+                      <th style={{ padding: "0.85rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.22)", width: "30%" }}>Marcus Giles Recommendation</th>
+                      <th style={{ padding: "0.85rem 1rem", borderBottom: "1px solid rgba(212, 175, 55, 0.22)" }}>On-Course Tactical Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {course.decisionTables.playabilityRows.map((row, idx) => (
+                      <tr
+                        key={row.factor}
+                        style={{
+                          borderBottom: "1px solid rgba(248, 250, 252, 0.08)",
+                          backgroundColor: idx % 2 === 1 ? "rgba(248, 250, 252, 0.02)" : "transparent",
+                        }}
+                      >
+                        <td style={{ padding: "0.85rem 1rem", fontWeight: 600, color: "#F8FAFC" }}>{row.factor}</td>
+                        <td style={{ padding: "0.85rem 1rem", fontWeight: 600, color: "#D4AF37" }}>{row.recommendation}</td>
+                        <td style={{ padding: "0.85rem 1rem", color: "rgba(248, 250, 252, 0.82)", lineHeight: 1.55 }}>{row.tacticalNote}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Direct Course Concierge & Fast Enquiry (T8 Conversion Lift) */}
       <section

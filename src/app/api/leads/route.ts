@@ -2,7 +2,10 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   getSupabaseServerClient,
-  hashIp,
+  safeIpHash,
+  parseGroupSizeInt,
+  parseTravelDateIso,
+  toIsoCountryCode,
   CURRENT_POLICY_VERSION,
   type DbConsentLogInsert,
   type DbBehavioralEvtInsert,
@@ -51,8 +54,10 @@ export async function POST(request: Request) {
     }
 
     const rawIp  = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-    const ipHash = hashIp(rawIp);
-    const phone      = `${d.phonePrefix} ${d.phone}`.trim();
+    const ipHash = safeIpHash(rawIp);
+    const userAgent = (request.headers.get('user-agent') || '').slice(0, 500) || null;
+    const trimmedPhone = (d.phone || '').trim();
+    const phone = trimmedPhone ? `${d.phonePrefix} ${trimmedPhone}`.trim() : '';
     const travelDate = `${d.travelMonth || ''} ${d.travelYear || ''}`.trim();
 
     const refCode = (d.referralCode || d.metadata?.ref || '').trim().toUpperCase();
@@ -90,45 +95,44 @@ export async function POST(request: Request) {
           ? `${Math.floor(sessionSeconds / 60)}m ${sessionSeconds % 60}s`
           : `${sessionSeconds}s`
         : '—';
-    const telemetryJson =
-      pagesVisited.length > 0 || articlesRead.length > 0 || sessionSeconds !== null
-        ? {
-            pagesVisited,
-            articlesRead,
-            sessionSeconds,
-          }
-        : null;
 
     const isB2BTradeHold =
       Boolean(taggedMessage && taggedMessage.includes('[B2B WHOLESALE HOLD REQUEST]')) ||
       Boolean(d.metadata?.package_title && d.metadata.package_title.startsWith('[B2B]'));
 
-    // ── 1. Insert lead into web_inquiries ─────────────────────────
+    // Preserve rich context (source URL, travel window, journey) inside message text
+    const contextNotes = [
+      travelDate ? `Travel Window: ${travelDate}` : null,
+      d.handicap ? `Handicap: ${d.handicap}` : null,
+      sourceUrl ? `Source: ${sourceUrl}` : null,
+      pagesVisited.length > 0 ? `Journey (${formattedDuration}): ${pagesVisited.join(' -> ')}` : null,
+    ].filter(Boolean);
+    const dbMessage = [taggedMessage, contextNotes.length > 0 ? `[Meta] ${contextNotes.join(' | ')}` : null]
+      .filter(Boolean)
+      .join('\n') || null;
+
+    // ── 1. Insert lead into web_inquiries (exact live Postgres schema) ──
     let db: ReturnType<typeof getSupabaseServerClient> | null = null;
     let leadId: number | null = null;
     let dbPersisted = false;
+    let dbErrorDetail = '';
     try {
       db = getSupabaseServerClient();
       const { data, error } = await db
         .from('web_inquiries')
         .insert({
-          name:               d.name,
-          email:              d.email,
-          phone:              phone,
-          nationality:        d.nationality   || null,
-          message:            taggedMessage,
-          source_url:         sourceUrl       || null,
-          destination:        d.destination   || null,
-          group_size:         d.groupSize     || null,
-          group_dynamics:     telemetryJson,
-          travel_date:        travelDate      || null,
-          hotel_tier:         d.hotelTier     || null,
-          handicap:           d.handicap      || null,
-          inquiry_type:       'quote',
-          privacy_consent:    true,
-          marketing_consent:  d.marketing_consent,
-          policy_version:     CURRENT_POLICY_VERSION,
-          ip_hash:            ipHash,
+          name:            d.name.trim().slice(0, 150),
+          email:           d.email.trim().slice(0, 254),
+          phone:           phone ? phone.slice(0, 30) : null,
+          nationality:     toIsoCountryCode(d.nationality),
+          destination:     d.destination ? d.destination.trim().slice(0, 100) : null,
+          group_size:      parseGroupSizeInt(d.groupSize, 4),
+          travel_date:     parseTravelDateIso(d.travelMonth, d.travelYear),
+          hotel_tier:      d.hotelTier ? d.hotelTier.trim().slice(0, 50) : null,
+          message:         dbMessage,
+          inquiry_type:    'quote',
+          privacy_consent: true,
+          ip_hash:         ipHash,
         })
         .select('id')
         .single();
@@ -136,34 +140,42 @@ export async function POST(request: Request) {
       if (error) throw error;
       leadId = data?.id ?? null;
       dbPersisted = leadId !== null;
-    } catch (dbErr) {
+    } catch (dbErr: unknown) {
+      const errObj = dbErr as { code?: string; message?: string };
+      dbErrorDetail = [errObj?.code, errObj?.message].filter(Boolean).join(': ') || String(dbErr);
       console.error('[leads] CRITICAL Supabase insert failed:', dbErr);
     }
 
-    // ── 2. Log consent ─────────────────────────────────────────────
+    // ── 2. Log consent (live CHECK allows 'privacy_policy' | 'marketing') ──
     try {
       if (db) {
+        const sourceForm = isB2BTradeHold ? 'trade-hold-form' : 'quote-form';
         const consentRows: DbConsentLogInsert[] = [
           {
-            email:          d.email,
-            consent_type:   'privacy',
+            lead_id:        leadId,
+            email:          d.email.trim().slice(0, 254),
+            consent_type:   'privacy_policy',
             consent_given:  true,
             policy_version: CURRENT_POLICY_VERSION,
             ip_hash:        ipHash,
-            source_form:    'quote-form',
+            user_agent:     userAgent,
+            source_form:    sourceForm,
           },
         ];
         if (d.marketing_consent) {
           consentRows.push({
-            email:          d.email,
+            lead_id:        leadId,
+            email:          d.email.trim().slice(0, 254),
             consent_type:   'marketing',
             consent_given:  true,
             policy_version: CURRENT_POLICY_VERSION,
             ip_hash:        ipHash,
-            source_form:    'quote-form',
+            user_agent:     userAgent,
+            source_form:    sourceForm,
           });
         }
-        await db.from('consent_logs').insert(consentRows);
+        const { error: consentErr } = await db.from('consent_logs').insert(consentRows);
+        if (consentErr) console.warn('[leads] Consent log insert error:', consentErr);
       }
     } catch (consentErr) {
       console.warn('[leads] Consent log failed:', consentErr);
@@ -173,17 +185,19 @@ export async function POST(request: Request) {
     try {
       if (db && leadId) {
         const evtRow: DbBehavioralEvtInsert = {
-          session_id:   ipHash ?? 'anon',
-          event_type:   'form_start',
-          entity_type:  'general',
-          entity_slug:  refCode ? `quote-form:${refCode.toLowerCase()}` : 'quote-form',
-          lead_id:      leadId,
-          utm_source:   utmSource,
-          utm_medium:   utmMedium,
-          utm_campaign: utmCampaign,
-          referrer:     firstLanding || sourceUrl || null,
+          session_id:    ipHash,
+          event_type:    'form_start',
+          entity_type:   'general',
+          entity_slug:   (refCode ? `quote-form:${refCode.toLowerCase()}` : 'quote-form').slice(0, 200),
+          dwell_seconds: sessionSeconds !== null ? Math.min(32767, sessionSeconds) : 0,
+          lead_id:       leadId,
+          utm_source:    utmSource ? utmSource.slice(0, 100) : null,
+          utm_medium:    utmMedium ? utmMedium.slice(0, 100) : null,
+          utm_campaign:  utmCampaign ? utmCampaign.slice(0, 100) : null,
+          referrer:      (firstLanding || sourceUrl || '').slice(0, 500) || null,
         };
-        await db.from('behavioral_events').insert(evtRow);
+        const { error: evtErr } = await db.from('behavioral_events').insert(evtRow);
+        if (evtErr) console.warn('[leads] Behavioral event insert error:', evtErr);
       }
     } catch { /* non-critical */ }
 
@@ -203,7 +217,7 @@ export async function POST(request: Request) {
         {
           'Name':              d.name,
           'Email':             d.email,
-          'Phone':             phone,
+          'Phone':             phone || '—',
           'Nationality':       d.nationality || '—',
           'Destination':       d.destination || '—',
           'Group Size':        d.groupSize   || '—',
@@ -220,7 +234,7 @@ export async function POST(request: Request) {
           'First Landing':     firstLanding  || '—',
           'Source':            sourceUrl,
           'Lead ID':           String(leadId ?? 'DB_OFFLINE'),
-          'DB Persisted':      dbPersisted ? 'Yes' : 'NO — CHECK SUPABASE',
+          'DB Persisted':      dbPersisted ? 'Yes' : `NO — CHECK SUPABASE (${dbErrorDetail || 'unknown error'})`,
         }
       );
       const subjectSuffix = refCode ? ` [Ref: ${refCode}]` : '';

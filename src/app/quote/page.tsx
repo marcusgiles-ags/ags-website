@@ -113,10 +113,10 @@ export default function QuoteForm() {
         ? '1'
         : '4';
 
-      const audFmt = pkgEstAud && !Number.isNaN(Number(pkgEstAud)) ? `~$${Number(pkgEstAud).toLocaleString()} AUD` : '';
       const usdFmt = pkgEstUsd && !Number.isNaN(Number(pkgEstUsd)) ? `$${Number(pkgEstUsd).toLocaleString()} USD` : '';
-      const priceNote = [audFmt, usdFmt].filter(Boolean).join(' / ');
-      const prefilledMsg = `Configured Package: ${pkgTitle || pkgSlug}${pkgDuration ? ` • ${pkgDuration}` : ''}${pkgGroup ? ` • ${pkgGroup}` : ''}${priceNote ? ` (${priceNote} per golfer est.)` : ''}.`;
+      const audFmt = pkgEstAud && !Number.isNaN(Number(pkgEstAud)) ? `approx. ~$${Number(pkgEstAud).toLocaleString()} AUD` : '';
+      const priceNote = usdFmt && audFmt ? `${usdFmt} (${audFmt})` : usdFmt || audFmt;
+      const prefilledMsg = `Configured Package: ${pkgTitle || pkgSlug}${pkgDuration ? ` • ${pkgDuration}` : ''}${pkgGroup ? ` • ${pkgGroup}` : ''}${priceNote ? ` — ${priceNote} per golfer est.` : ''}.`;
 
       setFormData(prev => ({
         ...prev,
@@ -183,7 +183,7 @@ export default function QuoteForm() {
     const payload = { ...formData, referralCode: activeRef || undefined, metadata: enrichedMetadata, telemetry: telemetryProfile };
 
     try {
-      const response = await fetch('/api/leads', {
+      const response = await fetch('/api/leads/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -210,7 +210,7 @@ export default function QuoteForm() {
           // GTM tag 'GA4 generate_lead' fires on form_submission_enquiry above.
           // Do NOT also send a gtag generate_lead event here - leads would double count.
         }
-        router.push('/thank-you');
+        router.push('/thank-you/');
       } else {
         alert('Submission failed. Please try again.');
       }
@@ -295,8 +295,10 @@ export default function QuoteForm() {
                   Configuring: <strong>{configuredBrief.title}</strong>
                   {configuredBrief.group ? ` • ${configuredBrief.group}` : ''}
                   {configuredBrief.duration ? ` • ${configuredBrief.duration}` : ''}
-                  {configuredBrief.estAud && !Number.isNaN(Number(configuredBrief.estAud))
-                    ? ` (~$${Number(configuredBrief.estAud).toLocaleString()} AUD/golfer)`
+                  {configuredBrief.estUsd && !Number.isNaN(Number(configuredBrief.estUsd))
+                    ? ` ($${Number(configuredBrief.estUsd).toLocaleString()} USD${configuredBrief.estAud && !Number.isNaN(Number(configuredBrief.estAud)) ? ` / approx. ~$${Number(configuredBrief.estAud).toLocaleString()} AUD` : ''} pp)`
+                    : configuredBrief.estAud && !Number.isNaN(Number(configuredBrief.estAud))
+                    ? ` (approx. ~$${Number(configuredBrief.estAud).toLocaleString()} AUD pp)`
                     : ''}
                 </div>
               </div>
@@ -344,9 +346,9 @@ export default function QuoteForm() {
                 ) : null}
               </div>
 
-              {/* Row 2: Phone with Prefix */}
+              {/* Row 2: Phone with Prefix (Optional) */}
               <div>
-                <label htmlFor="phone" style={labelStyle}>WhatsApp / Phone</label>
+                <label htmlFor="phone" style={labelStyle}>WhatsApp / Phone <span style={{ marginLeft: '0.4rem', fontSize: '0.72rem', fontWeight: 400, color: 'rgba(248,250,252,0.55)', textTransform: 'none' }}>(Optional &mdash; fastest reply)</span></label>
                 <div style={{ display: 'flex', gap: '0.75rem' }}>
                   <select 
                     id="phonePrefix" 
@@ -428,8 +430,7 @@ export default function QuoteForm() {
                     type="tel" 
                     value={formData.phone} 
                     onChange={handleInputChange} 
-                    required 
-                    placeholder="400 000 000" 
+                    placeholder="400 000 000 (optional)" 
                     style={{ ...inputStyle, flex: 1 }} 
                   />
                 </div>

@@ -33,6 +33,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
   const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string>("");
+  const [activeRef, setActiveRef] = useState<string>("");
   const calcMountedRef = useRef<boolean>(false);
   const [formData, setFormData] = useState({
     agencyName: "",
@@ -55,6 +56,37 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push(payload);
   };
+
+  // ─── Capture ?ref=AGENCY_CODE on Mount & Emit trade_portal_view ─────────────
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlRef = (params.get("ref") || "").trim().toUpperCase();
+    const attr = captureAttribution() || getAttribution();
+    const resolvedRef = (urlRef || attr?.ref || "").trim().toUpperCase();
+
+    if (resolvedRef) {
+      setActiveRef(resolvedRef);
+      const readableAgency = resolvedRef.replace(/[_-]+/g, " ");
+      setFormData((prev) => ({
+        ...prev,
+        agencyName: prev.agencyName || readableAgency,
+      }));
+    }
+
+    pushTradeEvent({
+      event: "trade_portal_view",
+      venue_type: "trade_portal",
+      venue_name: tourFullTitle,
+      destination: data.location || "Vietnam",
+      nett_aud: data.nettPriceAUD,
+      referral_code: resolvedRef || undefined,
+      utm_source: attr?.utm_source || undefined,
+      utm_medium: attr?.utm_medium || undefined,
+      utm_campaign: attr?.utm_campaign || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourFullTitle, data.location, data.nettPriceAUD]);
 
   // ─── Dynamic Pricing Calculations ───────────────────────────────────────────
   const pricing = useMemo(() => {
@@ -119,11 +151,12 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
         group_size: String(pricing.totalGolfers),
         estimated_aud: pricing.totalNettCost,
         agency_margin_pct: marginType === "percent" ? marginPercent : undefined,
+        referral_code: activeRef || undefined,
       });
     }, 1200);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [twinGolfers, singleGolfers, marginPercent, customMarginDollar, marginType, includeUpgrade]);
+  }, [twinGolfers, singleGolfers, marginPercent, customMarginDollar, marginType, includeUpgrade, activeRef]);
 
   // ─── Copy Handlers ──────────────────────────────────────────────────────────
   const handleCopyUrl = (url: string) => {
@@ -137,6 +170,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
       destination: data.location || "Vietnam",
       asset_type: "image_url",
       asset_label: url.split("/").pop() || "image",
+      referral_code: activeRef || undefined,
     });
     setTimeout(() => setCopiedUrl(null), 2500);
   };
@@ -151,6 +185,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
       destination: data.location || "Vietnam",
       asset_type: "pitch_snippet",
       asset_label: `snippet_${index + 1}`,
+      referral_code: activeRef || undefined,
     });
     setTimeout(() => setCopiedSnippetIndex(null), 2500);
   };
@@ -174,8 +209,36 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
       destination: data.location || "Vietnam",
       asset_type: "all_assets",
       asset_label: `${data.mediaAssets.length}_assets`,
+      referral_code: activeRef || undefined,
     });
     setTimeout(() => setAllAssetsCopied(false), 3000);
+  };
+
+  const openTradeWhatsAppHold = () => {
+    const agencyLabel = formData.agencyName || activeRef || "Travel Partner";
+    const refTag = activeRef ? ` [Ref: ${activeRef}]` : "";
+    const datesNote = formData.preferredDates ? ` for ${formData.preferredDates}` : "";
+    const msg = encodeURIComponent(
+      `Hi Marcus, ${agencyLabel}${refTag} here. Could we check wholesale availability / 7-day hold for ${tourFullTitle}${datesNote}? Calculator ref: ${pricing.totalGolfers} pax ($${pricing.totalNettCost.toLocaleString()} AUD Nett).`
+    );
+    pushTradeEvent({
+      event: "whatsapp_concierge_click",
+      venue_type: "trade_portal",
+      venue_name: tourFullTitle,
+      destination: data.location || "Vietnam",
+      group_size: String(pricing.totalGolfers),
+      estimated_aud: pricing.totalNettCost,
+      referral_code: activeRef || undefined,
+    });
+    if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+      (window as any).gtag("event", "whatsapp_concierge_click", {
+        venue_type: "trade_portal",
+        venue_name: tourFullTitle,
+        destination: data.location || "Vietnam",
+        referral_code: activeRef || undefined,
+      });
+    }
+    window.open(`https://wa.me/84935601099?text=${msg}`, "_blank", "noopener,noreferrer");
   };
 
   // ─── B2B Wholesale Hold Submission ──────────────────────────────────────────
@@ -186,7 +249,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
     setSubmitError("");
 
     const attr = captureAttribution() || getAttribution();
-    const activeRef = (attr?.ref || "").trim().toUpperCase();
+    const resolvedRef = (activeRef || attr?.ref || "").trim().toUpperCase();
     const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
     let telemetryProfile = null;
@@ -206,7 +269,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
     ].join(" | ");
 
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch("/api/leads/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -219,12 +282,12 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
           travelMonth: formData.preferredDates,
           hotelTier: `B2B Wholesale (${data.resortName})`,
           message: summaryMessage,
-          referralCode: activeRef || undefined,
+          referralCode: resolvedRef || undefined,
           privacy_consent: true,
           marketing_consent: false,
           metadata: {
             lead_source: attr?.initial_referrer || (typeof window !== "undefined" ? document.referrer || "Trade Portal" : "Trade Portal"),
-            landing_page: buildTrackedSourceUrl(currentUrl, attr, activeRef),
+            landing_page: buildTrackedSourceUrl(currentUrl, attr, resolvedRef),
             first_landing_page: attr?.first_landing_page || currentUrl,
             device_type: typeof window !== "undefined" && /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
             package_title: `[B2B] ${tourFullTitle}`,
@@ -232,7 +295,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
             utm_medium: attr?.utm_medium || undefined,
             utm_campaign: attr?.utm_campaign || undefined,
             utm_content: attr?.utm_content || undefined,
-            ref: activeRef || undefined,
+            ref: resolvedRef || undefined,
           },
           telemetry: telemetryProfile,
         }),
@@ -248,7 +311,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
           venue_type: "trade_portal",
           venue_name: tourFullTitle,
           estimated_aud: pricing.totalNettCost,
-          referral_code: activeRef || undefined,
+          referral_code: resolvedRef || undefined,
         });
         pushTradeEvent({
           event: "trade_hold_request",
@@ -257,7 +320,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
           destination: data.location || "Vietnam",
           group_size: formData.estimatedPax,
           estimated_aud: pricing.totalNettCost,
-          referral_code: activeRef || undefined,
+          referral_code: resolvedRef || undefined,
         });
       } else {
         const errBody = await res.json().catch(() => ({}));
@@ -333,6 +396,24 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
           >
             Licensed Travel Trade &amp; Wholesale Only • Proprietary Nett Rates
           </span>
+
+          {activeRef && (
+            <span
+              style={{
+                padding: "0.22rem 0.65rem",
+                borderRadius: "4px",
+                backgroundColor: "rgba(212, 175, 55, 0.14)",
+                border: "1px solid rgba(212, 175, 55, 0.55)",
+                color: "#D4AF37",
+                fontSize: "0.72rem",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+              }}
+            >
+              Partner Ref: {activeRef}
+            </span>
+          )}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
@@ -3249,28 +3330,51 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                style={{
-                  background: "linear-gradient(135deg, #D4AF37 0%, #AA820A 100%)",
-                  color: "#030712",
-                  padding: "1rem",
-                  borderRadius: "6px",
-                  border: "none",
-                  fontWeight: 800,
-                  fontSize: "0.95rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  cursor: isSubmitting ? "wait" : "pointer",
-                  opacity: isSubmitting ? 0.7 : 1,
-                  boxShadow: "0 10px 25px rgba(212, 175, 55, 0.35)",
-                  marginTop: "0.5rem",
-                  transition: "transform 0.15s ease",
-                }}
-              >
-                {isSubmitting ? "Submitting Hold Request..." : "Request 7-Day Wholesale Hold Voucher"}
-              </button>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.85rem", marginTop: "0.5rem" }}>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  style={{
+                    background: "linear-gradient(135deg, #D4AF37 0%, #AA820A 100%)",
+                    color: "#030712",
+                    padding: "1rem",
+                    borderRadius: "6px",
+                    border: "none",
+                    fontWeight: 800,
+                    fontSize: "0.92rem",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    cursor: isSubmitting ? "wait" : "pointer",
+                    opacity: isSubmitting ? 0.7 : 1,
+                    boxShadow: "0 10px 25px rgba(212, 175, 55, 0.35)",
+                    transition: "transform 0.15s ease",
+                  }}
+                >
+                  {isSubmitting ? "Submitting Hold Request..." : "Request 7-Day Wholesale Hold Voucher"}
+                </button>
+                <button
+                  type="button"
+                  onClick={openTradeWhatsAppHold}
+                  style={{
+                    backgroundColor: "rgba(34, 197, 94, 0.14)",
+                    color: "#86EFAC",
+                    padding: "1rem",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(34, 197, 94, 0.5)",
+                    fontWeight: 700,
+                    fontSize: "0.88rem",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.45rem",
+                  }}
+                >
+                  <span>💬</span> WhatsApp Marcus to Hold Dates
+                </button>
+              </div>
             </form>
           )}
 
@@ -3299,25 +3403,7 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
             <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
               <button
                 type="button"
-                onClick={() => {
-                  const msg = encodeURIComponent(
-                    `Hi Marcus, I am an advisor inquiring about wholesale group dates for ${tourFullTitle}.`
-                  );
-                  pushTradeEvent({
-                    event: "whatsapp_concierge_click",
-                    venue_type: "trade_portal",
-                    venue_name: tourFullTitle,
-                    destination: data.location || "Vietnam",
-                  });
-                  if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-                    (window as any).gtag("event", "whatsapp_concierge_click", {
-                      venue_type: "trade_portal",
-                      venue_name: tourFullTitle,
-                      destination: data.location || "Vietnam",
-                    });
-                  }
-                  window.open(`https://wa.me/84935601099?text=${msg}`, "_blank", "noopener,noreferrer");
-                }}
+                onClick={openTradeWhatsAppHold}
                 style={{
                   background: "#22C55E",
                   color: "#030712",

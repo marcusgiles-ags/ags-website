@@ -115,6 +115,59 @@
     "href": "/blog/top-10-golf-courses-vietnam-2026/",
     "label": "See How The Bluffs Ranks in Our Top 10 Golf Courses in Vietnam (2026/27)"
   },
+  "decisionTables": {
+    "costHeading": "The Bluffs Grand Ho Tram 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Quoted in USD (international benchmark) with approximate AUD conversions for Australian touring groups. Covers green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers from Saigon/Tan Son Nhat Airport (excludes customary $20–$25 USD / approx. ~$31–$38 AUD cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$180 – $245 USD pp",
+        "roundBandAudNote": "(approx. ~$278 – $378 AUD)",
+        "stayPlayUsd": "From $1,690 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,600 AUD twin-share)",
+        "includedHighlights": "2 nights InterContinental Grand Ho Tram + 4 nights Saigon, 4 rounds (2x The Bluffs + Saigon championship clubs), luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$170 – $230 USD pp",
+        "roundBandAudNote": "(approx. ~$262 – $355 AUD)",
+        "stayPlayUsd": "From $1,590 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,450 AUD twin-share)",
+        "includedHighlights": "Consecutive 07:30–08:30 AM coastal tee times, shared private highway transfer savings (-6% pp), ocean-view InterContinental room block"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$165 – $220 USD pp",
+        "roundBandAudNote": "(approx. ~$254 – $340 AUD)",
+        "stayPlayUsd": "From $1,520 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,340 AUD twin-share)",
+        "includedHighlights": "Three consecutive morning slots, on-site 36-hole stay-and-play logistics, private dining & full touring fleet (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "The Bluffs Playability, Coastal Wind & Stay-and-Play Strategy",
+    "playabilityRows": [
+      {
+        "factor": "Best Tee-Time Window",
+        "recommendation": "07:30 AM – 09:00 AM Morning Start",
+        "tacticalNote": "November–March northeast trade winds whip across the 50m coastal sand dunes by midday; morning tee times give the fairest scoring window."
+      },
+      {
+        "factor": "Stay vs. Day-Trip Math",
+        "recommendation": "Stay 1–2 nights at InterContinental Ho Tram",
+        "tacticalNote": "Avoid a fatiguing 5-hour round-trip drive from Saigon. Staying directly across the road lets you play 36 holes across two calm mornings."
+      },
+      {
+        "factor": "Tee Box & Handicap Fit",
+        "recommendation": "Blue (~6,600 yds) or White (~6,050 yds)",
+        "tacticalNote": "Rollercoaster elevation drops on signature holes like the par-3 4th and hilltop 15th reward conservative lines away from deep natural sandy waste areas."
+      },
+      {
+        "factor": "Transfer & Circuit Pairing",
+        "recommendation": "2 hrs – 2 hrs 15 min SE of District 1 Saigon",
+        "tacticalNote": "Anchor Southern Vietnam with The Bluffs + Long Thanh or VGCC, or combine with Central Coast (Hoiana Shores & Ba Na Hills) on a 9-day tour."
+      }
+    ]
+  },
   "scorecard": {
     "itemName": "The Bluffs Grand Ho Tram",
     "itemImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/the-bluffs-ho-tram/the-bluffs-ho-tram-sand-dunes-links-4.webp",

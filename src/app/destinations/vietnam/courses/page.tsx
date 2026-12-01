@@ -128,8 +128,12 @@ export default function VietnamCourses() {
                         <h2 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: '#F8FAFC', margin: '0.5rem 0 1rem' }}>
                             Vietnam Courses
                         </h2>
-                        <p style={{ color: 'rgba(248,250,252,0.7)', fontSize: '1.05rem', maxWidth: '750px', margin: '0 auto', lineHeight: 1.7 }}>
-                            Vietnam features 35 championship golf courses across three climatic corridors. From Robert Trent Jones Jr.'s authentic coastal links at Hoiana Shores to Luke Donald's 18-hole floodlit mountain layout at Ba Na Hills and Greg Norman's World Top 100 clifftop masterpiece at The Bluffs Grand Ho Tram, each region presents a distinct agronomic and architectural challenge.
+                        <p style={{ color: 'rgba(248,250,252,0.75)', fontSize: '1.05rem', maxWidth: '780px', margin: '0 auto', lineHeight: 1.7 }}>
+                            Vietnam features 35 championship golf courses across three climatic corridors. Explore our in-depth reviews and 2026/27 fees for Robert Trent Jones Jr.&apos;s authentic coastal links at{' '}
+                            <Link href="/courses/vietnam/hoiana-shores/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Hoiana Shores Golf Club</Link>, Luke Donald&apos;s 18-hole floodlit mountain layout at{' '}
+                            <Link href="/courses/vietnam/ba-na-hills/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Ba Na Hills Golf Club</Link>, and Greg Norman&apos;s World Top 100 coastal sand-dune masterpiece at{' '}
+                            <Link href="/courses/vietnam/the-bluffs-ho-tram/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>The Bluffs Grand Ho Tram</Link>—or compare all ten flagship tracks in our{' '}
+                            <Link href="/blog/top-10-golf-courses-vietnam-2026/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Top 10 Golf Courses in Vietnam (2026/27)</Link>.
                         </p>
                     </div>
 
@@ -163,12 +167,12 @@ export default function VietnamCourses() {
 
                             <div>
                                 <strong style={{ color: '#F8FAFC', display: 'block', marginBottom: '0.25rem' }}>Green Fee Benchmark</strong>
-                                <span>USD $120–$250 (includes mandatory private caddie & shared cart)</span>
+                                <span>$140–$285 USD (approx. ~$215–$440 AUD) incl. mandatory caddie &amp; shared cart</span>
                             </div>
 
                             <div>
                                 <strong style={{ color: '#F8FAFC', display: 'block', marginBottom: '0.25rem' }}>Caddie Gratuity Protocol</strong>
-                                <span>USD $15–$20 (350k–500k VND) per round paid directly to caddie</span>
+                                <span>$20–$25 USD (approx. ~$31–$38 AUD / 400k–500k VND) paid directly to caddie</span>
                             </div>
 
                             <div>

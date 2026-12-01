@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   getSupabaseServerClient,
-  hashIp,
-  CURRENT_POLICY_VERSION,
+  safeIpHash,
   type DbBehavioralEvtInsert,
 } from '@/lib/supabase';
 
@@ -22,24 +21,30 @@ export async function POST(request: Request) {
 
     const { email } = result.data;
     const rawIp  = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-    const ipHash = hashIp(rawIp);
+    const ipHash = safeIpHash(rawIp);
+    const referer = (request.headers.get('referer') || '').slice(0, 500) || null;
 
     const db = getSupabaseServerClient();
 
     // Store as a 'guide' inquiry with minimal data (email-only capture)
     let dbPersisted = false;
+    let leadId: number | null = null;
     try {
-      const { error } = await db.from('web_inquiries').insert({
-        name:             'Guide Request',
-        email:            email,
-        inquiry_type:     'guide',
-        privacy_consent:  true,
-        policy_version:   CURRENT_POLICY_VERSION,
-        ip_hash:          ipHash,
-        source_url:       request.headers.get('referer') || null,
-      });
+      const { data, error } = await db
+        .from('web_inquiries')
+        .insert({
+          name:            'Guide Request',
+          email:           email.trim().slice(0, 254),
+          message:         referer ? `Guide Request | Source: ${referer}` : 'Guide Request',
+          inquiry_type:    'guide',
+          privacy_consent: true,
+          ip_hash:         ipHash,
+        })
+        .select('id')
+        .single();
       if (error) throw error;
-      dbPersisted = true;
+      leadId = data?.id ?? null;
+      dbPersisted = leadId !== null;
     } catch (dbErr) {
       console.error('[guide-request] CRITICAL Supabase insert failed:', dbErr);
     }
@@ -47,10 +52,12 @@ export async function POST(request: Request) {
     // Log behavioral event
     try {
       const evtRow: DbBehavioralEvtInsert = {
-        session_id:  ipHash ?? 'anon',
+        session_id:  ipHash,
         event_type:  'guide_download',
         entity_type: 'general',
         entity_slug: 'ags-guide-2026',
+        lead_id:     leadId,
+        referrer:    referer,
       };
       await db.from('behavioral_events').insert(evtRow);
     } catch { /* non-critical */ }

@@ -178,6 +178,17 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
     data.inclusions.find((inc) => /^Championship Golf$|^Golf$/i.test(inc.item))?.detail ||
     `${golfCoursesPlayed.length || 3} championship rounds in ${data.destination}`;
   const usdGuidePrice = data.guidePriceUsd || (data.guidePriceFrom ? Math.round(data.guidePriceFrom * 0.65) : null);
+  const audGuidePrice = data.guidePriceFrom || (usdGuidePrice ? Math.round(usdGuidePrice * 1.54) : null);
+  const heroQuoteParams = new URLSearchParams({
+    package: slug,
+    title: data.title,
+    destination: data.destination,
+    group: data.groupProfile,
+    duration: data.duration || `${data.itinerary.length} Days`,
+    ...(usdGuidePrice ? { estUsd: String(usdGuidePrice) } : {}),
+    ...(audGuidePrice ? { estAud: String(audGuidePrice) } : {}),
+  });
+  const heroQuoteHref = `/quote/?${heroQuoteParams.toString()}`;
 
   const faqsSchema = {
     "@context": "https://schema.org",
@@ -254,29 +265,100 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero Section */}
-      <section style={{ position: 'relative', height: '60vh', minHeight: '500px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ position: 'relative', minHeight: '440px', padding: '8.5rem 0 4rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
           <Image src={data.heroImage} alt={data.title} fill style={{ objectFit: 'cover' }} priority />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(5, 11, 26, 0.7), rgba(5, 11, 26, 1))' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(5, 11, 26, 0.72), rgba(5, 11, 26, 1))' }} />
         </div>
         
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: '1200px', margin: '0 auto', padding: '0 2rem', textAlign: 'center' }}>
-          <div style={{ color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1.5rem', textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '1100px', margin: '0 auto', padding: '0 2rem', textAlign: 'center' }}>
+          <div style={{ color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '0.82rem', fontWeight: 600, marginBottom: '1rem', textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
             {data.destination} | {data.groupProfile} | {data.intent} {data.duration ? `| ${data.duration}` : ''}
           </div>
-          <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', margin: '0 0 1.5rem', lineHeight: 1.1, textShadow: '0 4px 12px rgba(0,0,0,0.6)' }}>
+          <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2.25rem, 4.8vw, 4rem)', margin: '0 0 1.25rem', lineHeight: 1.12, textShadow: '0 4px 12px rgba(0,0,0,0.6)' }}>
             {data.title}
           </h1>
-          <p style={{ fontSize: '1.25rem', maxWidth: '800px', margin: '0 auto 3rem', color: 'rgba(248, 250, 252, 0.9)', lineHeight: 1.6, textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
+          <p style={{ fontSize: '1.15rem', maxWidth: '780px', margin: '0 auto 1.75rem', color: 'rgba(248, 250, 252, 0.92)', lineHeight: 1.6, textShadow: '0 2px 8px rgba(0,0,0,0.8)' }}>
             {data.description}
           </p>
-          <Link href="/quote/" style={{ display: 'inline-block', backgroundColor: '#D4AF37', color: '#050B1A', padding: '1rem 3rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, fontSize: '0.875rem', border: '1px solid #D4AF37', transition: 'all 0.3s ease', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}>
-            Request a Proposal
-          </Link>
+
+          {/* Above-the-Fold Dual-Currency Guide Price Pill (USD Primary, Approx. AUD Subtext) */}
+          {usdGuidePrice && (
+            <div style={{
+              display: 'inline-flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem 0.9rem',
+              padding: '0.6rem 1.25rem',
+              marginBottom: '1.75rem',
+              borderRadius: '999px',
+              backgroundColor: 'rgba(2, 6, 23, 0.78)',
+              border: '1px solid rgba(212, 175, 55, 0.45)',
+              backdropFilter: 'blur(8px)',
+            }}>
+              <span style={{ color: '#F8FAFC', fontWeight: 700, fontSize: '0.98rem' }}>
+                From ${usdGuidePrice.toLocaleString()} USD <span style={{ fontWeight: 400, color: 'rgba(248,250,252,0.75)', fontSize: '0.85rem' }}>pp</span>
+              </span>
+              {audGuidePrice && (
+                <span style={{ color: '#D4AF37', fontSize: '0.85rem', fontWeight: 500 }}>
+                  (approx. ~${audGuidePrice.toLocaleString()} AUD)
+                </span>
+              )}
+              <span style={{ color: 'rgba(248,250,252,0.55)', fontSize: '0.8rem' }}>
+                &bull; {data.duration || `${data.itinerary.length} Days`} &bull; Direct 24hr Proposal
+              </span>
+            </div>
+          )}
+
+          {/* Dual Above-the-Fold CTAs */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.9rem' }}>
+            <a
+              href="#configure-trip"
+              style={{
+                display: 'inline-block',
+                backgroundColor: '#D4AF37',
+                color: '#050B1A',
+                padding: '0.95rem 2.2rem',
+                borderRadius: '4px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                border: '1px solid #D4AF37',
+                transition: 'all 0.3s ease',
+                textDecoration: 'none',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.5)',
+              }}
+            >
+              Customize Group &amp; USD/AUD Price &darr;
+            </a>
+            <Link
+              href={heroQuoteHref}
+              rel="nofollow"
+              style={{
+                display: 'inline-block',
+                backgroundColor: 'rgba(5, 11, 26, 0.78)',
+                color: '#F8FAFC',
+                padding: '0.95rem 2rem',
+                borderRadius: '4px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                border: '1px solid rgba(212, 175, 55, 0.6)',
+                transition: 'all 0.3s ease',
+                textDecoration: 'none',
+                backdropFilter: 'blur(6px)',
+              }}
+            >
+              Request This Package &rarr;
+            </Link>
+          </div>
         </div>
       </section>
 
-      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
+      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '2.5rem 2rem 4rem' }}>
         
         {/* Visual Breadcrumbs */}
         <nav style={{ marginBottom: '2rem', fontSize: '0.875rem', color: 'rgba(248, 250, 252, 0.6)' }} aria-label="Breadcrumb">
@@ -288,6 +370,17 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
           <span style={{ margin: '0 0.5rem' }}>/</span>
           <span style={{ color: '#F8FAFC' }} aria-current="page">{data.title}</span>
         </nav>
+
+        {/* Interactive Configurator: Elevated Above the Long Brief for Immediate Group/Price Engagement */}
+        <PackageConfigurator
+          packageSlug={slug}
+          packageTitle={data.title}
+          destination={data.destination}
+          baseDurationText={data.duration || `${data.itinerary.length} Days`}
+          basePriceUsd={usdGuidePrice || 1400}
+          basePriceAud={audGuidePrice || 2150}
+          baseGroupProfile={data.groupProfile}
+        />
 
         {/* GEO AI Citation Block - Dynamically Generated From Specific Itinerary & Venue Data */}
         <section className="geo-summary" style={{ marginBottom: '4rem', padding: '3rem 2rem', backgroundColor: 'rgba(212,175,55,0.03)', border: '1px solid rgba(212,175,55,0.1)', borderRadius: '8px' }}>
@@ -301,7 +394,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             </p>
             <p style={{ marginBottom: '1.5rem' }}>
               {usdGuidePrice
-                ? `Baseline guide pricing for the ${data.title} starts from $${usdGuidePrice.toLocaleString()} USD (~$${data.guidePriceFrom?.toLocaleString()} AUD) per golfer, covering golf green fees, caddie allocations, 5-star accommodation, and private door-to-door ground logistics.`
+                ? `Baseline guide pricing for the ${data.title} starts from $${usdGuidePrice.toLocaleString()} USD (approx. ~$${audGuidePrice?.toLocaleString()} AUD) per golfer, covering golf green fees, caddie allocations, 5-star accommodation, and private door-to-door ground logistics.`
                 : `Every ${data.title} proposal is custom-costed to your exact travel window, group dynamic, and preferred tee sheet schedule.`}
             </p>
             <div style={{ overflowX: 'auto', marginTop: '1.5rem' }}>
@@ -332,7 +425,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
                   {usdGuidePrice && (
                     <tr>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#F8FAFC' }}>Audited Guide Price</td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#D4AF37', fontWeight: 600 }}>From ${usdGuidePrice.toLocaleString()} USD (~${data.guidePriceFrom?.toLocaleString()} AUD) pp</td>
+                      <td style={{ padding: '0.75rem 1rem', color: '#D4AF37', fontWeight: 600 }}>From ${usdGuidePrice.toLocaleString()} USD <span style={{ color: 'rgba(248,250,252,0.7)', fontWeight: 400 }}>(approx. ~${audGuidePrice?.toLocaleString()} AUD)</span> pp</td>
                     </tr>
                   )}
                 </tbody>
@@ -394,17 +487,6 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
-
-        {/* Interactive Configurator: Group Size & Duration */}
-        <PackageConfigurator
-          packageSlug={slug}
-          packageTitle={data.title}
-          destination={data.destination}
-          baseDurationText={data.duration || `${data.itinerary.length} Days`}
-          basePriceUsd={usdGuidePrice || 1400}
-          basePriceAud={data.guidePriceFrom || 2150}
-          baseGroupProfile={data.groupProfile}
-        />
 
         {/* Logistics & Inclusions Table */}
         <section style={{ marginBottom: '5rem' }}>

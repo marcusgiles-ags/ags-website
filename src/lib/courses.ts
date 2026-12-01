@@ -23,6 +23,29 @@ export interface CourseCriterion {
   highlight?: string;
 }
 
+export interface CourseGroupCostRow {
+  groupSize: string;
+  roundBandUsd: string;
+  roundBandAudNote: string;
+  stayPlayUsd: string;
+  stayPlayAudNote: string;
+  includedHighlights: string;
+}
+
+export interface CoursePlayabilityRow {
+  factor: string;
+  recommendation: string;
+  tacticalNote: string;
+}
+
+export interface CourseDecisionTables {
+  costHeading: string;
+  costIntro: string;
+  costRows: CourseGroupCostRow[];
+  playabilityHeading: string;
+  playabilityRows: CoursePlayabilityRow[];
+}
+
 export interface CourseData {
   country: CourseCountry;
   countryName: string;
@@ -64,6 +87,7 @@ export interface CourseData {
     sameAs?: string[];
   };
   curatorBriefHtml: string[];
+  decisionTables?: CourseDecisionTables;
   reviewLink?: { label: string; href: string };
   scorecard: {
     itemName: string;

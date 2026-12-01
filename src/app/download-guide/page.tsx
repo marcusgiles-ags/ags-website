@@ -60,7 +60,7 @@ export default function DownloadGuidePage() {
     const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
 
     try {
-      const response = await fetch('/api/guide-lead', {
+      const response = await fetch('/api/guide-lead/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -188,8 +188,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/blog/[slug]/page.tsx": {
-  "hash": "b2ae3c796eb6b69f",
-  "lastmod": "2026-11-25"
+  "hash": "01a5efd650934fc2",
+  "lastmod": "2026-12-01"
  },
  "src/app/blog/page.tsx": {
   "hash": "dd9f301a9c9de7cc",
@@ -200,8 +200,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/courses/page.tsx": {
-  "hash": "89d5f9a9f6848740",
-  "lastmod": "2026-11-25"
+  "hash": "fee79b65f66c996d",
+  "lastmod": "2026-12-01"
  },
  "src/app/destinations/cambodia/[slug]/page.tsx": {
   "hash": "e4120a166e7e6378",
@@ -244,8 +244,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/destinations/thailand/courses/page.tsx": {
-  "hash": "9f5e6ad6a3da9686",
-  "lastmod": "2026-11-25"
+  "hash": "67adfe225b673faa",
+  "lastmod": "2026-12-01"
  },
  "src/app/destinations/thailand/culinary/page.tsx": {
   "hash": "f44406c0b1446811",
@@ -276,8 +276,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/destinations/vietnam/courses/page.tsx": {
-  "hash": "8ae64d9f1d78a3a6",
-  "lastmod": "2026-11-25"
+  "hash": "c5342628191f5302",
+  "lastmod": "2026-12-01"
  },
  "src/app/destinations/vietnam/culinary/page.tsx": {
   "hash": "6772c27065c73378",
@@ -296,8 +296,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/download-guide/page.tsx": {
-  "hash": "866c5c3c792a6ab7",
-  "lastmod": "2026-11-12"
+  "hash": "11a3d8b12234ae3b",
+  "lastmod": "2026-12-01"
  },
  "src/app/events-tours/page.tsx": {
   "hash": "99e23144cd8e35ac",
@@ -316,8 +316,8 @@
   "lastmod": "2026-10-19"
  },
  "src/app/packages/[slug]/page.tsx": {
-  "hash": "dd765f936d274049",
-  "lastmod": "2026-11-25"
+  "hash": "50fbddc6296eb654",
+  "lastmod": "2026-12-01"
  },
  "src/app/packages/page.tsx": {
   "hash": "c979e466aa7b6dd9",
@@ -336,8 +336,8 @@
   "lastmod": "2026-10-22"
  },
  "src/app/quote/page.tsx": {
-  "hash": "a46c8ede4537b2a8",
-  "lastmod": "2026-11-23"
+  "hash": "dd14e647a1187f9d",
+  "lastmod": "2026-12-01"
  },
  "src/app/quote/thank-you/page.tsx": {
   "hash": "7e2f79c3a0d3556a",
@@ -440,8 +440,8 @@
   "lastmod": "2026-11-07"
  },
  "src/data/blog-posts/10-day-vietnam-thailand-golf-itinerary.json": {
-  "hash": "6ab17f48da3517c4",
-  "lastmod": "2026-11-20"
+  "hash": "be8ba7288dba6345",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/7-day-vietnam-golf-itinerary.json": {
   "hash": "72c4282cc71f1c20",
@@ -496,8 +496,8 @@
   "lastmod": "2026-11-24"
  },
  "src/data/blog-posts/caddie-culture-southeast-asia.json": {
-  "hash": "36fa24aefe6aa135",
-  "lastmod": "2026-11-24"
+  "hash": "77e0f42cf1d698aa",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/corporate-executive-retreats.json": {
   "hash": "3ac809ed2e8c2db0",
@@ -532,8 +532,8 @@
   "lastmod": "2026-11-25"
  },
  "src/data/blog-posts/hoi-an-golf-guide-2026.json": {
-  "hash": "43b73e22dbf8896f",
-  "lastmod": "2026-11-25"
+  "hash": "5acad3b207760483",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/hoiana-shores-golf-club-review.json": {
   "hash": "fa31ca728e1ec3d9",
@@ -572,16 +572,16 @@
   "lastmod": "2026-11-18"
  },
  "src/data/blog-posts/top-10-golf-courses-thailand-2026.json": {
-  "hash": "cfaf4016f73701cf",
-  "lastmod": "2026-11-23"
+  "hash": "29ecd91ced5f0d4e",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/top-10-golf-courses-vietnam-2026.json": {
-  "hash": "f838af65dec24cc2",
-  "lastmod": "2026-11-23"
+  "hash": "8ac56c60dee25bf8",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/vietnam-vs-thailand-golf-holiday.json": {
-  "hash": "d1db9efbe0af2f49",
-  "lastmod": "2026-11-25"
+  "hash": "a8beba50fd383b66",
+  "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/womens-luxury-golf-wellness-retreat.json": {
   "hash": "02d519735131d7c8",
@@ -716,7 +716,7 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/vietnam/ba-na-hills.json": {
-  "hash": "771d2513831bd985",
+  "hash": "df24f4ed36e66ec6",
   "lastmod": "2026-12-01"
  },
  "src/data/courses/vietnam/brg-da-nang-nicklaus.json": {
@@ -752,7 +752,7 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/vietnam/hoiana-shores.json": {
-  "hash": "9888713e65e78672",
+  "hash": "75d172a13c8f878b",
   "lastmod": "2026-12-01"
  },
  "src/data/courses/vietnam/kings-island.json": {
@@ -832,7 +832,7 @@
   "lastmod": "2026-11-24"
  },
  "src/data/courses/vietnam/the-bluffs-ho-tram.json": {
-  "hash": "c2ae951b1a1781e8",
+  "hash": "852e821ffbfa854d",
   "lastmod": "2026-12-01"
  },
  "src/data/courses/vietnam/twin-doves.json": {

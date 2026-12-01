@@ -306,14 +306,6 @@ export default async function BlogPost({
     return [html.slice(0, best), html.slice(best)];
   };
   const [contentTop, contentBottom] = splitBlogHtmlAtMidpoint(content);
-  const directCourseLink =
-    slug === "hoiana-shores-golf-club-review"
-      ? { name: "Hoiana Shores Golf Club Profile & Tee Times", href: "/courses/vietnam/hoiana-shores/" }
-      : slug === "ba-na-hills-golf-club-review"
-      ? { name: "Ba Na Hills Golf Club Profile & Night Golf Tee Times", href: "/courses/vietnam/ba-na-hills/" }
-      : slug === "the-bluffs-ho-tram-review"
-      ? { name: "The Bluffs Grand Ho Tram Course Profile & Tee Times", href: "/courses/vietnam/the-bluffs-ho-tram/" }
-      : null;
 
   return (
     <main style={{ backgroundColor: "#020617", minHeight: "100vh", color: "#F8FAFC" }}>
@@ -486,14 +478,6 @@ export default async function BlogPost({
               <Link href={flagshipPackage.url} style={{ color: "#D4AF37", fontWeight: 600, textDecoration: "underline" }}>
                 {flagshipPackage.title}
               </Link>
-              {directCourseLink && (
-                <>
-                  {" "}or view{" "}
-                  <Link href={directCourseLink.href} style={{ color: "#D4AF37", fontWeight: 600, textDecoration: "underline" }}>
-                    {directCourseLink.name}
-                  </Link>
-                </>
-              )}
               .
             </div>
           </div>
