@@ -33,8 +33,8 @@
   ],
   "crons": [
     {
-      "path": "/api/cron/supabase-keepalive",
-      "schedule": "0 3 * * 1,4"
+      "path": "/api/cron/supabase-keepalive/",
+      "schedule": "0 3 * * *"
     }
   ]
 }

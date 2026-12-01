@@ -728,6 +728,17 @@ console.log('\n--- 12. Next-Gen Tour Lock, Hydration, Schema & LLMs Data Gate --
     }
   }
 
+  // 6. Vercel Cron Trailing-Slash Guard (trailingSlash: true causes 308 redirects that Vercel Cron will not follow)
+  const vercelCfgPath = path.join(rootDir, 'vercel.json');
+  if (fs.existsSync(vercelCfgPath)) {
+    const vercelCfg = JSON.parse(fs.readFileSync(vercelCfgPath, 'utf-8'));
+    for (const cron of (vercelCfg.crons || [])) {
+      if (cron.path && !cron.path.endsWith('/')) {
+        fail(`vercel.json cron path "${cron.path}" is missing a trailing slash (triggers 308 redirect under trailingSlash: true and Vercel Cron will NOT follow it)`);
+      }
+    }
+  }
+
   if (gate12Ok) {
     reportPass('Next-Gen Tour Server Components, hydration boundaries, Schema types, TSX metadata, and LLMs.txt specs verified');
   }

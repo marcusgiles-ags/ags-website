@@ -19,9 +19,11 @@ async function alertKeepaliveFailure(reason: string, checkedAt: string) {
 }
 
 /**
- * Automated twice-weekly Vercel Cron keepalive (Mon & Thu 03:00 UTC).
- * Executes a minimal read-only HEAD count query against Supabase (`web_inquiries`)
- * so the Free-Tier PostgreSQL instance never hits the 7-day inactivity auto-pause.
+ * Automated daily Vercel Cron keepalive (03:00 UTC every day).
+ * NOTE: vercel.json MUST point to "/api/cron/supabase-keepalive/" (with trailing slash)
+ * because next.config.ts enforces trailingSlash: true and Vercel Cron does not follow 308 redirects.
+ * Executes a real lightweight SQL SELECT (`SELECT id FROM web_inquiries LIMIT 1`) — not a HEAD request —
+ * so Supabase's PostgreSQL inactivity monitor reliably records database activity and never auto-pauses.
  * Sends an email alert if Supabase ever errors or becomes unreachable.
  * Never returns any PII.
  */
@@ -38,9 +40,10 @@ export async function GET(request: Request) {
 
   try {
     const db = getSupabaseServerClient();
-    const { error } = await db
+    const { data, error } = await db
       .from('web_inquiries')
-      .select('id', { count: 'exact', head: true });
+      .select('id')
+      .limit(1);
 
     if (error) {
       console.error('[supabase-keepalive] Query error:', error);
@@ -52,7 +55,7 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json(
-      { success: true, supabase: 'alive', checked_at: checkedAt },
+      { success: true, supabase: 'alive', rows_checked: Array.isArray(data) ? data.length : 0, checked_at: checkedAt },
       { status: 200 }
     );
   } catch (err) {

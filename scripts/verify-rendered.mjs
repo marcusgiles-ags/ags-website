@@ -54,18 +54,18 @@ const SAMPLE_ROUTES = [
   { path: '/destinations/vietnam/true-cost-golf-vietnam-2026-da-nang-pricing-guide/', label: 'GSC Flagged Article (True Cost)' },
   { path: '/destinations/vietnam/planning-12-man-golf-trip-vietnam-logistics-caddies-costs-2026/', label: '12-Man Vietnam Guide' },
 
-  // Blog posts (top organic guides, course reviews, and competitor comparison)
+  // Blog posts (top organic guides, destination comparison, and competitor comparison)
   { path: '/blog/best-time-to-golf-in-vietnam/', label: 'Blog Guide (Best Time VN)' },
   { path: '/blog/beginners-guide-golf-in-vietnam/', label: 'Blog Guide (Beginners VN)' },
   { path: '/blog/top-10-golf-courses-vietnam-2026/', label: 'Blog Guide (Top 10 VN)' },
   { path: '/blog/best-time-to-golf-in-thailand/', label: 'Blog Guide (Best Time TH)' },
-  { path: '/blog/hoiana-shores-golf-club-review/', label: 'Blog Course Review (Hoiana)' },
-  { path: '/blog/ba-na-hills-golf-club-review/', label: 'Blog Course Review (Ba Na Hills)' },
-  { path: '/blog/the-bluffs-ho-tram-review/', label: 'Blog Course Review (The Bluffs)' },
+  { path: '/blog/vietnam-vs-thailand-golf-holiday/', label: 'Blog Guide (VN vs TH)' },
   { path: '/blog/asia-golf-specialists-vs-golfasian/', label: 'Blog Competitor Comparison (Golfasian)', forbidGolfCourseReview: true },
 
-  // Commercial Venues & Products (with CuratorScorecard / TouristTrip)
+  // Commercial Venues & Products (including the 3 flagship courses receiving consolidated 308 review redirects)
   { path: '/courses/vietnam/hoiana-shores/', label: 'Course Page (Hoiana Shores)' },
+  { path: '/courses/vietnam/ba-na-hills/', label: 'Course Page (Ba Na Hills)' },
+  { path: '/courses/vietnam/the-bluffs-ho-tram/', label: 'Course Page (The Bluffs)' },
   { path: '/courses/thailand/black-mountain/', label: 'Course Page (Black Mountain)' },
   { path: '/accommodations/vietnam/an-bang-beach-villas/', label: 'Accommodation (An Bang Villas)' },
   { path: '/accommodations/vietnam/capella-hanoi/', label: 'Accommodation (Capella Hanoi)' },
