@@ -133,6 +133,15 @@
         "baselineUsd": 200,
         "inclusions": "18 holes green fee, shared golf cart, mandatory 1:1 caddie"
       },
+      "long-bien-golf-club": {
+        "name": "Long Bien Golf Club",
+        "region": "Hanoi",
+        "weekdayRetailUsd": 135,
+        "weekendRetailUsd": 190,
+        "baselineUsd": 155,
+        "nightGolfUsd": 110,
+        "inclusions": "18 holes green fee, shared golf cart, mandatory 1:1 caddie"
+      },
       "long-thanh": {
         "name": "Long Thanh Golf Club",
         "region": "Dong Nai / Saigon",

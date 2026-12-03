@@ -237,6 +237,24 @@
         "/images/courses/vietnam/legend-hill/legend-hill-5.webp"
       ]
     },
+    "long-bien-golf-club": {
+      "slug": "long-bien-golf-club",
+      "country": "vietnam",
+      "name": "Long Bien Golf Club",
+      "designer": "Nelson & Haworth",
+      "par": "72 (A+B) / 71 (A+C or B+C)",
+      "length": "6,707 Yards Blue Tees (7,083 Gold, A+B)",
+      "href": "/courses/vietnam/long-bien-golf-club/",
+      "heroImage": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+      "images": [
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-peninsula-green-2.webp",
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-twilight-night-golf-3.webp",
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-championship-greens-4.webp",
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-floodlit-fairways-5.webp",
+        "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-27-hole-routing-6.webp"
+      ]
+    },
     "long-thanh": {
       "slug": "long-thanh",
       "country": "vietnam",

@@ -110,7 +110,7 @@ export default function VietnamCourses() {
                                 </tr>
                                 <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                                     <td style={{ padding: '1.5rem', color: '#F8FAFC' }}><strong>North (Hanoi / Ha Long)</strong></td>
-                                    <td style={{ padding: '1.5rem', color: 'rgba(248, 250, 252, 0.7)' }}>FLC Ha Long, Sky Lake, Heron Lake</td>
+                                    <td style={{ padding: '1.5rem', color: 'rgba(248, 250, 252, 0.7)' }}>FLC Ha Long, Sky Lake, Long Bien, Heron Lake</td>
                                     <td style={{ padding: '1.5rem', color: '#F8FAFC' }}>Mountain, Lake, Karst</td>
                                     <td style={{ padding: '1.5rem', color: 'rgba(248, 250, 252, 0.7)' }}>Oct - Apr</td>
                                 </tr>
@@ -129,7 +129,7 @@ export default function VietnamCourses() {
                             Vietnam Courses
                         </h2>
                         <p style={{ color: 'rgba(248,250,252,0.75)', fontSize: '1.05rem', maxWidth: '780px', margin: '0 auto', lineHeight: 1.7 }}>
-                            Vietnam features 35 championship golf courses across three climatic corridors. Explore our in-depth reviews and 2026/27 fees for Robert Trent Jones Jr.&apos;s authentic coastal links at{' '}
+                            Vietnam features 36 championship golf courses across three climatic corridors. Explore our in-depth reviews and 2026/27 fees for Robert Trent Jones Jr.&apos;s authentic coastal links at{' '}
                             <Link href="/courses/vietnam/hoiana-shores/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Hoiana Shores Golf Club</Link>, Luke Donald&apos;s 18-hole floodlit mountain layout at{' '}
                             <Link href="/courses/vietnam/ba-na-hills/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>Ba Na Hills Golf Club</Link>, and Greg Norman&apos;s World Top 100 coastal sand-dune masterpiece at{' '}
                             <Link href="/courses/vietnam/the-bluffs-ho-tram/" style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>The Bluffs Grand Ho Tram</Link>—or compare all ten flagship tracks in our{' '}
@@ -182,7 +182,10 @@ export default function VietnamCourses() {
 
                             <div>
                                 <strong style={{ color: '#F8FAFC', display: 'block', marginBottom: '0.25rem' }}>Night Golf Availability</strong>
-                                <span>Ba Na Hills (Da Nang — 18 floodlit holes playable until 10:00pm)</span>
+                                <span>
+                                    <Link href="/courses/vietnam/ba-na-hills/" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Ba Na Hills</Link> (Da Nang — 18 floodlit holes) &amp;{' '}
+                                    <Link href="/courses/vietnam/long-bien-golf-club/" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Long Bien Golf Club</Link> (Hanoi — 27 floodlit holes)
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -193,7 +196,7 @@ export default function VietnamCourses() {
             <section className="section" style={{ backgroundColor: '#020617', paddingTop: '6rem', paddingBottom: '6rem' }}>
                 <div className="container">
                     <h2 className="text-center" style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2.5rem, 4vw, 3rem)', fontWeight: 700, marginBottom: '0.75rem' }}>Vietnam Course <span style={{ color: '#D4AF37' }}>Selection</span></h2>
-                    <p className="text-center" style={{ color: 'rgba(248,250,252,0.6)', marginBottom: '3rem', fontSize: '1.05rem' }}>35 championship layouts across Central, South &amp; North Vietnam</p>
+                    <p className="text-center" style={{ color: 'rgba(248,250,252,0.6)', marginBottom: '3rem', fontSize: '1.05rem' }}>36 championship layouts across Central, South &amp; North Vietnam</p>
                     {['Central Coast', 'South', 'North'].map((region, idx) => {
                         let regionCourses = courses;
                         if (region === 'Central Coast') regionCourses = courses.slice(0, 10);
@@ -222,7 +225,7 @@ export default function VietnamCourses() {
                                             'the-bluffs-ho-tram', 'eschuri-vung-bau', 'chi-linh-golf', 'flc-ha-long-bay', 'heron-lake',
                                             'sapa-grand', 'silk-path-dong-trieu', 'sky-lake', 'thanh-lanh-valley', 'vgcc', 'kings-island', 'legend-hill',
                                             'sea-links-golf-club', 'pga-ocean-course', 'west-lakes-golf-club', 'nara-binh-tien', 'phoenix-golf-resort',
-                                            'van-tri-golf-club', 'twin-doves', 'sky-lake-lake', 'sky-lake-sky'
+                                            'van-tri-golf-club', 'twin-doves', 'sky-lake-lake', 'sky-lake-sky', 'long-bien-golf-club'
                                           ].includes(course.slug);
                                         const linkPath = `/courses/vietnam/${course.slug}/`;
                                         
@@ -349,6 +352,7 @@ const courses: { name: string; slug: string; desc: string; cardImage: string }[]
     { name: "Thanh Lanh Valley Golf & Resort", slug: "thanh-lanh-valley", cardImage: "/images/courses/vietnam/thanh-lanh-valley/thanh-lanh-valley-golf-resort-fairway-3.webp", desc: "Serene 'Swiss Alps' feel with a massive lake, towering mountains, and cool breezes." },
     { name: "King's Island Golf Resort", slug: "kings-island", cardImage: "/images/courses/vietnam/kings-island/kings-island-1.webp", desc: "A serene 54-hole island sanctuary accessed by speedboat, just an hour from Hanoi." },
     { name: "BRG Legend Hill Golf Resort", slug: "legend-hill", cardImage: "/images/courses/vietnam/legend-hill/legend-hill-1.webp", desc: "Vietnam's first Nicklaus Design course, famous for its innovative twin green concept." },
+    { name: "Long Bien Golf Club", slug: "long-bien-golf-club", cardImage: "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp", desc: "Hanoi's closest 27-hole Nelson & Haworth championship complex with full floodlit night golf, 20 minutes from the Old Quarter." },
     { name: "Phoenix Golf Resort", slug: "phoenix-golf-resort", cardImage: "/images/courses/vietnam/phoenix-golf-resort/phoenix-golf-resort-hero.webp", desc: "A surreal 54-hole golf complex set amidst dramatic karst mountains. Truly a 'Halong Bay on Land'." },
     { name: "Van Tri Golf Club", slug: "van-tri-golf-club", cardImage: "/images/courses/vietnam/van-tri-golf-club/van-tri-golf-club-water.webp", desc: "Hanoi's most exclusive private golf estate. Designed by Peter Rousseau, offering an elite championship layout." }
 ];

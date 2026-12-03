@@ -169,6 +169,18 @@
   },
   {
     "country": "vietnam",
+    "slug": "long-bien-golf-club",
+    "url": "/courses/vietnam/long-bien-golf-club/",
+    "name": "Long Bien Golf Club",
+    "designer": "Nelson & Haworth",
+    "par": 72,
+    "courseLengthBlueTeesYards": 6707,
+    "numberOfHoles": 27,
+    "addressLocality": "Long Bien, Hanoi",
+    "heroImage": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp"
+  },
+  {
+    "country": "vietnam",
     "slug": "long-thanh",
     "url": "/courses/vietnam/long-thanh/",
     "name": "Long Thanh Golf Resort",

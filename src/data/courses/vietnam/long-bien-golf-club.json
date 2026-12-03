@@ -1,0 +1,240 @@
+{
+  "country": "vietnam",
+  "countryName": "Vietnam",
+  "countryCode": "VN",
+  "slug": "long-bien-golf-club",
+  "url": "/courses/vietnam/long-bien-golf-club/",
+  "metadata": {
+    "title": "Long Bien Golf Club Hanoi: 27-Hole Night Golf & Fees | AGS",
+    "titleIsAbsolute": true,
+    "description": "Play Long Bien Golf Club in Hanoi: 27-hole Nelson & Haworth layout with full floodlit night golf, 20 mins from the Old Quarter. 2026/27 fees & VIP tee times.",
+    "keywords": [
+      "Long Bien Golf Club",
+      "Long Bien Golf Course Hanoi",
+      "Hanoi Night Golf",
+      "Nelson and Haworth Vietnam",
+      "27 Hole Golf Course Hanoi",
+      "Vietnam Golf Tours"
+    ],
+    "ogImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+    "ogAlt": "Long Bien Golf Club Hanoi 27-Hole Championship Course and Clubhouse"
+  },
+  "hero": {
+    "badge": "AGS Course Heritage — Hanoi Urban Night Golf",
+    "h1Line1": "Long Bien",
+    "h1Gold": "Golf Club",
+    "quote": "\"27 floodlit championship holes by Nelson & Haworth — 20 minutes from Hanoi's Old Quarter.\""
+  },
+  "images": [
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+      "alt": "Long Bien Golf Club Hanoi Aerial Clubhouse and Lakes Vietnam 2026",
+      "caption": "10,000 sqm Clubhouse & Championship Lakes, Hanoi"
+    },
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-peninsula-green-2.webp",
+      "alt": "Long Bien Golf Club Hanoi Lakeside Peninsula Green and Beach Bunker Vietnam",
+      "caption": "Signature Lakeside Peninsula Green & Beach Bunker"
+    },
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-twilight-night-golf-3.webp",
+      "alt": "Long Bien Golf Club Hanoi Twilight Caddie Cart Along Lake Vietnam 2026",
+      "caption": "Golden-Hour Transition to 27-Hole Floodlit Night Golf"
+    },
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-championship-greens-4.webp",
+      "alt": "Long Bien Golf Club Hanoi Bunkered Finishing Green and Clubhouse Vietnam",
+      "caption": "Nelson & Haworth Finishing Green Below the Clubhouse"
+    },
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-floodlit-fairways-5.webp",
+      "alt": "Long Bien Golf Club Hanoi Golden Hour Bunkers and Floodlights Vietnam",
+      "caption": "Sculpted Bunkers, Water Hazards & LED Floodlight Towers"
+    },
+    {
+      "src": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-27-hole-routing-6.webp",
+      "alt": "Long Bien Golf Club Hanoi Striped Fairways Central Lake and Driving Range",
+      "caption": "Striped Paspalum Fairways & Two-Tier 52-Bay Driving Range"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Designer",
+      "value": "Nelson & Haworth"
+    },
+    {
+      "label": "Year Opened",
+      "value": "2014"
+    },
+    {
+      "label": "Total Holes",
+      "value": "27 (Courses A, B & C)"
+    },
+    {
+      "label": "Par",
+      "value": "72 (A+B) / 71 (A+C or B+C)"
+    },
+    {
+      "label": "Length",
+      "value": "6,707 Yards Blue Tees (7,083 Gold, A+B)"
+    },
+    {
+      "label": "Grass Type",
+      "value": "Platinum Paspalum / TifEagle Bermuda Greens"
+    },
+    {
+      "label": "Night Golf",
+      "value": "Full 27-Hole LED Floodlighting"
+    },
+    {
+      "label": "Location",
+      "value": "Phuc Dong, Long Bien (20–25 min from Old Quarter)"
+    },
+    {
+      "label": "Official Website",
+      "value": "longbiengolf.vn",
+      "href": "https://www.longbiengolf.vn/"
+    }
+  ],
+  "overviewParagraphs": [
+    "Long Bien Golf Club puts 27 holes of championship golf directly on Hanoi's doorstep. Located in Phuc Dong Ward just 10 kilometres east of Hoan Kiem Lake, this Nelson & Haworth creation sits 20–25 minutes from the Old Quarter. It is the capital's closest full-scale golf complex and the Northern sister club to Saigon's celebrated Tan Son Nhat Golf Course.",
+    "Three distinct nine-hole loops—Course A (Par 36), Course B (Par 36), and Course C (Par 35)—combine to deliver fresh routing tests. The flagship A+B pairing stretches 6,707 yards from the Blue Tees (7,083 yards from the Gold championship markers) over Platinum Paspalum fairways and quick TifEagle Bermuda greens. Sweeping lakes, peninsula landing zones, and flashed white-sand bunkers reward crisp iron play rather than blind power.",
+    "Operational flexibility makes Long Bien a standout on any Northern Vietnam itinerary. All 27 holes feature international-standard LED floodlighting, backed by a 10,000-square-metre clubhouse and a two-tier 52-bay driving range. Groups can land at Noi Bai Airport, check into their Hoan Kiem heritage hotel, and tee off under lights the very same afternoon without enduring long highway commutes."
+  ],
+  "galleryHeading": {
+    "prefix": "Experience",
+    "gold": "Hanoi's Floodlit 27"
+  },
+  "schema": {
+    "name": "Long Bien Golf Club",
+    "description": "27-hole Nelson & Haworth championship course with full LED night golf, 20 minutes from Hanoi's Old Quarter.",
+    "imageUrl": "/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+    "addressLocality": "Long Bien, Hanoi",
+    "addressCountry": "VN",
+    "numberOfHoles": 27,
+    "courseLength": 6707,
+    "par": 72,
+    "designer": "Nelson & Haworth",
+    "sameAs": [
+      "https://www.longbiengolf.vn/"
+    ]
+  },
+  "curatorBriefHtml": [
+    "<strong>Long Bien Golf Club</strong> (opened 2014 in Long Bien District, just 20–25 minutes east of Hoan Kiem Lake and 35–40 minutes from Noi Bai International Airport) is Hanoi’s sharpest logistical play—a <strong>27-hole Nelson &amp; Haworth championship layout</strong> (Course A Par 36, Course B Par 36, Course C Par 35) playing <strong>6,707 yards from the Blue Tees</strong> (7,083 yards Gold) on the flagship A+B pairing.",
+    "Its real advantage for touring foursomes and 8- to 12-golfer groups is full <strong>27-hole floodlit night golf</strong> combined with near-CBD access. Wide, undulating Platinum Paspalum fairways invite confident driving before water-wrapped peninsula greens and flashed white-sand bunkers test approach precision on quick TifEagle Bermuda surfaces. A 2:30 PM twilight tee time lets your group watch sunset reflect over the lakes and finish cleanly under stadium-grade lighting—followed by hot showers, dry/wet saunas, and jacuzzi recovery inside the 10,000 sqm clubhouse.",
+    "Because Hanoi executives and Korean corporate groups book Long Bien heavily on weekday afternoons and weekends, AGS locks in confirmed A+B tee blocks and slots Long Bien as an effortless arrival or departure round alongside <a href=\"/courses/vietnam/sky-lake/\" style=\"color:#D4AF37;text-decoration:underline;\">Sky Lake</a>, <a href=\"/courses/vietnam/legend-hill/\" style=\"color:#D4AF37;text-decoration:underline;\">BRG Legend Hill</a>, and <a href=\"/courses/vietnam/van-tri-golf-club/\" style=\"color:#D4AF37;text-decoration:underline;\">Van Tri Golf Club</a> from five-star bases like <a href=\"/accommodations/vietnam/sofitel-metropole-hanoi/\" style=\"color:#D4AF37;text-decoration:underline;\">Sofitel Legend Metropole</a> or <a href=\"/accommodations/vietnam/capella-hanoi/\" style=\"color:#D4AF37;text-decoration:underline;\">Capella Hanoi</a>."
+  ],
+  "decisionTables": {
+    "costHeading": "Long Bien Golf Club 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Quoted in USD (international benchmark) with approximate AUD conversions for Australian touring groups. Covers 18-hole championship green fee, mandatory 1-on-1 caddie fee, shared motorized cart, floodlight allocation for twilight/night play, and luxury private touring vehicle transfers (excludes customary $20–$25 USD / approx. ~$31–$38 AUD post-round cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$145 – $215 USD pp",
+        "roundBandAudNote": "(approx. ~$225 – $330 AUD)",
+        "stayPlayUsd": "From $1,580 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,435 AUD twin-share)",
+        "includedHighlights": "4 Hanoi & Northern rounds (incl. Long Bien twilight or arrival round), 6 nights 5-star Hoan Kiem heritage hotel, luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$135 – $200 USD pp",
+        "roundBandAudNote": "(approx. ~$210 – $310 AUD)",
+        "stayPlayUsd": "From $1,485 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,285 AUD twin-share)",
+        "includedHighlights": "Consecutive A+B championship tee slots, shared private touring vehicle savings (-6% pp), luggage storage on airport transfer days"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$130 – $190 USD pp",
+        "roundBandAudNote": "(approx. ~$200 – $295 AUD)",
+        "stayPlayUsd": "From $1,420 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,185 AUD twin-share)",
+        "includedHighlights": "Three consecutive tee times, 2-tier 52-bay warm-up range access, clubhouse banquet dining & full luxury private touring fleet (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "Long Bien Golf Club Playability, Night Golf & Routing Strategy",
+    "playabilityRows": [
+      {
+        "factor": "Best Tee-Time Window",
+        "recommendation": "07:30 AM Morning or 2:30 PM Twilight-to-Lights",
+        "tacticalNote": "Early morning avoids Hanoi rush-hour bridge traffic; a 2:30 PM twilight start beats midday heat and finishes dramatically under full 27-hole LED floodlights."
+      },
+      {
+        "factor": "Preferred 18-Hole Loop",
+        "recommendation": "Course A + Course B (Par 72, 6,707 yds Blue)",
+        "tacticalNote": "Course A (3,433 yds) and Course B (3,274 yds) deliver the strongest Nelson & Haworth risk-reward water carries and bold bunkering; Course C (3,083 yds, Par 35) suits relaxed warm-up or replay nines."
+      },
+      {
+        "factor": "Turf & Green Strategy",
+        "recommendation": "Play below the hole on TifEagle greens",
+        "tacticalNote": "Platinum Paspalum fairways offer crisp lies, while elevated, multi-tiered TifEagle Bermuda greens run slick—favor center-green approaches over peninsula water flags."
+      },
+      {
+        "factor": "Transfer & Circuit Pairing",
+        "recommendation": "20–25 min Old Quarter / 35–40 min Noi Bai Airport",
+        "tacticalNote": "Slot Long Bien on Day 1 (arrival) or final day before an evening departure, pairing with longer-transfer Hanoi icons Sky Lake, BRG Legend Hill, and Thanh Lanh Valley."
+      }
+    ]
+  },
+  "scorecard": {
+    "itemName": "Long Bien Golf Club",
+    "itemImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/long-bien-hanoi/long-bien-golf-club-hanoi-aerial-clubhouse-1.webp",
+    "overallScore": 4.6,
+    "maxScore": 5,
+    "gradeBadge": "27-Hole Floodlit Hanoi City Golf • Nelson & Haworth",
+    "experienceTier": "V",
+    "inspectionDate": "Site-Verified by AGS On-Ground Team",
+    "criteria": [
+      {
+        "label": "CBD Proximity & 27-Hole Night Golf",
+        "score": 9.7,
+        "highlight": "20 min from Old Quarter • Full LED lights"
+      },
+      {
+        "label": "Nelson & Haworth Water & Bunker Design",
+        "score": 9.2,
+        "highlight": "Platinum Paspalum & TifEagle greens"
+      },
+      {
+        "label": "Caddie Pace & Urban Operations",
+        "score": 9.1,
+        "highlight": "Drilled for high-volume twilight play"
+      },
+      {
+        "label": "Flagship 10,000 sqm Clubhouse & Range",
+        "score": 9.6,
+        "highlight": "600 lockers, spa, jacuzzi & 52-bay range"
+      }
+    ],
+    "verdict": "Hanoi's closest and most versatile 27-hole championship complex. Nelson & Haworth's lakeside bunkering, fast TifEagle Bermuda greens, 10,000 sqm clubhouse, and full 27-hole floodlighting make Long Bien the smartest arrival, twilight, or departure round in Northern Vietnam."
+  },
+  "faqs": [
+    {
+      "q": "How close is Long Bien Golf Club to Hanoi's Old Quarter and Noi Bai Airport?",
+      "a": "Long Bien Golf Club sits in Phuc Dong Ward just 10 km east of Hoan Kiem Lake—typically 20 to 25 minutes by luxury private touring vehicle from central Hanoi hotels such as Sofitel Legend Metropole or Capella Hanoi, and 35 to 40 minutes from Noi Bai International Airport (HAN)."
+    },
+    {
+      "q": "Does Long Bien Golf Club offer floodlit night golf across all 27 holes?",
+      "a": "Yes. All three nine-hole loops (Courses A, B, and C) are equipped with international-standard LED floodlighting. Booking a 2:30 PM to 4:00 PM twilight tee time lets touring groups avoid peak afternoon heat and finish under bright evening lights."
+    },
+    {
+      "q": "Which 18-hole combination is best among Long Bien's 27 holes?",
+      "a": "Course A (Par 36, 3,433 yards Blue) paired with Course B (Par 36, 3,274 yards Blue) forms the flagship Par 72, 6,707-yard championship test (7,083 yards Gold) with the most dramatic lakeside peninsula greens. Course C (Par 35, 3,083 yards) pairs neatly with A or B for a faster-paced Par 71 round."
+    },
+    {
+      "q": "Can we shower, dine, and store luggage at Long Bien before an evening flight from Hanoi?",
+      "a": "Yes. The 10,000 sqm clubhouse features nearly 600 modern lockers, hot showers, dry and wet saunas, jacuzzi recovery pools, and full restaurant dining. Your dedicated AGS private touring vehicle securely holds your luggage during the round before transferring your group straight to Noi Bai Airport."
+    }
+  ],
+  "nav": {
+    "prev": {
+      "title": "BRG Legend Hill Golf Resort",
+      "path": "/courses/vietnam/legend-hill/"
+    },
+    "next": {
+      "title": "Long Thanh Golf Resort",
+      "path": "/courses/vietnam/long-thanh/"
+    }
+  }
+}

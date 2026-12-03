@@ -408,7 +408,7 @@ if (!mainAccomHub.includes('getAllAccommodationsByCountry') || !mainAccomHub.inc
 }
 
 if (orphanErrors === 0) {
-  reportPass('All 67 courses and 46 accommodations are connected in Tier 1 hubs, destination hubs, and CourseNavigation rings');
+  reportPass('All 68 courses and 46 accommodations are connected in Tier 1 hubs, destination hubs, and CourseNavigation rings');
 }
 
 // ─── 7. SITEMAP, ROBOTS, GALLERY NOINDEX & LEGAL PAGES AUDIT ──────────────
@@ -592,11 +592,11 @@ console.log('\n--- 11. Banned Patterns, Nested Anchors & Airline Audit ---');
     }
   }
 
-  // Verify all 67 courses have valid Blue-Tee integer yardage (not 7000) and par (70-73) matching courses-catalog.json
+  // Verify all 68 courses have valid Blue-Tee integer yardage (not 7000) and par (70-73) matching courses-catalog.json
   const catalogPath = path.join(rootDir, 'src/data/courses-catalog.json');
   if (fs.existsSync(catalogPath)) {
     const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
-    if (catalog.length !== 67) fail(`courses-catalog.json must have 67 courses (found ${catalog.length})`);
+    if (catalog.length !== 68) fail(`courses-catalog.json must have 68 courses (found ${catalog.length})`);
     for (const c of catalog) {
       if (!Number.isInteger(c.par) || c.par < 70 || c.par > 73) {
         fail(`Invalid par (${c.par}) for course ${c.country}/${c.slug}`);

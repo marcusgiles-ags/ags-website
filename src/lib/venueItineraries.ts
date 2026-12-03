@@ -186,7 +186,7 @@ export function getVenueItineraries(
   // Determine regional signature tour
   let signatureTour: VenueItineraryTour;
   if (isVietnam) {
-    if (text.includes('hanoi') || text.includes('legend-hill') || text.includes('sky-lake') || text.includes('thanh-lanh') || text.includes('halong') || text.includes('metropole') || text.includes('capella')) {
+    if (text.includes('hanoi') || text.includes('long-bien') || text.includes('legend-hill') || text.includes('sky-lake') || text.includes('thanh-lanh') || text.includes('halong') || text.includes('metropole') || text.includes('capella')) {
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_north;
     } else if (text.includes('saigon') || text.includes('ho-tram') || text.includes('bluffs') || text.includes('reverie') || text.includes('caravelle') || text.includes('park-hyatt')) {
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_south;
@@ -231,7 +231,7 @@ export function getVenueItineraries(
     // Fallback based on region
     let fallbackSlugs: string[] = [];
     if (isVietnam) {
-      if (text.includes('hanoi') || text.includes('north') || text.includes('halong') || text.includes('yen-tu')) {
+      if (text.includes('hanoi') || text.includes('long-bien') || text.includes('north') || text.includes('halong') || text.includes('yen-tu')) {
         fallbackSlugs = ['hanoi-heritage-golf-classic', 'vietnam-north-to-south-trilogy'];
       } else if (text.includes('saigon') || text.includes('south') || text.includes('bluffs') || text.includes('ho-tram')) {
         fallbackSlugs = ['saigon-bluffs-ho-tram-executive', 'vietnam-north-to-south-trilogy'];

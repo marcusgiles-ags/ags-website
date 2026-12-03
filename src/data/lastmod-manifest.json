@@ -200,8 +200,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/courses/page.tsx": {
-  "hash": "fee79b65f66c996d",
-  "lastmod": "2026-12-01"
+  "hash": "f966c9cfa9d49f17",
+  "lastmod": "2026-12-03"
  },
  "src/app/destinations/cambodia/[slug]/page.tsx": {
   "hash": "e4120a166e7e6378",
@@ -276,8 +276,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/destinations/vietnam/courses/page.tsx": {
-  "hash": "c5342628191f5302",
-  "lastmod": "2026-12-01"
+  "hash": "1db32ed532796243",
+  "lastmod": "2026-12-03"
  },
  "src/app/destinations/vietnam/culinary/page.tsx": {
   "hash": "6772c27065c73378",
@@ -324,8 +324,8 @@
   "lastmod": "2026-10-30"
  },
  "src/app/page.tsx": {
-  "hash": "4a5f042d18396c05",
-  "lastmod": "2026-11-25"
+  "hash": "0fd39b8d37e58c27",
+  "lastmod": "2026-12-03"
  },
  "src/app/privacy-policy/page.tsx": {
   "hash": "d57a21f474494f54",
@@ -768,12 +768,16 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/vietnam/legend-hill.json": {
-  "hash": "c910e1d55ac6fec0",
-  "lastmod": "2026-11-24"
+  "hash": "d211898fc0e1eced",
+  "lastmod": "2026-12-03"
+ },
+ "src/data/courses/vietnam/long-bien-golf-club.json": {
+  "hash": "a8ef71ba1534310a",
+  "lastmod": "2026-12-03"
  },
  "src/data/courses/vietnam/long-thanh.json": {
-  "hash": "0edd89cfeabe7bda",
-  "lastmod": "2026-11-20"
+  "hash": "329d0073574ffb3a",
+  "lastmod": "2026-12-03"
  },
  "src/data/courses/vietnam/montgomerie-links.json": {
   "hash": "4397ba210bab58e9",
