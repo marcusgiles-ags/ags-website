@@ -192,7 +192,7 @@ export function getVenueItineraries(
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_south;
     } else if (text.includes('an-bang') || text.includes('hoiana')) {
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_anbang_society;
-    } else if (text.includes('palm-gardens') || text.includes('vinpearl-nam-hoi-an') || text.includes('montgomerie') || text.includes('anantara-hoi-an') || text.includes('namia') || text.includes('almanity') || text.includes('little-riverside') || text.includes('bel-marina')) {
+    } else if (text.includes('palm-gardens') || text.includes('vinpearl-nam-hoi-an') || text.includes('montgomerie') || text.includes('anantara-hoi-an') || text.includes('namia') || text.includes('almanity') || text.includes('little-riverside') || text.includes('allegro') || text.includes('bel-marina')) {
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_hoian_bliss;
     } else if (text.includes('ba-na-hills') || text.includes('m-hotel') || text.includes('chicland') || text.includes('fusion-resort-villa-da-nang')) {
       signatureTour = REGIONAL_SIGNATURE_TOURS.vietnam_coastal_sprint;

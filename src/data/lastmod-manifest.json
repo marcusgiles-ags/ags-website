@@ -36,8 +36,8 @@
   "lastmod": "2026-11-23"
  },
  "src/app/accommodations/page.tsx": {
-  "hash": "b07ae7d7fa2186eb",
-  "lastmod": "2026-11-25"
+  "hash": "5542211ab539d3c6",
+  "lastmod": "2026-12-03"
  },
  "src/app/accommodations/thailand/amanpuri/page.tsx": {
   "hash": "d14f4e8aba0644bb",
@@ -78,6 +78,10 @@
  "src/app/accommodations/thailand/v-villas-hua-hin/page.tsx": {
   "hash": "c0189abdbe2a9d47",
   "lastmod": "2026-11-20"
+ },
+ "src/app/accommodations/vietnam/allegro-hoi-an/page.tsx": {
+  "hash": "f79bccaf29a50d88",
+  "lastmod": "2026-12-03"
  },
  "src/app/accommodations/vietnam/almanity-hoi-an/page.tsx": {
   "hash": "f8bb04688d6355de",
@@ -268,8 +272,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/destinations/vietnam/accommodations/page.tsx": {
-  "hash": "c4c6b7f4c9f4c0db",
-  "lastmod": "2026-11-25"
+  "hash": "a265c59c2208ecf7",
+  "lastmod": "2026-12-03"
  },
  "src/app/destinations/vietnam/course-conditions/page.tsx": {
   "hash": "e12f76887e124e6a",

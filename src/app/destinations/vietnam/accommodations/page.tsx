@@ -259,12 +259,12 @@ export default function VietnamAccommodations() {
             <section className="section" style={{ backgroundColor: 'var(--color-primary)', paddingTop: '6rem', paddingBottom: '4rem' }}>
                 <div className="container">
                     <h2 className="text-center" style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(2.5rem, 4vw, 3rem)', fontWeight: 700, marginBottom: '0.75rem' }}>Vietnam Luxury Accommodations</h2>
-                    <p className="text-center" style={{ color: 'rgba(248,250,252,0.6)', marginBottom: '3rem', fontSize: '1.05rem' }}>26 premium properties across Central, South & North Vietnam</p>
+                    <p className="text-center" style={{ color: 'rgba(248,250,252,0.6)', marginBottom: '3rem', fontSize: '1.05rem' }}>27 premium properties across Central, South & North Vietnam</p>
                     {['Central Coast', 'South', 'North'].map((region, idx) => {
                         let regionAccs = accommodations;
-                        if (region === 'Central Coast') regionAccs = accommodations.slice(0, 14);
-                        if (region === 'South') regionAccs = accommodations.slice(14, 20);
-                        if (region === 'North') regionAccs = accommodations.slice(20, 26);
+                        if (region === 'Central Coast') regionAccs = accommodations.slice(0, 15);
+                        if (region === 'South') regionAccs = accommodations.slice(15, 21);
+                        if (region === 'North') regionAccs = accommodations.slice(21, 27);
 
                         return (
                             <div key={region} style={{ marginBottom: idx === 2 ? '0' : '5rem' }}>
@@ -363,6 +363,7 @@ const accommodations: AccommodationData[] = [
     { title: "Namia River Retreat", image: "/images/accommodations/vietnam/namia-river-retreat-hoi-an/vietnam-luxury-hotel-namia-river-retreat-hoi-an-hero.webp", subtitle: "Riverside Boutique Retreat", desc: "A secluded boutique wellness retreat on the Thu Bon River, offering exclusive pool villas and deep recovery for golfers in Central Vietnam.", linkPath: "/accommodations/vietnam/namia-river-retreat-hoi-an/" },
     { title: "Anantara Hoi An Resort", image: "/images/accommodations/vietnam/anantara-hoi-an/vietnam-luxury-hotel-hero-anantara-hoi-an-hotel-exterior.webp", subtitle: "Riverside Heritage Resort", desc: "A luxurious 5-star heritage resort on the banks of the Thu Bon River, blending French colonial architecture with world-class Anantara service for visiting golfers.", linkPath: "/accommodations/vietnam/anantara-hoi-an/" },
     { title: "Little Riverside Hoi An", image: "/images/accommodations/vietnam/little-riverside-hoi-an/little-riverside-hoi-an-riverfront.webp", subtitle: "Riverside Boutique Hotel", desc: "A boutique 5-star luxury hotel on the banks of the Thu Bon River, featuring traditional Faifo architecture and a spectacular rooftop pool.", linkPath: "/accommodations/vietnam/little-riverside-hoi-an/" },
+    { title: "Allegro Hoi An", image: "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-lantern-pool-hero.webp", subtitle: "Boutique Heritage Hotel", desc: "A vibrant 5-star boutique sanctuary five minutes on foot from Hoi An Ancient Town, offering spacious private-balcony suites, a lantern-lit courtyard pool, and Ozone Spa.", linkPath: "/accommodations/vietnam/allegro-hoi-an/" },
     { title: "Chicland Da Nang Hotel", image: "/images/accommodations/vietnam/chicland-da-nang/vietnam-luxury-hotel-chicland-da-nang-hero.webp", subtitle: "Eco-Chic City Beach Hotel", desc: "An eco-chic beachfront hotel wrapped in vertical gardens, offering a modern urban sanctuary on Da Nang's vibrant My Khe Beach.", linkPath: "/accommodations/vietnam/chicland-da-nang/" },
     { title: "Fusion Resort & Villas Da Nang", image: "/images/accommodations/vietnam/fusion-resort-villa-da-nang/vietnam-luxury-hotel-hero-fusion-resort-villa-da-nang-aerial-view.webp", subtitle: "Beachfront Wellness Resort", desc: "A premium wellness-focused beachfront resort offering private pool villas and all-inclusive spa treatments, located just minutes from Da Nang's top golf courses.", linkPath: "/accommodations/vietnam/fusion-resort-villa-da-nang/" },
     { title: "TIA Wellness Resort", image: "/images/accommodations/vietnam/TIA-wellness-resort-danang/tia-wellness-resort-on-the-beach.webp", subtitle: "Beachfront Wellness Resort", desc: "A groundbreaking wellness resort in Da Nang offering private pool villas and inclusive daily spa treatments, serving as the ultimate rejuvenating base for Central Vietnam golf tours.", linkPath: "/accommodations/vietnam/tia-wellness-resort-danang/" },

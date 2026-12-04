@@ -1151,6 +1151,21 @@
     }
   },
   "accommodations": {
+    "allegro-hoi-an": {
+      "slug": "allegro-hoi-an",
+      "country": "vietnam",
+      "name": "Allegro Hoi An - A Little Luxury Hotel & Spa",
+      "href": "/accommodations/vietnam/allegro-hoi-an/",
+      "heroImage": "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-lantern-pool-hero.webp",
+      "images": [
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-lantern-pool-hero.webp",
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-junior-suite.webp",
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-balcony-twin-suite.webp",
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-melody-dining.webp",
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-indochine-lounge.webp",
+        "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-evening-facade.webp"
+      ]
+    },
     "almanity-hoi-an": {
       "slug": "almanity-hoi-an",
       "country": "vietnam",

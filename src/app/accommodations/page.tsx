@@ -173,7 +173,7 @@ export default function GlobalAccommodations() {
                                             Vietnam Courses <span style={{ fontSize: '1rem' }}>&rarr;</span>
                                         </Link>
                                         <span style={{ fontSize: '0.75rem', color: 'rgba(248, 250, 252, 0.55)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '0.35rem', display: 'block' }}>
-                                            35 Courses • 32 Properties
+                                            35 Courses • 33 Properties
                                         </span>
                                     </td>
                                     <td style={{ padding: '1.25rem', verticalAlign: 'top', color: '#F8FAFC', lineHeight: 1.6, fontSize: '0.92rem' }}>
@@ -372,7 +372,7 @@ export default function GlobalAccommodations() {
                             "@type": "CollectionPage",
                             "@id": "https://www.asiagolfspecialists.com/accommodations/",
                             "name": "Luxury Golf Accommodation — Asia Golf Specialists",
-                            "description": "50 handpicked 5-star resorts, private villas, and luxury hotels across Vietnam, Thailand, and Cambodia, selected by Asia Golf Specialists for golf proximity and recovery quality.",
+                            "description": "51 handpicked 5-star resorts, private villas, and luxury hotels across Vietnam, Thailand, and Cambodia, selected by Asia Golf Specialists for golf proximity and recovery quality.",
                             "url": "https://www.asiagolfspecialists.com/accommodations/",
                             "dateModified": "2026-05-01",
                             "publisher": buildPublisherRef()

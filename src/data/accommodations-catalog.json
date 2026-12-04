@@ -1,6 +1,14 @@
 [
   {
     "country": "vietnam",
+    "slug": "allegro-hoi-an",
+    "url": "/accommodations/vietnam/allegro-hoi-an/",
+    "name": "Allegro Hoi An - A Little Luxury Hotel & Spa",
+    "addressLocality": "Hoi An",
+    "heroImage": "/images/accommodations/vietnam/allegro-hoi-an/vietnam-luxury-hotel-allegro-hoi-an-lantern-pool-hero.webp"
+  },
+  {
+    "country": "vietnam",
     "slug": "almanity-hoi-an",
     "url": "/accommodations/vietnam/almanity-hoi-an/",
     "name": "Almanity Hoi An Wellness Resort",
