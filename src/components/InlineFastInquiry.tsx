@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { captureAttribution, getAttribution, buildTrackedSourceUrl } from "@/lib/attribution";
 
 interface InlineFastInquiryProps {
@@ -25,6 +25,21 @@ export default function InlineFastInquiry({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const startedRef = useRef(false);
+
+  const emitFastInquiryStart = (trigger: string) => {
+    if (startedRef.current || typeof window === "undefined") return;
+    startedRef.current = true;
+    const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      event: "fast_inquiry_start",
+      form_type: "fast_inquiry",
+      trigger_field: trigger,
+      package_title: packageTitle,
+      destination,
+    });
+  };
 
   useEffect(() => {
     const attr = captureAttribution() || getAttribution();
@@ -295,7 +310,10 @@ export default function InlineFastInquiry({
                   <button
                     key={tier.id}
                     type="button"
-                    onClick={() => setGroupSize(tier.id)}
+                    onClick={() => {
+                      emitFastInquiryStart("group_size");
+                      setGroupSize(tier.id);
+                    }}
                     style={{
                       padding: "0.6rem 0.5rem",
                       backgroundColor:
@@ -336,7 +354,10 @@ export default function InlineFastInquiry({
                 </label>
                 <select
                   value={travelMonth}
-                  onChange={(e) => setTravelMonth(e.target.value)}
+                  onChange={(e) => {
+                    emitFastInquiryStart("travel_window");
+                    setTravelMonth(e.target.value);
+                  }}
                   style={{
                     width: "100%",
                     padding: "0.75rem 1rem",
@@ -348,7 +369,6 @@ export default function InlineFastInquiry({
                     outline: "none",
                   }}
                 >
-                  <option value="November 2026 (Peak Season)">November 2026 (Peak Season)</option>
                   <option value="December 2026 (Peak Season)">December 2026 (Peak Season)</option>
                   <option value="January 2027 (Peak Season)">January 2027 (Peak Season)</option>
                   <option value="February 2027 (Peak Season)">February 2027 (Peak Season)</option>
@@ -413,6 +433,7 @@ export default function InlineFastInquiry({
                   required
                   placeholder="e.g. Dave Mitchell"
                   value={name}
+                  onFocus={() => emitFastInquiryStart("name")}
                   onChange={(e) => setName(e.target.value)}
                   style={{
                     width: "100%",
@@ -579,6 +600,17 @@ export default function InlineFastInquiry({
               <span>⚡ 24-Hour Guaranteed Response</span>
               <span>🇦🇺 Australian Expat Owned &amp; Operated</span>
             </div>
+            <p style={{ margin: 0, textAlign: "center", fontSize: "0.74rem", color: "rgba(248, 250, 252, 0.45)" }}>
+              By submitting, you agree to our{" "}
+              <a href="/privacy-policy/" target="_blank" style={{ color: "#D4AF37", textDecoration: "underline" }}>
+                Privacy Policy
+              </a>{" "}
+              &amp;{" "}
+              <a href="/terms-of-service/" target="_blank" style={{ color: "#D4AF37", textDecoration: "underline" }}>
+                Terms of Service
+              </a>
+              .
+            </p>
           </form>
         )}
       </div>

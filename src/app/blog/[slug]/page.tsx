@@ -697,6 +697,7 @@ export default async function BlogPost({
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.65rem", fontSize: "0.9rem" }}>
                 <li><Link href="/courses/vietnam/hoiana-shores/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Hoiana Shores Golf Club (Par 71 • 6,554 yds)</Link></li>
                 <li><Link href="/courses/vietnam/ba-na-hills/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Ba Na Hills Golf Club (Floodlit Night Golf)</Link></li>
+                <li><Link href="/courses/vietnam/legend-hill/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>BRG Legend Hill Hanoi (Nicklaus Twin Greens)</Link></li>
                 <li><Link href="/courses/vietnam/kn-golf-links/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>KN Golf Links Cam Ranh (Par 72 • 6,345 yds)</Link></li>
                 <li><Link href="/courses/thailand/siam-country-club/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Siam Country Club Old Course (Pattaya)</Link></li>
                 <li><Link href="/courses/thailand/black-mountain/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Black Mountain Golf Club (Hua Hin)</Link></li>
@@ -710,6 +711,7 @@ export default async function BlogPost({
                 Essential Tour Planning Guides
               </h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.65rem", fontSize: "0.9rem" }}>
+                <li><Link href="/blog/top-10-golf-courses-vietnam-2026/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Top 10 Golf Courses in Vietnam (2026/27 Ranked)</Link></li>
                 <li><Link href="/blog/golf-holidays-from-australia/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Golf Holidays from Australia: Flights &amp; Bag Rules</Link></li>
                 <li><Link href="/blog/7-day-vietnam-golf-itinerary/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>7-Day Vietnam Central Coast Golf Itinerary</Link></li>
                 <li><Link href="/blog/10-day-vietnam-thailand-golf-itinerary/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>10-Day Vietnam &amp; Thailand Golf Itinerary</Link></li>

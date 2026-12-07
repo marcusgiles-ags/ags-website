@@ -86,6 +86,59 @@
     "prefix": "Experience the",
     "gold": "Legend"
   },
+  "decisionTables": {
+    "costHeading": "BRG Legend Hill 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Standard rates are quoted in USD (international golf travel benchmark) with approximate AUD conversions for Australian groups. Pricing includes 18-hole green fee on Nicklaus Design's twin-green layout, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicles from Hanoi hotels or Noi Bai Airport (excludes customary $20–$25 USD / approx. ~$31–$38 AUD cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$145 – $195 USD pp",
+        "roundBandAudNote": "(approx. ~$225 – $300 AUD)",
+        "stayPlayUsd": "From $1,420 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,190 AUD twin-share)",
+        "includedHighlights": "4 Hanoi rounds (BRG Legend Hill, Sky Lake, Thanh Lanh Valley & Long Bien), 6 nights 5-star Hanoi stay (Capella or Sofitel Metropole), luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$138 – $185 USD pp",
+        "roundBandAudNote": "(approx. ~$212 – $285 AUD)",
+        "stayPlayUsd": "From $1,335 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,055 AUD twin-share)",
+        "includedHighlights": "Back-to-back arrival/departure tee slots 15–20 min from Noi Bai (HAN), shared luxury private touring vehicle savings (-6% pp) & VIP luggage storage"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$130 – $175 USD pp",
+        "roundBandAudNote": "(approx. ~$200 – $270 AUD)",
+        "stayPlayUsd": "From $1,275 USD pp",
+        "stayPlayAudNote": "(approx. ~$1,965 AUD twin-share)",
+        "includedHighlights": "Three consecutive morning tee slots, optional 36-hole twin-green competition day (Green A + Green B), full luxury touring fleet & Ha Long Bay add-on logistics (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "BRG Legend Hill Playability, Twin-Green Strategy & Hanoi Logistics",
+    "playabilityRows": [
+      {
+        "factor": "Nicklaus Twin-Green Strategy",
+        "recommendation": "Play Blue Tees & Confirm Green A vs Green B Daily",
+        "tacticalNote": "Every hole features two separate Nicklaus greens with distinct approach angles and bunkering; ask your caddie on the tee which green complex is active so your drive sets up the open quadrant."
+      },
+      {
+        "factor": "Tee Box & Handicap Fit",
+        "recommendation": "Blue (6,530 yds) or White (6,040 yds)",
+        "tacticalNote": "Generous Soc Son foothill fairways welcome 10–24 handicaps off the tee, while elevated, well-guarded Paspalum greens demand accurate iron carry."
+      },
+      {
+        "factor": "Best Season & Tee Window",
+        "recommendation": "October – April (Cool 18–26°C Dry Air)",
+        "tacticalNote": "Northern Vietnam enjoys crisp autumn/winter golf when Central Vietnam hits monsoon; during May–September, book 6:30 AM – 7:30 AM starts before midday humidity."
+      },
+      {
+        "factor": "Airport & Circuit Pairing",
+        "recommendation": "15–20 min Noi Bai (HAN) / 45 min Old Quarter",
+        "tacticalNote": "Ideal arrival or departure round on a Hanoi or North-to-Central itinerary pairing BRG Legend Hill with Sky Lake, Thanh Lanh Valley, and Da Nang's Hoiana Shores."
+      }
+    ]
+  },
   "schema": {
     "name": "BRG Legend Hill Golf Resort",
     "description": "Play BRG Legend Hill, Vietnam",

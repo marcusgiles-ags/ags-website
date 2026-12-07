@@ -40,8 +40,8 @@
   "lastmod": "2026-12-03"
  },
  "src/app/accommodations/thailand/amanpuri/page.tsx": {
-  "hash": "d14f4e8aba0644bb",
-  "lastmod": "2026-11-20"
+  "hash": "919a4f05f75be2ac",
+  "lastmod": "2026-12-07"
  },
  "src/app/accommodations/thailand/banyan-tree-phuket/page.tsx": {
   "hash": "d1d61ecf0666e9a6",
@@ -192,8 +192,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/blog/[slug]/page.tsx": {
-  "hash": "01a5efd650934fc2",
-  "lastmod": "2026-12-01"
+  "hash": "5958c1dc19b3de7c",
+  "lastmod": "2026-12-07"
  },
  "src/app/blog/page.tsx": {
   "hash": "dd9f301a9c9de7cc",
@@ -320,8 +320,8 @@
   "lastmod": "2026-10-19"
  },
  "src/app/packages/[slug]/page.tsx": {
-  "hash": "50fbddc6296eb654",
-  "lastmod": "2026-12-01"
+  "hash": "7030ffa41387dc45",
+  "lastmod": "2026-12-07"
  },
  "src/app/packages/page.tsx": {
   "hash": "c979e466aa7b6dd9",
@@ -340,8 +340,8 @@
   "lastmod": "2026-10-22"
  },
  "src/app/quote/page.tsx": {
-  "hash": "dd14e647a1187f9d",
-  "lastmod": "2026-12-01"
+  "hash": "0ef9a655eab8ab46",
+  "lastmod": "2026-12-07"
  },
  "src/app/quote/thank-you/page.tsx": {
   "hash": "7e2f79c3a0d3556a",
@@ -420,8 +420,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/trade-portal/page.tsx": {
-  "hash": "70b3ba4210cb756c",
-  "lastmod": "2026-11-07"
+  "hash": "754fb28dcc1f69a8",
+  "lastmod": "2026-12-07"
  },
  "src/app/trade-portal/tours/hoi-an-beachfront-bliss/page.tsx": {
   "hash": "de1008bbea841903",
@@ -448,8 +448,8 @@
   "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/7-day-vietnam-golf-itinerary.json": {
-  "hash": "72c4282cc71f1c20",
-  "lastmod": "2026-11-20"
+  "hash": "5eabf093b51445dc",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/asia-golf-specialists-vs-ata-holidays.json": {
   "hash": "db4436b92eb40ecb",
@@ -492,16 +492,16 @@
   "lastmod": "2026-10-22"
  },
  "src/data/blog-posts/best-time-to-golf-in-thailand.json": {
-  "hash": "034dbde6a7619a72",
-  "lastmod": "2026-11-23"
+  "hash": "b65205c0768b8f8a",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/best-time-to-golf-in-vietnam.json": {
-  "hash": "eb9cfa11d3b749c5",
-  "lastmod": "2026-11-24"
+  "hash": "c8d75e9f231c6c6b",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/caddie-culture-southeast-asia.json": {
-  "hash": "77e0f42cf1d698aa",
-  "lastmod": "2026-12-01"
+  "hash": "bbdfae958975c59b",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/corporate-executive-retreats.json": {
   "hash": "3ac809ed2e8c2db0",
@@ -516,8 +516,8 @@
   "lastmod": "2026-11-12"
  },
  "src/data/blog-posts/da-nang-golf-guide-2026.json": {
-  "hash": "e31d9ddc8343a003",
-  "lastmod": "2026-11-25"
+  "hash": "0954e9e1ae026e34",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/end-of-season-football-club-golf-trips.json": {
   "hash": "0f9151b5e7f311d8",
@@ -580,8 +580,8 @@
   "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/top-10-golf-courses-vietnam-2026.json": {
-  "hash": "8ac56c60dee25bf8",
-  "lastmod": "2026-12-01"
+  "hash": "f8d5d4cad51948a0",
+  "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/vietnam-vs-thailand-golf-holiday.json": {
   "hash": "a8beba50fd383b66",
@@ -652,8 +652,8 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/thailand/black-mountain.json": {
-  "hash": "be3ead3b17806a76",
-  "lastmod": "2026-11-20"
+  "hash": "2a809882da982e28",
+  "lastmod": "2026-12-07"
  },
  "src/data/courses/thailand/blue-canyon.json": {
   "hash": "2881ecd6a5ac7085",
@@ -720,8 +720,8 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/vietnam/ba-na-hills.json": {
-  "hash": "df24f4ed36e66ec6",
-  "lastmod": "2026-12-01"
+  "hash": "f548c5c426d632ba",
+  "lastmod": "2026-12-07"
  },
  "src/data/courses/vietnam/brg-da-nang-nicklaus.json": {
   "hash": "bee2dd44879bede1",
@@ -772,8 +772,8 @@
   "lastmod": "2026-11-20"
  },
  "src/data/courses/vietnam/legend-hill.json": {
-  "hash": "d211898fc0e1eced",
-  "lastmod": "2026-12-03"
+  "hash": "1fd583a616d4adc2",
+  "lastmod": "2026-12-07"
  },
  "src/data/courses/vietnam/long-bien-golf-club.json": {
   "hash": "a8ef71ba1534310a",

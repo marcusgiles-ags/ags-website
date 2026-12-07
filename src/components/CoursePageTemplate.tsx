@@ -36,7 +36,7 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
       <Navbar />
 
       {/* Heritage Hero */}
-      <header className="hero" style={{ minHeight: "66vh", paddingTop: "6.5rem", paddingBottom: "3.5rem" }}>
+      <header className="hero" style={{ minHeight: "54vh", paddingTop: "5.5rem", paddingBottom: "2.75rem" }}>
         <div
           style={{
             position: "absolute",
@@ -108,6 +108,38 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
             <span style={{ color: "rgba(248,250,252,0.4)" }}>|</span>
             <span style={{ color: "#D4AF37", fontWeight: 600 }}>{inspectionBadge}</span>
           </div>
+
+          {course.decisionTables?.costRows?.[0] && (
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "0.45rem 0.9rem",
+                maxWidth: "780px",
+                padding: "0.65rem 1.05rem",
+                marginBottom: "1.25rem",
+                borderRadius: "6px",
+                backgroundColor: "rgba(212, 175, 55, 0.12)",
+                border: "1px solid rgba(212, 175, 55, 0.45)",
+                fontSize: "0.86rem",
+                color: "#F8FAFC",
+              }}
+            >
+              <span style={{ color: "#D4AF37", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.74rem" }}>
+                2026/27 Guide Rates:
+              </span>
+              <span>
+                <strong>{course.decisionTables.costRows[0].roundBandUsd}</strong>{" "}
+                <span style={{ color: "rgba(248,250,252,0.75)" }}>{course.decisionTables.costRows[0].roundBandAudNote}</span>
+              </span>
+              <span style={{ color: "rgba(248,250,252,0.4)" }}>&bull;</span>
+              <span>
+                Stay &amp; Play <strong>{course.decisionTables.costRows[0].stayPlayUsd}</strong>{" "}
+                <span style={{ color: "rgba(248,250,252,0.75)" }}>{course.decisionTables.costRows[0].stayPlayAudNote}</span>
+              </span>
+            </div>
+          )}
 
           {/* Dual Above-the-Fold CTAs */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", alignItems: "center" }}>

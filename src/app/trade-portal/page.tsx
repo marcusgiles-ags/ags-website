@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
   CENTRAL_COAST_CLASSIC_TRADE,
   HOI_AN_CHAMPIONSHIP_WEEK_TRADE,
 } from "@/data/trade/trade-tours";
+import { TradePartnerBadge, TradePortalLink } from "@/components/trade/TradePortalLink";
 
 export const metadata: Metadata = {
   title: { absolute: "Travel Trade & Wholesale Portal | AGS" },
@@ -79,6 +79,7 @@ export default function TradePortalIndexPage() {
           textAlign: "center",
         }}
       >
+        <TradePartnerBadge />
         <div
           style={{
             display: "inline-block",
@@ -411,7 +412,7 @@ export default function TradePortalIndexPage() {
                 </div>
 
                 {/* Open Button */}
-                <Link
+                <TradePortalLink
                   href={t.route}
                   style={{
                     display: "block",
@@ -430,7 +431,7 @@ export default function TradePortalIndexPage() {
                   }}
                 >
                   Open Wholesale Rate Sheet &amp; Media Kit →
-                </Link>
+                </TradePortalLink>
               </div>
             </div>
           ))}
@@ -456,12 +457,12 @@ export default function TradePortalIndexPage() {
             This document and its nett pricing are proprietary to Asia Golf Specialists Pty Ltd. It must not be publicly published, indexed by web search engines, or distributed directly to consumer retail clients without applied agency margin.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: "1.5rem", flexWrap: "wrap" }}>
-            <Link href="/trade-portal/tours/the-central-coast-classic-7k9p4m/" style={{ color: "#CBD5E1", textDecoration: "none" }}>
+            <TradePortalLink href="/trade-portal/tours/the-central-coast-classic-7k9p4m/" style={{ color: "#CBD5E1", textDecoration: "none" }}>
               Central Coast Classic (Namia)
-            </Link>
-            <Link href="/trade-portal/tours/hoi-an-championship-week-8x2b5q/" style={{ color: "#CBD5E1", textDecoration: "none" }}>
+            </TradePortalLink>
+            <TradePortalLink href="/trade-portal/tours/hoi-an-championship-week-8x2b5q/" style={{ color: "#CBD5E1", textDecoration: "none" }}>
               Hoi An Championship Week (Palm Gardens)
-            </Link>
+            </TradePortalLink>
           </div>
         </div>
       </div>

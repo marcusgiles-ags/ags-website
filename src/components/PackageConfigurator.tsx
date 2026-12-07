@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { captureAttribution, getAttribution, buildTrackedSourceUrl } from '@/lib/attribution';
 
 interface PackageConfiguratorProps {
   packageSlug: string;
@@ -70,6 +71,12 @@ export default function PackageConfigurator({
 
   const [selectedDuration, setSelectedDuration] = useState<string>('mid');
   const [currency, setCurrency] = useState<'USD' | 'AUD'>('USD');
+  const [quickOpen, setQuickOpen] = useState<boolean>(false);
+  const [quickName, setQuickName] = useState<string>('');
+  const [quickContact, setQuickContact] = useState<string>('');
+  const [quickSubmitting, setQuickSubmitting] = useState<boolean>(false);
+  const [quickSubmitted, setQuickSubmitted] = useState<boolean>(false);
+  const [quickError, setQuickError] = useState<string>('');
 
   const activeGroup = GROUP_OPTIONS.find(g => g.id === selectedGroup) || GROUP_OPTIONS[0];
   const activeDuration = durationOptions.find(d => d.id === selectedDuration) || durationOptions[1];
@@ -87,6 +94,96 @@ export default function PackageConfigurator({
     estUsd: calculatedUsd.toString(),
     estAud: calculatedAud.toString()
   });
+
+  const handleQuickLockIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickName.trim() || !quickContact.trim()) {
+      setQuickError('Please enter your name and email or WhatsApp number.');
+      return;
+    }
+    const trimmed = quickContact.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+    const digitsOnly = trimmed.replace(/[^0-9]/g, '');
+    if (!isEmail && digitsOnly.length < 6) {
+      setQuickError('Please enter a valid email address or WhatsApp/phone number.');
+      return;
+    }
+
+    setQuickSubmitting(true);
+    setQuickError('');
+    const attr = captureAttribution() || getAttribution();
+    const activeRef = (attr?.ref || '').trim().toUpperCase();
+    const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
+
+    let telemetryProfile = null;
+    try {
+      const raw = localStorage.getItem('ags_telemetry');
+      if (raw) telemetryProfile = JSON.parse(raw);
+    } catch { /* silent */ }
+
+    const payload = {
+      name: quickName.trim(),
+      email: isEmail ? trimmed : `${digitsOnly}@whatsapp-lead.ags`,
+      phonePrefix: isEmail ? '+61' : '',
+      phone: !isEmail ? trimmed : '',
+      destination,
+      groupSize: activeGroup.label,
+      referralCode: activeRef || undefined,
+      message: `Configurator Quick Lock-In: "${packageTitle}" • ${activeGroup.label} • ${activeDuration.label} (${activeDuration.rounds}) — $${calculatedUsd.toLocaleString()} USD (approx. ~$${calculatedAud.toLocaleString()} AUD) pp est.`,
+      privacy_consent: true,
+      metadata: {
+        lead_source: attr?.initial_referrer || (typeof window !== 'undefined' ? document.referrer || 'Direct' : 'Direct'),
+        landing_page: buildTrackedSourceUrl(currentUrl, attr, activeRef),
+        first_landing_page: attr?.first_landing_page || currentUrl,
+        device_type: typeof window !== 'undefined' && /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+        package_title: packageTitle,
+        utm_source: attr?.utm_source,
+        utm_medium: attr?.utm_medium,
+        utm_campaign: attr?.utm_campaign,
+        utm_content: attr?.utm_content,
+        ref: activeRef || undefined,
+      },
+      telemetry: telemetryProfile,
+    };
+
+    try {
+      const res = await fetch('/api/leads/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        setQuickSubmitted(true);
+        if (typeof window !== 'undefined') {
+          const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+          if (w.dataLayer) {
+            w.dataLayer.push({
+              event: 'form_submission_enquiry',
+              form_type: 'package_configurator_quick',
+              package_slug: packageSlug,
+              package_title: packageTitle,
+              destination,
+              group_size: activeGroup.label,
+              estimated_usd: calculatedUsd,
+              estimated_aud: calculatedAud,
+              referral_code: activeRef || undefined,
+              utm_source: attr?.utm_source || undefined,
+              utm_medium: attr?.utm_medium || undefined,
+              utm_campaign: attr?.utm_campaign || undefined,
+              utm_content: attr?.utm_content || undefined,
+            });
+          }
+        }
+      } else {
+        const d = await res.json().catch(() => ({} as { error?: string }));
+        setQuickError(d.error || 'Could not submit right now. Please try the Full Custom Quote button or WhatsApp.');
+      }
+    } catch {
+      setQuickError('Connection error. Please try again or tap WhatsApp Concierge.');
+    } finally {
+      setQuickSubmitting(false);
+    }
+  };
 
   return (
     <div id="configure-trip" style={{
@@ -292,53 +389,170 @@ export default function PackageConfigurator({
           </div>
         </div>
 
-        <Link
-          href={`/quote/?${quoteParams.toString()}`}
-          rel="nofollow"
-          onClick={() => {
-            if (typeof window !== 'undefined') {
-              const w = window as any;
-              if (w.dataLayer) {
-                w.dataLayer.push({
-                  event: 'package_configurator_cta',
-                  package_slug: packageSlug,
-                  package_title: packageTitle,
-                  destination,
-                  group_size: activeGroup.label,
-                  duration: activeDuration.label,
-                  estimated_usd: calculatedUsd,
-                  estimated_aud: calculatedAud,
-                });
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={() => {
+              setQuickOpen(prev => !prev);
+              setQuickError('');
+            }}
+            style={{
+              display: 'inline-block',
+              backgroundColor: '#D4AF37',
+              color: '#050B1A',
+              padding: '0.9rem 1.65rem',
+              borderRadius: '4px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.09em',
+              fontWeight: 700,
+              fontSize: '0.84rem',
+              border: 'none',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 4px 14px rgba(212,175,55,0.3)',
+            }}
+          >
+            {quickOpen ? 'Hide Quick Lock-In ×' : 'Lock In This Estimate (2 Fields) ↓'}
+          </button>
+
+          <Link
+            href={`/quote/?${quoteParams.toString()}`}
+            rel="nofollow"
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                const w = window as any;
+                if (w.dataLayer) {
+                  w.dataLayer.push({
+                    event: 'package_configurator_cta',
+                    package_slug: packageSlug,
+                    package_title: packageTitle,
+                    destination,
+                    group_size: activeGroup.label,
+                    duration: activeDuration.label,
+                    estimated_usd: calculatedUsd,
+                    estimated_aud: calculatedAud,
+                  });
+                }
+                if (typeof w.gtag === 'function') {
+                  w.gtag('event', 'begin_checkout', {
+                    currency: currency,
+                    value: currency === 'AUD' ? calculatedAud : calculatedUsd,
+                    items: [{ item_id: packageSlug, item_name: packageTitle, item_category: destination }],
+                  });
+                }
               }
-              if (typeof w.gtag === 'function') {
-                w.gtag('event', 'begin_checkout', {
-                  currency: currency,
-                  value: currency === 'AUD' ? calculatedAud : calculatedUsd,
-                  items: [{ item_id: packageSlug, item_name: packageTitle, item_category: destination }],
-                });
-              }
-            }
-          }}
-          style={{
-            display: 'inline-block',
-            backgroundColor: '#D4AF37',
-            color: '#050B1A',
-            padding: '0.9rem 2rem',
-            borderRadius: '4px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            fontWeight: 700,
-            fontSize: '0.85rem',
-            textDecoration: 'none',
-            whiteSpace: 'nowrap',
-            boxShadow: '0 4px 14px rgba(212,175,55,0.3)',
-            transition: 'all 0.2s ease'
-          }}
-          className="hover:scale-105"
-        >
-          Request Tailored Proposal &rarr;
-        </Link>
+            }}
+            style={{
+              display: 'inline-block',
+              backgroundColor: 'rgba(2, 6, 23, 0.85)',
+              color: '#D4AF37',
+              padding: '0.88rem 1.45rem',
+              borderRadius: '4px',
+              border: '1px solid rgba(212,175,55,0.55)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.09em',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Full Custom Brief &rarr;
+          </Link>
+        </div>
       </div>
+
+      {/* Inline 2-Field Quick Lock-In Drawer */}
+      {quickOpen && (
+        <div
+          style={{
+            marginTop: '1.25rem',
+            padding: '1.5rem',
+            borderRadius: '6px',
+            backgroundColor: 'rgba(212, 175, 55, 0.08)',
+            border: '1px solid rgba(212, 175, 55, 0.42)',
+          }}
+        >
+          {quickSubmitted ? (
+            <div style={{ textAlign: 'center', padding: '0.5rem 0' }}>
+              <div style={{ color: '#D4AF37', fontWeight: 700, fontSize: '1.15rem', marginBottom: '0.4rem' }}>
+                ✓ Estimate Brief Received, {quickName.split(' ')[0]}!
+              </div>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(248, 250, 252, 0.85)', lineHeight: 1.55 }}>
+                Marcus &amp; our Da Nang expat desk will confirm tee-sheet availability for <strong>{activeGroup.label} ({activeDuration.label})</strong> and reply to <strong>{quickContact}</strong> within 24 hours.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleQuickLockIn} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ fontSize: '0.82rem', color: '#F8FAFC', fontWeight: 600 }}>
+                Send this exact <strong style={{ color: '#D4AF37' }}>${calculatedUsd.toLocaleString()} USD (~${calculatedAud.toLocaleString()} AUD) pp</strong> configuration straight to Marcus (24hr tee-sheet check):
+              </div>
+              {quickError && (
+                <div style={{ padding: '0.6rem 0.85rem', borderRadius: '6px', backgroundColor: 'rgba(239,68,68,0.14)', border: '1px solid rgba(239,68,68,0.4)', color: '#FECACA', fontSize: '0.84rem' }}>
+                  {quickError}
+                </div>
+              )}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem' }}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name *"
+                  value={quickName}
+                  onChange={e => setQuickName(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '0.78rem 1rem',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(212,175,55,0.35)',
+                    backgroundColor: 'rgba(2, 6, 23, 0.92)',
+                    color: '#F8FAFC',
+                    fontSize: '0.92rem',
+                  }}
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Email or WhatsApp (+61...) *"
+                  value={quickContact}
+                  onChange={e => setQuickContact(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '0.78rem 1rem',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(212,175,55,0.35)',
+                    backgroundColor: 'rgba(2, 6, 23, 0.92)',
+                    color: '#F8FAFC',
+                    fontSize: '0.92rem',
+                  }}
+                />
+                <button
+                  type="submit"
+                  disabled={quickSubmitting}
+                  style={{
+                    padding: '0.78rem 1.25rem',
+                    borderRadius: '6px',
+                    border: 'none',
+                    backgroundColor: '#D4AF37',
+                    color: '#020617',
+                    fontWeight: 800,
+                    fontSize: '0.86rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    cursor: quickSubmitting ? 'not-allowed' : 'pointer',
+                    opacity: quickSubmitting ? 0.7 : 1,
+                  }}
+                >
+                  {quickSubmitting ? 'Sending...' : 'Send Estimate →'}
+                </button>
+              </div>
+              <div style={{ fontSize: '0.74rem', color: 'rgba(248,250,252,0.55)' }}>
+                Zero obligation. By sending, you agree to our{' '}
+                <a href="/privacy-policy/" target="_blank" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Privacy Policy</a>.
+              </div>
+            </form>
+          )}
+        </div>
+      )}
     </div>
   );
 }

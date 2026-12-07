@@ -99,6 +99,59 @@
     "prefix": "Experience the",
     "gold": "Mountain"
   },
+  "decisionTables": {
+    "costHeading": "Black Mountain Golf Club 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
+    "costIntro": "Standard rates are quoted in USD (international golf travel benchmark) with approximate AUD conversions for Australian groups. Pricing includes 18-hole championship green fee, mandatory 1-on-1 caddie fee, cart, and luxury private touring vehicles between Hua Hin resorts and the club (excludes customary 500–1,000 THB / approx. ~$23–$46 AUD cash caddie tip).",
+    "costRows": [
+      {
+        "groupSize": "4-Ball (4 Golfers)",
+        "roundBandUsd": "$155 – $215 USD pp",
+        "roundBandAudNote": "(approx. ~$240 – $330 AUD)",
+        "stayPlayUsd": "From $1,490 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,295 AUD twin-share)",
+        "includedHighlights": "4 Hua Hin rounds (Black Mountain, Pineapple Valley, Springfield Royal & Palm Hills), 6 nights 5-star beachfront stay, luxury private touring vehicle"
+      },
+      {
+        "groupSize": "8-Golfer Tour (Two 4-Balls)",
+        "roundBandUsd": "$145 – $200 USD pp",
+        "roundBandAudNote": "(approx. ~$225 – $310 AUD)",
+        "stayPlayUsd": "From $1,395 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,150 AUD twin-share)",
+        "includedHighlights": "Back-to-back prime morning tee times on East/West nines, shared luxury private touring vehicle savings (-6% pp), adjoining beachfront suites or pool villas"
+      },
+      {
+        "groupSize": "12-Golfer Club Group",
+        "roundBandUsd": "$140 – $190 USD pp",
+        "roundBandAudNote": "(approx. ~$215 – $295 AUD)",
+        "stayPlayUsd": "From $1,340 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,065 AUD twin-share)",
+        "includedHighlights": "Three consecutive morning tee slots, Bangkok Suvarnabhumi (BKK) VIP arrival fleet, daily leaderboard coordination & private Hua Hin dining reservations (-10% pp)"
+      }
+    ],
+    "playabilityHeading": "Black Mountain Playability, 27-Hole Routing & Hua Hin Strategy",
+    "playabilityRows": [
+      {
+        "factor": "Best 18-Hole Routing",
+        "recommendation": "East + West Nines (Original Tour Loop)",
+        "tacticalNote": "Request the East and West championship combination featuring the signature granite-framed par-3 11th and creek-lined closing stretch; add the North nine for 27-hole replay days."
+      },
+      {
+        "factor": "Tee Box & Handicap Fit",
+        "recommendation": "Blue (6,541 yds) or White (6,010 yds)",
+        "tacticalNote": "Skip the 7,375-yard Black tournament tips. Blue and White tees keep forced carries over granite creeks fair while preserving the slick Stimp 11+ green challenge for 8–24 handicaps."
+      },
+      {
+        "factor": "Peak Season & Climate",
+        "recommendation": "7:30 AM – 9:00 AM Morning Tee Slots",
+        "tacticalNote": "Hua Hin is Thailand's driest golf corridor (prime November–April), with crisp early-morning air before afternoon breezes freshen across the elevated ridge holes."
+      },
+      {
+        "factor": "Transfer & Circuit Pairing",
+        "recommendation": "20–25 min Hua Hin / 2h 45m Bangkok",
+        "tacticalNote": "Anchor a 4-round Hua Hin stay at V Villas or The Standard alongside Pineapple Valley Golf Club and Springfield Royal via AGS luxury private touring vehicles."
+      }
+    ]
+  },
   "schema": {
     "name": "Black Mountain Golf Club",
     "description": "Consistently named Asia's finest — carved from a Hua Hin granite mountain.",

@@ -2657,6 +2657,90 @@ export default function TradeTourTemplate({ data }: TradeTourTemplateProps) {
                 </div>
               </div>
             </div>
+
+            {/* 1-Click Calculator-to-Hold Bridge */}
+            <div
+              style={{
+                marginTop: "1.5rem",
+                paddingTop: "1.25rem",
+                borderTop: "1px solid rgba(212, 175, 55, 0.22)",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "1rem",
+              }}
+            >
+              <div style={{ fontSize: "0.86rem", color: "rgba(248, 250, 252, 0.78)", lineHeight: 1.5 }}>
+                Ready to lock tee sheets &amp; rooms for this{" "}
+                <strong style={{ color: "#F8FAFC" }}>{pricing.totalGolfers}-golfer</strong> quote? Place a{" "}
+                <strong style={{ color: "#D4AF37" }}>7-day zero-deposit courtesy hold</strong> with one click.
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const marginLabel =
+                      marginType === "percent"
+                        ? `${marginPercent}%`
+                        : `$${customMarginDollar.toLocaleString()} AUD/pp`;
+                    const calcSummary = `Calculator quote: ${twinGolfers} twin + ${singleGolfers} single (${pricing.totalGolfers} pax) | Nett $${pricing.totalNettCost.toLocaleString()} AUD | Retail $${pricing.totalClientQuote.toLocaleString()} AUD (${marginLabel} agency margin)${includeUpgrade && data.upgradeOption ? ` | Includes ${data.upgradeOption.title}` : ""}.`;
+                    setFormData((prev) => ({
+                      ...prev,
+                      estimatedPax: String(pricing.totalGolfers),
+                      notes: prev.notes.includes("Calculator quote:")
+                        ? calcSummary
+                        : prev.notes
+                        ? `${calcSummary}\n${prev.notes}`
+                        : calcSummary,
+                    }));
+                    pushTradeEvent({
+                      event: "trade_calculator_hold_cta",
+                      venue_type: "trade_portal",
+                      venue_name: tourFullTitle,
+                      group_size: String(pricing.totalGolfers),
+                      estimated_aud: pricing.totalNettCost,
+                      referral_code: activeRef || undefined,
+                    });
+                    const el = document.getElementById("book-hold");
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  style={{
+                    padding: "0.8rem 1.4rem",
+                    borderRadius: "6px",
+                    border: "none",
+                    backgroundColor: "#D4AF37",
+                    color: "#030712",
+                    fontWeight: 800,
+                    fontSize: "0.82rem",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                    boxShadow: "0 6px 18px rgba(212, 175, 55, 0.28)",
+                  }}
+                >
+                  Hold These Dates (7-Day Free Allocation) ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={openTradeWhatsAppHold}
+                  style={{
+                    padding: "0.8rem 1.2rem",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(34, 197, 94, 0.45)",
+                    backgroundColor: "rgba(34, 197, 94, 0.12)",
+                    color: "#86EFAC",
+                    fontWeight: 700,
+                    fontSize: "0.8rem",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                  }}
+                >
+                  WhatsApp Hold Desk →
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       )}

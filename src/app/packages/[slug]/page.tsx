@@ -265,7 +265,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero Section */}
-      <section style={{ position: 'relative', minHeight: '440px', padding: '8.5rem 0 4rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ position: 'relative', minHeight: '360px', padding: '6.5rem 0 2.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
           <Image src={data.heroImage} alt={data.title} fill style={{ objectFit: 'cover' }} priority />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(5, 11, 26, 0.72), rgba(5, 11, 26, 1))' }} />
