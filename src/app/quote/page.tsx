@@ -95,14 +95,18 @@ export default function QuoteForm() {
       setFormData(prev => ({ ...prev, referralCode: prev.referralCode || attr.ref || '' }));
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const pkgSlug = params.get('package') || '';
-    const pkgTitle = params.get('title') || '';
-    const pkgDest = params.get('destination') || '';
-    const pkgGroup = params.get('group') || '';
-    const pkgDuration = params.get('duration') || '';
-    const pkgEstUsd = params.get('estUsd') || '';
-    const pkgEstAud = params.get('estAud') || '';
+    const queryParams = new URLSearchParams(window.location.search);
+    const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+    const hashParams = new URLSearchParams(rawHash);
+    const readParam = (key: string) => queryParams.get(key) || hashParams.get(key) || '';
+
+    const pkgSlug = readParam('package');
+    const pkgTitle = readParam('title');
+    const pkgDest = readParam('destination');
+    const pkgGroup = readParam('group');
+    const pkgDuration = readParam('duration');
+    const pkgEstUsd = readParam('estUsd');
+    const pkgEstAud = readParam('estAud');
 
     if (pkgTitle || pkgSlug) {
       setConfiguredBrief({
@@ -113,6 +117,18 @@ export default function QuoteForm() {
         duration: pkgDuration,
         estUsd: pkgEstUsd,
         estAud: pkgEstAud,
+      });
+
+      const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: 'quote_brief_loaded',
+        brief_type: pkgSlug ? 'package' : 'course_or_stay',
+        package_slug: pkgSlug || undefined,
+        venue_name: pkgTitle || pkgSlug,
+        destination: pkgDest || undefined,
+        group_size: pkgGroup || undefined,
+        estimated_aud: pkgEstAud && !Number.isNaN(Number(pkgEstAud)) ? Number(pkgEstAud) : undefined,
       });
 
       const destLower = pkgDest.toLowerCase();

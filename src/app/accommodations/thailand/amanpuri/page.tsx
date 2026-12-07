@@ -84,8 +84,7 @@ export default function Amanpuri() {
               Explore Amanpuri Golf &amp; Spa Package &rarr;
             </Link>
             <Link
-              href="/quote/?title=Amanpuri+Phuket+Golf+%26+Villa+Package&destination=Thailand"
-              rel="nofollow"
+              href="/quote/#title=Amanpuri+Phuket+Golf+%26+Villa+Package&destination=Thailand"
               style={{
                 display: 'inline-block',
                 padding: '0.9rem 1.6rem',
@@ -227,7 +226,7 @@ export default function Amanpuri() {
           <p style={{ maxWidth: '640px', margin: '0 auto 2rem', color: '#ccc' }}>Amanpuri pavilions and multi-bedroom villas pair seamlessly with priority morning tee times at Red Mountain, Blue Canyon, and Laguna Golf Phuket.</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <Link href="/packages/amanpuri-phuket-ultimate-sanctuary/" className="btn-primary">View 7-Day Amanpuri Golf Package</Link>
-            <Link href="/quote/?title=Amanpuri+Phuket+Golf+%26+Villa+Package&destination=Thailand" rel="nofollow" className="btn-outline">Speak to a Specialist</Link>
+            <Link href="/quote/#title=Amanpuri+Phuket+Golf+%26+Villa+Package&destination=Thailand" className="btn-outline">Speak to a Specialist</Link>
           </div>
         </div>
       </section>

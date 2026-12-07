@@ -40,7 +40,7 @@
   "lastmod": "2026-12-03"
  },
  "src/app/accommodations/thailand/amanpuri/page.tsx": {
-  "hash": "919a4f05f75be2ac",
+  "hash": "b9f83f96fbe90837",
   "lastmod": "2026-12-07"
  },
  "src/app/accommodations/thailand/banyan-tree-phuket/page.tsx": {
@@ -192,7 +192,7 @@
   "lastmod": "2026-11-20"
  },
  "src/app/blog/[slug]/page.tsx": {
-  "hash": "5958c1dc19b3de7c",
+  "hash": "0764ee7dc57b366a",
   "lastmod": "2026-12-07"
  },
  "src/app/blog/page.tsx": {
@@ -320,7 +320,7 @@
   "lastmod": "2026-10-19"
  },
  "src/app/packages/[slug]/page.tsx": {
-  "hash": "7030ffa41387dc45",
+  "hash": "dd48f2ebf0b55921",
   "lastmod": "2026-12-07"
  },
  "src/app/packages/page.tsx": {
@@ -340,7 +340,7 @@
   "lastmod": "2026-10-22"
  },
  "src/app/quote/page.tsx": {
-  "hash": "0ef9a655eab8ab46",
+  "hash": "ac1216e5d195ed90",
   "lastmod": "2026-12-07"
  },
  "src/app/quote/thank-you/page.tsx": {
@@ -388,8 +388,8 @@
   "lastmod": "2026-10-28"
  },
  "src/app/tours/the-emperors-fairways/page.tsx": {
-  "hash": "7452b752cf8c5b47",
-  "lastmod": "2026-10-28"
+  "hash": "7c91f66c60ac20c7",
+  "lastmod": "2026-12-07"
  },
  "src/app/tours/the-grand-vietnam-odyssey/page.tsx": {
   "hash": "32eb9766518d0b35",
@@ -492,15 +492,15 @@
   "lastmod": "2026-10-22"
  },
  "src/data/blog-posts/best-time-to-golf-in-thailand.json": {
-  "hash": "b65205c0768b8f8a",
+  "hash": "cc3bddb68b655a3b",
   "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/best-time-to-golf-in-vietnam.json": {
-  "hash": "c8d75e9f231c6c6b",
+  "hash": "d60e29d7ee10fae0",
   "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/caddie-culture-southeast-asia.json": {
-  "hash": "bbdfae958975c59b",
+  "hash": "c23911e1c4af56ec",
   "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/corporate-executive-retreats.json": {

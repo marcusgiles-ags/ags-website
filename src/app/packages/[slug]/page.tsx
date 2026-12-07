@@ -188,7 +188,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
     ...(usdGuidePrice ? { estUsd: String(usdGuidePrice) } : {}),
     ...(audGuidePrice ? { estAud: String(audGuidePrice) } : {}),
   });
-  const heroQuoteHref = `/quote/?${heroQuoteParams.toString()}`;
+  const heroQuoteHref = `/quote/#${heroQuoteParams.toString()}`;
 
   const faqsSchema = {
     "@context": "https://schema.org",
@@ -335,7 +335,6 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             </a>
             <Link
               href={heroQuoteHref}
-              rel="nofollow"
               style={{
                 display: 'inline-block',
                 backgroundColor: 'rgba(5, 11, 26, 0.78)',

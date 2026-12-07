@@ -699,9 +699,12 @@ export default async function BlogPost({
                 <li><Link href="/courses/vietnam/ba-na-hills/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Ba Na Hills Golf Club (Floodlit Night Golf)</Link></li>
                 <li><Link href="/courses/vietnam/legend-hill/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>BRG Legend Hill Hanoi (Nicklaus Twin Greens)</Link></li>
                 <li><Link href="/courses/vietnam/kn-golf-links/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>KN Golf Links Cam Ranh (Par 72 • 6,345 yds)</Link></li>
+                <li><Link href="/courses/thailand/ballyshear/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Ballyshear Golf Links Bangkok (Gil Hanse)</Link></li>
+                <li><Link href="/courses/thailand/alpine-golf-club/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Alpine Golf Club Bangkok (Championship)</Link></li>
                 <li><Link href="/courses/thailand/siam-country-club/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Siam Country Club Old Course (Pattaya)</Link></li>
                 <li><Link href="/courses/thailand/black-mountain/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Black Mountain Golf Club (Hua Hin)</Link></li>
                 <li><Link href="/courses/thailand/nikanti/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Nikanti Golf Club Bangkok (Par 72 • 6,273 yds)</Link></li>
+                <li><Link href="/courses/cambodia/vattanac-west/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>Vattanac Golf Resort West (Phnom Penh)</Link></li>
                 <li><Link href="/accommodations/vietnam/an-bang-beach-villas/" style={{ color: "#F8FAFC", textDecoration: "underline" }}>An Bang Beach Private Golf Villas (3BR &amp; 6BR)</Link></li>
               </ul>
             </div>

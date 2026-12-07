@@ -62,6 +62,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/index",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/index/",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/agent-portal/tours/the-central-coast-classic/",
         destination: "/trade-portal/tours/the-central-coast-classic-7k9p4m/",
         permanent: false,

@@ -162,8 +162,7 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
               Check 2026/27 Tee Times &amp; Pricing &darr;
             </a>
             <Link
-              href={`/quote/?title=${encodeURIComponent(course.schema.name)}&destination=${encodeURIComponent(course.countryName)}`}
-              rel="nofollow"
+              href={`/quote/#title=${encodeURIComponent(course.schema.name)}&destination=${encodeURIComponent(course.countryName)}`}
               style={{
                 display: "inline-block",
                 padding: "0.9rem 1.65rem",

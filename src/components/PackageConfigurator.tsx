@@ -416,8 +416,7 @@ export default function PackageConfigurator({
           </button>
 
           <Link
-            href={`/quote/?${quoteParams.toString()}`}
-            rel="nofollow"
+            href={`/quote/#${quoteParams.toString()}`}
             onClick={() => {
               if (typeof window !== 'undefined') {
                 const w = window as any;
