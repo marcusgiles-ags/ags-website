@@ -684,6 +684,77 @@ const nextConfig: NextConfig = {
         destination: "/images/accommodations/vietnam/an-bang-sea-easter-villa/:file.webp",
         permanent: true,
       },
+      // GSC 404 & Redirect-Error 1-hop parity (broken course slug + slashless legacy blog & typo recovery)
+      {
+        source: "/courses/vietnam/brg-legend-hill/",
+        destination: "/courses/vietnam/legend-hill/",
+        permanent: true,
+      },
+      {
+        source: "/courses/vietnam/brg-legend-hill",
+        destination: "/courses/vietnam/legend-hill/",
+        permanent: true,
+      },
+      {
+        source: "/destinations/c/",
+        destination: "/destinations/cambodia/",
+        permanent: true,
+      },
+      {
+        source: "/destinations/c",
+        destination: "/destinations/cambodia/",
+        permanent: true,
+      },
+      {
+        source: "/blog/cambodia-culinary-mahob-khmer-cooking-class",
+        destination: "/destinations/cambodia/cambodia-culinary-mahob-khmer-cooking-class/",
+        permanent: true,
+      },
+      {
+        source: "/blog/cambodia-culinary-la-plantation-kampot-pepper",
+        destination: "/destinations/cambodia/cambodia-culinary-la-plantation-kampot-pepper/",
+        permanent: true,
+      },
+      {
+        source: "/blog/beyond-the-fairway-exclusive-siem-reap-experiences",
+        destination: "/destinations/cambodia/beyond-the-fairway-exclusive-siem-reap-experiences/",
+        permanent: true,
+      },
+      {
+        source: "/blog/cambodia-culinary-cuisine-wat-damnak",
+        destination: "/destinations/cambodia/cambodia-culinary-cuisine-wat-damnak/",
+        permanent: true,
+      },
+      {
+        source: "/blog/cambodia-culinary-phnom-penh-street-food-tuk-tuk",
+        destination: "/destinations/cambodia/cambodia-culinary-phnom-penh-street-food-tuk-tuk/",
+        permanent: true,
+      },
+      {
+        source: "/blog/unfiltered-brg-vs-montgomerie",
+        destination: "/destinations/vietnam/unfiltered-brg-vs-montgomerie/",
+        permanent: true,
+      },
+      {
+        source: "/blog/unfiltered-hoiana-shores-vs-ba-na-hills",
+        destination: "/destinations/vietnam/unfiltered-hoiana-shores-vs-ba-na-hills/",
+        permanent: true,
+      },
+      {
+        source: "/blog/black-mountain-vs-banyan-tree",
+        destination: "/destinations/thailand/black-mountain-vs-banyan-tree/",
+        permanent: true,
+      },
+      {
+        source: "/blog/red-mountain-vs-blue-canyon",
+        destination: "/destinations/thailand/red-mountain-vs-blue-canyon/",
+        permanent: true,
+      },
+      {
+        source: "/blog/battle-for-best-19th-hole-hua-hin",
+        destination: "/destinations/thailand/battle-for-best-19th-hole-hua-hin/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

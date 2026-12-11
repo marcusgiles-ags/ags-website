@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import fs from "fs";
 import path from "path";
+import { buildPublisherRef } from "@/lib/schema";
 
 // ─── Data fetching ─────────────────────────────────────────────────────────
 
@@ -27,6 +28,7 @@ function getAllSeoArticles(): ArticleData[] {
       try {
         const raw = fs.readFileSync(path.join(dataDir, f), "utf-8");
         const article = JSON.parse(raw);
+        if (article.noindex) return null;
         
         const cat = article.category || "";
         const country = cat.startsWith("vietnam")
@@ -137,10 +139,7 @@ export default function FeaturedArticles() {
         "image": `https://www.asiagolfspecialists.com${article.heroImage}`,
         "url": `https://www.asiagolfspecialists.com${article.href}`,
         "datePublished": article.date,
-        "author": {
-          "@type": "Organization",
-          "name": "Asia Golf Specialists"
-        }
+        "author": buildPublisherRef()
       }
     }))
   };
@@ -259,7 +258,15 @@ export default function FeaturedArticles() {
           })}
         </div>
         
-        <div style={{ textAlign: "center", marginTop: "3rem" }}>
+        <div style={{ marginTop: "2.5rem", padding: "1.5rem 2rem", background: "rgba(8, 17, 38, 0.7)", border: "1px solid rgba(212, 175, 55, 0.22)", borderRadius: "8px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "1rem 2rem" }}>
+          <span style={{ color: "#D4AF37", fontSize: "0.78rem", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700 }}>Essential Planning Guides:</span>
+          <Link href="/blog/golf-holidays-from-australia/" style={{ color: "#F8FAFC", textDecoration: "underline", fontSize: "0.95rem" }}>SE Asia Golf Holidays from Australia (2026/27)</Link>
+          <Link href="/blog/couples-golf-holiday-southeast-asia/" style={{ color: "#F8FAFC", textDecoration: "underline", fontSize: "0.95rem" }}>Couples Luxury Golf &amp; Wellness Escapes</Link>
+          <Link href="/tours/the-indochina-golden-age/" style={{ color: "#F8FAFC", textDecoration: "underline", fontSize: "0.95rem" }}>12-Day Indochina Golden Age Tour</Link>
+          <Link href="/tours/the-central-coast-classic/" style={{ color: "#F8FAFC", textDecoration: "underline", fontSize: "0.95rem" }}>Central Coast Golf &amp; Wellness Classic</Link>
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
           <Link href="/blog/" className="btn-primary" style={{ background: "transparent", border: "1px solid #D4AF37", color: "#D4AF37" }}>
             View All Articles
           </Link>

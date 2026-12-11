@@ -355,6 +355,15 @@ for (const country of ['vietnam', 'thailand', 'cambodia']) {
       reportError(`src/data/courses/${country}/${slug}.json references hotel image the-oriental-jade/1.webp`);
       orphanErrors++;
     }
+    const courseHrefRe = /(?<!\/images)\/courses\/(vietnam|thailand|cambodia)\/([a-z0-9-]+)\//g;
+    let cm;
+    while ((cm = courseHrefRe.exec(rawCourse)) !== null) {
+      const targetCourseFile = path.join(rootDir, 'src/data/courses', cm[1], `${cm[2]}.json`);
+      if (!fs.existsSync(targetCourseFile)) {
+        reportError(`src/data/courses/${country}/${slug}.json links to non-existent course: /courses/${cm[1]}/${cm[2]}/`);
+        orphanErrors++;
+      }
+    }
     if (!cData.schema?.courseLength || cData.schema.courseLength === 7000 || cData.schema.courseLength < 5500 || cData.schema.courseLength > 8000) {
       reportError(`src/data/courses/${country}/${slug}.json has invalid Blue-Tee courseLength: ${cData.schema?.courseLength}`);
       orphanErrors++;
