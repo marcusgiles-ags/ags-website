@@ -5,9 +5,10 @@ import type { Metadata } from "next";
 import { buildOrganizationIdRef } from "@/lib/schema";
 
 export const metadata: Metadata = {
-    title: { absolute: "Luxury Golf Tours Southeast Asia | Signature Itineraries" },
-    description: "Luxury golf tours in Vietnam, Thailand & Cambodia. Play championship courses, enjoy 5-star stays. Asia Golf Specialists.",
+    title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
+    description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
     keywords: [
+        "luxury golf tours asia",
         "golf tours Southeast Asia",
         "Vietnam golf tour itinerary",
         "Thailand golf tour 2026",
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
     },
     openGraph: {
         type: "website",
-        title: { absolute: "Luxury Golf Tours Southeast Asia | Signature Itineraries" },
-        description: "Luxury golf tours in Vietnam, Thailand & Cambodia. Play championship courses, enjoy 5-star stays. Asia Golf Specialists.",
+        title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
+        description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
         url: "https://www.asiagolfspecialists.com/tours/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -32,8 +33,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: { absolute: "Luxury Golf Tours Southeast Asia | Signature Itineraries" },
-        description: "Luxury golf tours in Vietnam, Thailand & Cambodia. Play championship courses, enjoy 5-star stays. Asia Golf Specialists.",
+        title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
+        description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
         images: ["https://www.asiagolfspecialists.com/images/homepage/hero-slider/vietnam-coastal-golf-course-hoiana-shores-aerial-beachside.jpg"],
     },
 };
@@ -209,6 +210,56 @@ export default function ToursIndex() {
                 </div>
             </header>
 
+            {/* Answer-First 2026/27 Regional Golf Tour Benchmark (GEO & AU Planning Matrix) */}
+            <section className="section" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
+                <div className="container" style={{ maxWidth: '1080px' }}>
+                    <div style={{ background: 'rgba(8, 17, 38, 0.9)', border: '1px solid rgba(212, 175, 55, 0.28)', borderRadius: '8px', padding: '2rem' }}>
+                        <h2 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', color: '#D4AF37', marginBottom: '0.75rem', marginTop: 0 }}>
+                            How much does a luxury golf tour in Southeast Asia cost in 2026/27?
+                        </h2>
+                        <p style={{ color: 'rgba(248, 250, 252, 0.85)', lineHeight: 1.75, marginBottom: '1.5rem', fontSize: '1.02rem' }}>
+                            A bespoke 5-to-14-day luxury golf tour across Vietnam, Thailand, or Cambodia costs <strong>$1,380–$6,140 AUD ($890–$3,990 USD) per golfer twin-share</strong> in 2026/27. Every Asia Golf Specialists itinerary includes guaranteed morning tee times, 1:1 personal caddies, motorized carts, 5-star beachfront resorts or private pool villas, and dedicated private airport-to-fairway touring vehicles—engineered by Australian expat hosts based in Hoi An with seamless connections from Sydney, Melbourne, Brisbane, and Perth.
+                        </p>
+                        <div style={{ overflowX: 'auto' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.92rem' }}>
+                                <thead>
+                                    <tr style={{ borderBottom: '1px solid rgba(212, 175, 55, 0.35)', color: '#D4AF37' }}>
+                                        <th style={{ padding: '0.75rem 0.9rem' }}>Destination Hub</th>
+                                        <th style={{ padding: '0.75rem 0.9rem' }}>Peak Dry Window</th>
+                                        <th style={{ padding: '0.75rem 0.9rem' }}>Typical 7D Guide (AUD / USD)</th>
+                                        <th style={{ padding: '0.75rem 0.9rem' }}>Headliner Layouts</th>
+                                        <th style={{ padding: '0.75rem 0.9rem' }}>Flight Time from AU</th>
+                                    </tr>
+                                </thead>
+                                <tbody style={{ color: 'rgba(248, 250, 252, 0.85)' }}>
+                                    <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.08)' }}>
+                                        <td style={{ padding: '0.75rem 0.9rem', fontWeight: 600 }}><Link href="/destinations/vietnam/" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Central &amp; North Vietnam</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>Feb–Aug (Central) / Oct–Apr (North)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>$2,390–$4,590 AUD ($1,550–$2,980 USD)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}><Link href="/courses/vietnam/hoiana-shores/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Hoiana Shores</Link>, <Link href="/courses/vietnam/ba-na-hills/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Ba Na Hills</Link>, <Link href="/courses/vietnam/the-bluffs-ho-tram/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>The Bluffs</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>8–10 hrs (1-stop SIN / SGN)</td>
+                                    </tr>
+                                    <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.08)', background: 'rgba(248, 250, 252, 0.02)' }}>
+                                        <td style={{ padding: '0.75rem 0.9rem', fontWeight: 600 }}><Link href="/destinations/thailand/" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Bangkok, Hua Hin &amp; Phuket</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>Nov–Apr (Cool Dry Season)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>$2,140–$3,830 AUD ($1,390–$2,490 USD)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}><Link href="/courses/thailand/black-mountain/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Black Mountain</Link>, <Link href="/courses/thailand/thai-country-club/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Thai CC</Link>, <Link href="/courses/thailand/red-mountain/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Red Mountain</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>8–9.5 hrs (Direct BKK / HKT)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style={{ padding: '0.75rem 0.9rem', fontWeight: 600 }}><Link href="/destinations/cambodia/" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Siem Reap &amp; Phnom Penh</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>Nov–Apr (Dry Season)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>$2,140–$3,680 AUD ($1,390–$2,390 USD)</td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}><Link href="/courses/cambodia/angkor-golf-resort/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Angkor Golf</Link>, <Link href="/courses/cambodia/vattanac/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Vattanac</Link>, <Link href="/courses/cambodia/chhun-on-golf-resort/" style={{ color: '#F8FAFC', textDecoration: 'underline' }}>Chhun On</Link></td>
+                                        <td style={{ padding: '0.75rem 0.9rem' }}>9.5–11 hrs (1-stop SIN / BKK)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Tour Cards */}
             <section className="section" style={{ paddingTop: '2rem', paddingBottom: '8rem' }}>
                 <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '3rem' }}>
@@ -303,7 +354,7 @@ export default function ToursIndex() {
                             "name": "Signature Golf Tours — Asia Golf Specialists",
                             "description": "Flagship luxury golf tour itineraries across Vietnam, Thailand, and Cambodia.",
                             "url": "https://www.asiagolfspecialists.com/tours/",
-                            "dateModified": "2026-10-28",
+                            "dateModified": "2026-12-10",
                             "publisher": buildOrganizationIdRef()
                         },
                         {

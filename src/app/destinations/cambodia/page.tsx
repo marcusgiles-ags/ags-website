@@ -8,8 +8,8 @@ import fs from 'fs';
 import path from 'path';
 
 export const metadata = {
- title: { absolute: "Luxury Cambodia Golf Tours 2026 | AGS Ultimate Hub" },
- description: "Experience luxury golf tours in Cambodia, Vietnam & Thailand. Play top courses like Angkor Golf Resort. Bespoke itineraries from Asia Golf Specialists.",
+ title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
+ description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
  keywords: "Cambodia golf tours, Siem Reap golf, Angkor Golf Resort, Cambodia hub",
  alternates: {
    canonical: "https://www.asiagolfspecialists.com/destinations/cambodia/",
@@ -17,7 +17,7 @@ export const metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
-        description: "Experience luxury golf tours in Cambodia, Vietnam & Thailand. Play top courses like Angkor Golf Resort. Bespoke itineraries from Asia Golf Specialists.",
+        description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
         url: "https://www.asiagolfspecialists.com/destinations/cambodia/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
-        description: "Experience luxury golf tours in Cambodia, Vietnam & Thailand. Play top courses like Angkor Golf Resort. Bespoke itineraries from Asia Golf Specialists.",
+        description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
         images: ["https://www.asiagolfspecialists.com/images/destinations/cambodia/hero/cambodia-angkor-wat-majestic-hero.webp"],
     },
 };
@@ -49,7 +49,7 @@ function getArticles(category: string) {
       }
       return article;
  })
- .filter(article => article.category === category);
+ .filter(article => article.category === category && !article.noindex);
 }
 
 export default function CambodiaHub() {
@@ -86,7 +86,7 @@ export default function CambodiaHub() {
  <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px', paddingTop: '15vh' }}>
  <span style={{ color: '#D4AF37', letterSpacing: '0.25em', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '1.5rem', display: 'block', fontWeight: 600 }}>The AGS Collection</span>
  <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.5rem, 6vw, 5rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.1, fontWeight: 700 }}>
- Luxury Golf Tours<br /><span style={{ color: '#D4AF37', fontStyle: 'italic' }}>in Cambodia 2026</span>
+ Luxury Golf Tours<br /><span style={{ color: '#D4AF37', fontStyle: 'italic' }}>in Cambodia 2026/27</span>
  </h1>
  <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }} itemProp="description" id="exec-summary">
  Cambodia is the "Kingdom of Wonder," offering an intimate and culturally rich golf tour. Explore our curated guides to build an itinerary that pairs championship fairways with the majesty of the Angkor temples.

@@ -10,7 +10,7 @@ import VenueVideoSection from "@/components/media/VenueVideoSection";
 export const metadata = {
 
     title: { absolute: "Four Seasons Resort The Nam Hai | Hoi An Golf Villas" },
-    description: "Experience ultimate luxury at Four Seasons Nam Hai Hoi An. 5-star golf, UNESCO sites, Vietnam/Thailand tours. Book with Asia Golf Specialists.",
+    description: "Forbes Five-Star beachfront pool villas on Ha My Beach, Hoi An—25 minutes from Hoiana Shores & Montgomerie Links. Bespoke Central Vietnam golf stays.",
     keywords: ["Four Seasons Nam Hai Hoi An", "luxury golf resort Central Vietnam", "Five-star accommodation Da Nang", "best beach resort Hoi An", "golf retreat vietnam"],
 
     alternates: {
@@ -19,7 +19,7 @@ export const metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "Four Seasons Resort The Nam Hai | Hoi An Golf Villas" },
-        description: "Experience ultimate luxury at Four Seasons Nam Hai Hoi An. 5-star golf, UNESCO sites, Vietnam/Thailand tours. Book with Asia Golf Specialists.",
+        description: "Forbes Five-Star beachfront pool villas on Ha My Beach, Hoi An—25 minutes from Hoiana Shores & Montgomerie Links. Bespoke Central Vietnam golf stays.",
         url: "https://www.asiagolfspecialists.com/accommodations/vietnam/four-seasons-nam-hai/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -32,7 +32,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Four Seasons Resort The Nam Hai | Hoi An Golf Villas" },
-        description: "Experience ultimate luxury at Four Seasons Nam Hai Hoi An. 5-star golf, UNESCO sites, Vietnam/Thailand tours. Book with Asia Golf Specialists.",
+        description: "Forbes Five-Star beachfront pool villas on Ha My Beach, Hoi An—25 minutes from Hoiana Shores & Montgomerie Links. Bespoke Central Vietnam golf stays.",
         images: ["https://www.asiagolfspecialists.com/images/accommodations/vietnam/four-seasons-nam-hai/vietnam-luxury-hotel-four-seasons-nam-hai-beach-pool-1.webp"],
     },
 };

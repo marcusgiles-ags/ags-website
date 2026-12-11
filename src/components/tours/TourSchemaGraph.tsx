@@ -1,6 +1,6 @@
 import type { TourData } from "@/types/tour";
 import venueMedia from "@/data/venue-media.json";
-import { buildTravelAgencyRef } from "@/lib/schema";
+import { buildPublisherRef, buildTravelAgencyRef } from "@/lib/schema";
 
 export default function TourSchemaGraph({ data }: { data: TourData }) {
   const tourTitle = data.schema.name;
@@ -124,10 +124,11 @@ export default function TourSchemaGraph({ data }: { data: TourData }) {
                 "@type": "VideoObject",
                 "name": media.videoTitle || `${media.facilityName} Official Flyover`,
                 "description": `Official venue aerial flyover and architectural preview of ${media.facilityName} in ${locationLabel}, featured on ${data.schema.name} tour by Asia Golf Specialists.`,
-                "thumbnailUrl": [`https://img.youtube.com/vi/${media.embedId}/hqdefault.jpg`],
+                "thumbnailUrl": [`https://i.ytimg.com/vi/${media.embedId}/hqdefault.jpg`],
                 "uploadDate": "2024-01-01T08:00:00+07:00",
-                "embedUrl": `https://www.youtube-nocookie.com/embed/${media.embedId}`,
+                "embedUrl": `https://www.youtube.com/embed/${media.embedId}`,
                 "contentUrl": `https://www.youtube.com/watch?v=${media.embedId}`,
+                "publisher": buildPublisherRef(),
               };
             }
             return null;

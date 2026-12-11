@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildBreadcrumbList } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "2026/27 Asia Golf Travel Guide",
@@ -28,5 +29,20 @@ export default function DownloadGuideLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const breadcrumbSchema = buildBreadcrumbList(
+    [
+      { name: "Home", item: "https://www.asiagolfspecialists.com/" },
+      { name: "2026/27 Asia Golf Travel Guide", item: "https://www.asiagolfspecialists.com/download-guide/" },
+    ],
+    true
+  );
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

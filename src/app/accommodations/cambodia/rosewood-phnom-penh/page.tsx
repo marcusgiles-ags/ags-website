@@ -9,7 +9,7 @@ import VenueVideoSection from "@/components/media/VenueVideoSection";
 
 export const metadata = {
  title: { absolute: "Rosewood Phnom Penh | Cambodia" },
- description: "Experience ultra-luxury at Rosewood Phnom Penh. Premier base for golf tours in Vietnam & Thailand. Book with Asia Golf Specialists.",
+ description: "Sky-high 5-star luxury in Phnom Penh's Vattanac Capital Tower with Sora Sky Bar—the premier golf base for Vattanac Golf Resort & Chhun On in Cambodia.",
  keywords: ["Rosewood Phnom Penh", "luxury hotel Phnom Penh golf", "Cambodia capital five star hotel", "Vattanac Tower luxury", "Phnom Penh golf accommodation"],
 
     alternates: {
@@ -18,7 +18,7 @@ export const metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "Rosewood Phnom Penh | Cambodia" },
-        description: "Experience ultra-luxury at Rosewood Phnom Penh. Premier base for golf tours in Vietnam & Thailand. Book with Asia Golf Specialists.",
+        description: "Sky-high 5-star luxury in Phnom Penh's Vattanac Capital Tower with Sora Sky Bar—the premier golf base for Vattanac Golf Resort & Chhun On in Cambodia.",
         url: "https://www.asiagolfspecialists.com/accommodations/cambodia/rosewood-phnom-penh/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -31,7 +31,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Rosewood Phnom Penh | Cambodia" },
-        description: "Experience ultra-luxury at Rosewood Phnom Penh. Premier base for golf tours in Vietnam & Thailand. Book with Asia Golf Specialists.",
+        description: "Sky-high 5-star luxury in Phnom Penh's Vattanac Capital Tower with Sora Sky Bar—the premier golf base for Vattanac Golf Resort & Chhun On in Cambodia.",
         images: ["https://www.asiagolfspecialists.com/images/accommodations/cambodia/rosewood-phnom-penh/cambodia-luxury-hotel-rosewood-phnom-penh-rooftop-bar-1.webp"],
     },
 };

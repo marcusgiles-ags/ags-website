@@ -172,20 +172,41 @@ export function buildTravelAgencyRef(options?: { includeLogo?: boolean }) {
 }
 
 /**
- * Lightweight Organization publisher reference (for `Article` / `Review` / `CollectionPage`
- * where `@type: "Organization"` avoids unnecessary `LocalBusiness` re-validation while
- * staying anchored to `#organization`).
+ * Complete Organization publisher reference (for `Article` / `Review` / `CollectionPage` / `VideoObject`
+ * where `@type: "Organization"` avoids unnecessary `LocalBusiness` re-validation while staying anchored
+ * to `#organization` AND satisfying Ahrefs / Schema.org Organization completeness checks with zero
+ * conflicting scalar fields).
  */
 export function buildPublisherRef() {
   return {
     "@type": "Organization",
     "@id": ORG_ID,
     name: "Asia Golf Specialists",
+    alternateName: "AGS",
     url: `${SITE_URL}/`,
+    description:
+      "Asia Golf Specialists (AGS) is a boutique, expat-owned luxury golf tour operator headquartered in Hoi An / Da Nang, Vietnam, engineering bespoke championship golf itineraries across Vietnam, Thailand, and Cambodia.",
+    image: CANONICAL_ORG_IMAGE,
     logo: {
       "@type": "ImageObject",
       url: CANONICAL_ORG_LOGO,
     },
+    sameAs: [...CANONICAL_ORG_SAME_AS],
+  };
+}
+
+/**
+ * ProfilePage node for Founder & Managing Director Marcus Giles on `/about/#founder`,
+ * strengthening Google E-E-A-T and AI author-entity grounding.
+ */
+export function buildFounderProfilePageSchema() {
+  return {
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/about/#founder-profile`,
+    name: "Marcus Giles — Founder & Managing Director, Asia Golf Specialists",
+    url: `${SITE_URL}/about/#founder`,
+    mainEntity: buildFounderEntity(),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
 }
 

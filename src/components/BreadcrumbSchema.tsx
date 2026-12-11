@@ -16,7 +16,12 @@ export default function BreadcrumbSchema() {
         pathname.startsWith("/destinations/") ||
         pathname.startsWith("/blog/") ||
         pathname.startsWith("/packages/") ||
-        pathname.startsWith("/tours/")
+        pathname.startsWith("/tours/") ||
+        pathname.startsWith("/about/") ||
+        pathname.startsWith("/events-tours/") ||
+        pathname.startsWith("/site-directory/") ||
+        pathname.startsWith("/quote/") ||
+        pathname.startsWith("/download-guide/")
     ) {
         return null;
     }

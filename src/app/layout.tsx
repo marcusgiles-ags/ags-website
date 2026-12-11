@@ -62,7 +62,8 @@ export const metadata: Metadata = {
                 type: "image/jpeg",
             },
         ],
-        locale: "en_US",
+        locale: "en_AU",
+        alternateLocale: ["en_US", "en_GB", "en_SG"],
         type: "website",
     },
     twitter: {
@@ -84,7 +85,7 @@ export default function RootLayout({
     const canonicalOrganizationSchema = buildCanonicalOrganizationSchema();
 
     return (
-        <html lang="en-US" suppressHydrationWarning prefix="og: https://ogp.me/ns#">
+        <html lang="en" suppressHydrationWarning prefix="og: https://ogp.me/ns#">
             <head>
                 <link rel="alternate" type="text/markdown" href="https://www.asiagolfspecialists.com/llms.txt" />
                 <link rel="llms-txt" href="https://www.asiagolfspecialists.com/llms.txt" />

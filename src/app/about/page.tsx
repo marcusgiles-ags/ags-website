@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
-import { buildOrganizationIdRef } from "@/lib/schema";
+import { buildBreadcrumbList, buildFounderProfilePageSchema, buildOrganizationIdRef } from "@/lib/schema";
 
 export const metadata = {
     title: "About Us | Bespoke Golf Travel Architects",
@@ -316,11 +316,21 @@ export default function About() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{
                 __html: JSON.stringify({
                     "@context": "https://schema.org",
-                    "@type": "AboutPage",
-                    "name": "About Asia Golf Specialists",
-                    "url": "https://www.asiagolfspecialists.com/about/",
-                    "description": "Meet Asia Golf Specialists and Founder Marcus Giles — Australian-led luxury golf tour curators with on-the-ground concierges across Vietnam, Thailand, and Cambodia.",
-                    "mainEntity": buildOrganizationIdRef()
+                    "@graph": [
+                        {
+                            "@type": "AboutPage",
+                            "@id": "https://www.asiagolfspecialists.com/about/#aboutpage",
+                            "name": "About Asia Golf Specialists",
+                            "url": "https://www.asiagolfspecialists.com/about/",
+                            "description": "Meet Asia Golf Specialists and Founder Marcus Giles — Australian-led luxury golf tour curators with on-the-ground concierges across Vietnam, Thailand, and Cambodia.",
+                            "mainEntity": buildOrganizationIdRef()
+                        },
+                        buildFounderProfilePageSchema(),
+                        buildBreadcrumbList([
+                            { name: "Home", item: "https://www.asiagolfspecialists.com/" },
+                            { name: "About Us", item: "https://www.asiagolfspecialists.com/about/" }
+                        ])
+                    ]
                 })
             }} />
 </div>

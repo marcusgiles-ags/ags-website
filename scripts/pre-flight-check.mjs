@@ -702,6 +702,12 @@ console.log('\n--- 12. Next-Gen Tour Lock, Hydration, Schema & LLMs Data Gate --
     if (lc.includes('parseInt(') || lc.includes('Championship Design') || lc.includes('727272') || lc.includes('651670007310')) {
       fail(`${llmFile} contains corrupted course table data (parseInt / Championship Design / 727272)`);
     }
+    if (lc.includes('7,000 Yards')) {
+      fail(`${llmFile} contains placeholder "7,000 Yards" course length (must use verified Blue-Tee yardages from courses-catalog.json)`);
+    }
+    if (/Rosewood Phnom Penh[^\n]*Vietnam\s*&\s*Thailand/i.test(lc)) {
+      fail(`${llmFile} contains Cambodia->Vietnam/Thailand country hallucination on Rosewood Phnom Penh`);
+    }
   }
 
   // 5. RootLayout & Review Snippets Governance Guard (prevents WRS <head> duplication & multiple AggregateRating GSC errors)

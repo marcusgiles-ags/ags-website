@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import venueMedia from "@/data/venue-media.json";
+import { buildPublisherRef } from "@/lib/schema";
 
 interface VenueVideoSectionProps {
   pagePath: string;           // e.g. "/courses/vietnam/hoiana-shores/" or "/accommodations/vietnam/new-world-hoiana/"
@@ -38,26 +39,18 @@ export default function VenueVideoSection({
       ? `Official 4K uncut aerial drone flyover of ${media.facilityName} in ${media.country}. Vetted by Asia Golf Specialists for championship course architecture, turf conditioning, and luxury touring logistics.`
       : `Official luxury resort walkthrough and sanctuary vision of ${media.facilityName} in ${media.country}. Vetted by Asia Golf Specialists for suite comfort, private wellness recovery, and luxury golf logistics.`;
 
+  const thumbnailUrls = Array.from(new Set([absoluteThumbnail, defaultThumbnail]));
+
   const videoSchema = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: videoTitle,
     description: videoDescription,
-    thumbnailUrl: [absoluteThumbnail],
+    thumbnailUrl: thumbnailUrls,
     uploadDate: "2024-01-01T08:00:00+07:00",
     embedUrl: `https://www.youtube.com/embed/${media.embedId}`,
     contentUrl: `https://www.youtube.com/watch?v=${media.embedId}`,
-    publisher: {
-      "@type": "Organization",
-      name: "Asia Golf Specialists",
-      url: "https://www.asiagolfspecialists.com/",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.asiagolfspecialists.com/images/brand-library/logos/ags-logo-the-club-mark-nobkgrd.webp",
-        width: 512,
-        height: 512,
-      },
-    },
+    publisher: buildPublisherRef(),
   };
 
   return (

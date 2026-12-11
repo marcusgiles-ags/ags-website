@@ -11,6 +11,7 @@
     "lint": "eslint",
     "pre-flight": "node scripts/pre-flight-check.mjs",
     "verify:rendered": "node scripts/verify-rendered.mjs",
+    "indexnow": "node --use-system-ca scripts/ping-indexnow.mjs",
     "db:init": "node scripts/run-db-init.mjs"
   },
   "dependencies": {

@@ -26,6 +26,12 @@ async function main() {
   }
   console.log(`[IndexNow] Found ${urls.length} canonical URLs. Submitting to api.indexnow.org...`);
 
+  const dryRun = process.argv.includes('--dry-run');
+  if (dryRun) {
+    console.log(`[IndexNow] DRY RUN — would submit ${urls.length} URLs using key ${KEY}. Sample:`, urls.slice(0, 5));
+    return;
+  }
+
   const payload = {
     host: HOST,
     key: KEY,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import GuideDownloadCTA from "@/components/GuideDownloadCTA";
 import MateshipShare from "@/components/MateshipShare";
+import { buildBreadcrumbList, buildPublisherRef } from "@/lib/schema";
 
 export const metadata: Metadata = {
     title: "Golf Events & Group Tours",
@@ -307,13 +308,25 @@ export default function EventsTours() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{
                 __html: JSON.stringify({
                     "@context": "https://schema.org",
-                    "@type": "CollectionPage",
-                    "name": "Exclusive Golf Events & Tours Asia 2026",
-                    "description": "Secure your invitation to The Horn Blower's Invitational and explore our pre-configured luxury golf tour itineraries.",
-                    "isPartOf": {
-                        "@type": "WebSite",
-                        "url": "https://www.asiagolfspecialists.com/"
-                    }
+                    "@graph": [
+                        {
+                            "@type": "CollectionPage",
+                            "@id": "https://www.asiagolfspecialists.com/events-tours/",
+                            "name": "Exclusive Golf Events & Tours Asia 2026/27",
+                            "url": "https://www.asiagolfspecialists.com/events-tours/",
+                            "description": "Secure your invitation to The Horn Blower's Invitational and explore our pre-configured luxury golf tour itineraries.",
+                            "publisher": buildPublisherRef(),
+                            "isPartOf": {
+                                "@type": "WebSite",
+                                "@id": "https://www.asiagolfspecialists.com/#website",
+                                "url": "https://www.asiagolfspecialists.com/"
+                            }
+                        },
+                        buildBreadcrumbList([
+                            { name: "Home", item: "https://www.asiagolfspecialists.com/" },
+                            { name: "Events & Tours", item: "https://www.asiagolfspecialists.com/events-tours/" }
+                        ])
+                    ]
                 })
             }} />
         </div>

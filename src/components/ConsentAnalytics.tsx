@@ -98,19 +98,35 @@ export default function ConsentAnalytics() {
 
     // 3. Load GTM (deferred for Core Web Vitals & bot hygiene) with the standard
     //    gtm.js event so "All Pages"/gtm.js triggers in the container can fire.
-    //    Skip automated headless browsers (navigator.webdriver) to prevent
-    //    zero-engagement cloud scraper spikes (e.g. AWS Singapore) polluting GA4.
-    if (typeof navigator !== 'undefined' && (navigator as any).webdriver) return;
+    //    Skip automated headless browsers & crawlers to prevent zero-engagement
+    //    cloud scraper spikes (e.g. AWS Singapore) polluting GA4.
+    if (typeof navigator !== 'undefined') {
+      const ua = navigator.userAgent || '';
+      const isAutomated =
+        Boolean((navigator as any).webdriver) ||
+        /HeadlessChrome|PhantomJS|SlimerJS|Puppeteer|Playwright|Lighthouse|GTmetrix|AhrefsBot|SemrushBot|Bytespider|PetalBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Googlebot|bingbot|GPTBot|OAI-SearchBot|ClaudeBot|PerplexityBot/i.test(ua) ||
+        (window.outerWidth === 0 && window.outerHeight === 0);
+      if (isAutomated) return;
+    }
 
     let loaded = false;
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
-    const events = ['scroll', 'touchstart', 'mousemove', 'click', 'keydown'] as const;
+    const events = ['pointerdown', 'scroll', 'touchstart', 'mousemove', 'click', 'keydown'] as const;
+
+    const cleanup = () => {
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      events.forEach((e) => window.removeEventListener(e, onHumanInteraction));
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+
     const loadGTM = () => {
       if (loaded) return;
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       loaded = true;
-      if (fallbackTimer) clearTimeout(fallbackTimer);
-      events.forEach((e) => window.removeEventListener(e, loadGTM));
+      cleanup();
       w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       const script = document.createElement('script');
       script.async = true;
@@ -118,14 +134,38 @@ export default function ConsentAnalytics() {
       document.head.appendChild(script);
     };
 
-    events.forEach((e) => window.addEventListener(e, loadGTM, { passive: true, once: true }));
-    // Bot-safe fallback: only fire after 3.5s on a genuinely visible foreground tab
-    // (avoids requestIdleCallback firing at ~100ms for headless scrapers).
-    fallbackTimer = setTimeout(loadGTM, 3500);
+    const onHumanInteraction = () => {
+      loadGTM();
+    };
+
+    const armPassiveFallback = () => {
+      if (loaded || fallbackTimer) return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      // Passive-reader fallback: fires only after 6s on a focused, visible foreground tab
+      // (filters out 2-5s non-interactive headless scrapers while still capturing passive readers).
+      fallbackTimer = setTimeout(() => {
+        fallbackTimer = null;
+        if (typeof document !== 'undefined' && document.visibilityState === 'visible' && document.hasFocus()) {
+          loadGTM();
+        }
+      }, 6000);
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        armPassiveFallback();
+      } else if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+    };
+
+    events.forEach((e) => window.addEventListener(e, onHumanInteraction, { passive: true, once: true }));
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    armPassiveFallback();
 
     return () => {
-      if (fallbackTimer) clearTimeout(fallbackTimer);
-      events.forEach((e) => window.removeEventListener(e, loadGTM));
+      cleanup();
     };
   }, []);
 

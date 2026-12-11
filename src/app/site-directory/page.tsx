@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import { buildBreadcrumbList, buildPublisherRef } from '@/lib/schema';
 import fs from 'fs';
 import path from 'path';
 
@@ -277,6 +278,29 @@ export default function SiteDirectory() {
           </div>
         </div>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                "@id": "https://www.asiagolfspecialists.com/site-directory/",
+                name: "Complete Site Directory & Index | Asia Golf Specialists",
+                url: "https://www.asiagolfspecialists.com/site-directory/",
+                description:
+                  "A complete index of all luxury golf tours, courses, accommodations, and destination guides across Vietnam, Thailand, and Cambodia.",
+                publisher: buildPublisherRef(),
+              },
+              buildBreadcrumbList([
+                { name: "Home", item: "https://www.asiagolfspecialists.com/" },
+                { name: "Site Directory", item: "https://www.asiagolfspecialists.com/site-directory/" },
+              ]),
+            ],
+          }),
+        }}
+      />
     </>
   );
 }

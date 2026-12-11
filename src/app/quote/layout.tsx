@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildBreadcrumbList } from "@/lib/schema";
 
 export const metadata: Metadata = {
     title: "Request a Custom Golf Quote",
@@ -28,8 +29,26 @@ export const metadata: Metadata = {
 };
 
 export default function QuoteLayout({ children }: { children: React.ReactNode }) {
-    return (<>
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context":"https://schema.org","@type":"WebPage","name":"Request a Custom Golf Quote | Asia Golf Specialists","description":"Design your bespoke luxury golf tour across Southeast Asia.","url":"https://www.asiagolfspecialists.com/quote/"}` }} />
-{children}
-</>) as React.ReactElement;
+    const schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://www.asiagolfspecialists.com/quote/",
+                "name": "Request a Custom Golf Quote | Asia Golf Specialists",
+                "description": "Design your bespoke luxury golf tour across Southeast Asia.",
+                "url": "https://www.asiagolfspecialists.com/quote/"
+            },
+            buildBreadcrumbList([
+                { name: "Home", item: "https://www.asiagolfspecialists.com/" },
+                { name: "Request a Quote", item: "https://www.asiagolfspecialists.com/quote/" }
+            ])
+        ]
+    };
+    return (
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+            {children}
+        </>
+    ) as React.ReactElement;
 }

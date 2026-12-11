@@ -9,7 +9,7 @@ import VenueVideoSection from "@/components/media/VenueVideoSection";
 
 export const metadata = {
  title: { absolute: "Palm Gardens Resort Hoi An | Vietnam" },
- description: "Palm Garden Beach Resort Hoi An: 5-star luxury on An Bang Beach. Perfect for Hoi An golf. Book your Vietnam/Thailand Tour with us!",
+ description: "5-star beachfront resort on Cua Dai Beach, Hoi An—set in 5 hectares of tropical gardens, 20 minutes from Hoiana Shores & Montgomerie Links golf.",
  keywords: ["Palm Garden Beach Resort Hoi An", "Hoi An beachfront luxury hotel golf", "An Bang Beach resort Vietnam", "Hoiana Shores accommodation", "Central Vietnam golf resort"],
 
     alternates: {
@@ -18,7 +18,7 @@ export const metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "Palm Gardens Resort Hoi An | Vietnam" },
-        description: "Palm Garden Beach Resort Hoi An: 5-star luxury on An Bang Beach. Perfect for Hoi An golf. Book your Vietnam/Thailand Tour with us!",
+        description: "5-star beachfront resort on Cua Dai Beach, Hoi An—set in 5 hectares of tropical gardens, 20 minutes from Hoiana Shores & Montgomerie Links golf.",
         url: "https://www.asiagolfspecialists.com/accommodations/vietnam/palm-gardens-hoi-an/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -31,7 +31,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Palm Gardens Resort Hoi An | Vietnam" },
-        description: "Palm Garden Beach Resort Hoi An: 5-star luxury on An Bang Beach. Perfect for Hoi An golf. Book your Vietnam/Thailand Tour with us!",
+        description: "5-star beachfront resort on Cua Dai Beach, Hoi An—set in 5 hectares of tropical gardens, 20 minutes from Hoiana Shores & Montgomerie Links golf.",
         images: ["https://www.asiagolfspecialists.com/images/accommodations/vietnam/palm-gardens-hoi-an/vietnam-luxury-hotel-palm-gardens-hoi-an-hero-1.webp"],
     },
 };

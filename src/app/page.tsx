@@ -4,20 +4,21 @@ import TourCarouselHero from "@/components/TourCarouselHero";
 import GuideDownloadCTA from "@/components/GuideDownloadCTA";
 import Navbar from "@/components/Navbar";
 import FeaturedArticles from "@/components/FeaturedArticles";
+import { buildPublisherRef } from "@/lib/schema";
 import { Metadata } from "next";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
     title: { absolute: "Asia Golf Specialists | Luxury Golf Tours SE Asia 2026/27" },
-    description: "Luxury golf tours in Vietnam & Thailand. Experience championship fairways, 5-star villas, and VIP logistics for discerning travelers.",
+    description: "5.0★ bespoke golf tours in Vietnam, Thailand & Cambodia. 68 championship courses, 5-star villas, private transfers & Aussie expat hosts on the ground.",
     alternates: {
         canonical: "https://www.asiagolfspecialists.com/",
     },
     openGraph: {
         type: "website",
         title: { absolute: "Asia Golf Specialists | Luxury Golf Tours SE Asia 2026/27" },
-        description: "Luxury golf tours in Vietnam & Thailand. Experience championship fairways, 5-star villas, and VIP logistics for discerning travelers.",
+        description: "5.0★ bespoke golf tours in Vietnam, Thailand & Cambodia. 68 championship courses, 5-star villas, private transfers & Aussie expat hosts on the ground.",
         url: "https://www.asiagolfspecialists.com/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Asia Golf Specialists | Luxury Golf Tours SE Asia 2026/27" },
-        description: "Luxury golf tours in Vietnam & Thailand. Experience championship fairways, 5-star villas, and VIP logistics for discerning travelers.",
+        description: "5.0★ bespoke golf tours in Vietnam, Thailand & Cambodia. 68 championship courses, 5-star villas, private transfers & Aussie expat hosts on the ground.",
         images: ["https://www.asiagolfspecialists.com/images/homepage/hero-slider/vietnam-coastal-golf-course-hoiana-shores-aerial-beachside.jpg"],
     },
 };
@@ -53,7 +54,7 @@ export default function Home() {
                 <div className="container" style={{ maxWidth: '850px', margin: '0 auto', textAlign: 'center', borderBottom: '1px solid rgba(212, 175, 55, 0.2)', paddingBottom: '3rem' }}>
                     <h2 style={{ color: 'var(--color-gold)', fontSize: '1.2rem', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '1.5rem' }}>Who is Asia Golf Specialists?</h2>
                     <div style={{ color: 'rgba(245, 241, 230, 0.8)', fontSize: '1.1rem', lineHeight: 1.8, textAlign: 'left' }}>
-                        <p style={{ marginBottom: '1rem' }}>Asia Golf Specialists (AGS) is a boutique, Australian expat-owned luxury golf tour operator headquartered in Da Nang and Hoi An, Vietnam. With a verified catalog of 68 championship golf courses, 50 five-star boutique hotels and private pool villas, and flagship signature multi-day itineraries across Vietnam, Thailand, and Cambodia, AGS engineers bespoke golfing journeys with zero third-party intermediaries.</p>
+                        <p style={{ marginBottom: '1rem' }}>Asia Golf Specialists (AGS) is a boutique, Australian expat-owned luxury golf tour operator headquartered in Da Nang and Hoi An, Vietnam. With a verified catalog of 68 championship golf courses, 46 five-star boutique hotels and private pool villas, and 14 flagship signature multi-day itineraries across Vietnam, Thailand, and Cambodia, AGS engineers bespoke golfing journeys with transparent AUD &amp; USD pricing and zero third-party intermediaries.</p>
                         <ul style={{ listStyleType: 'disc', paddingLeft: '2rem', marginBottom: '1.5rem', color: 'var(--color-cream)' }}>
                             <li><strong>Championship Access:</strong> AGS guarantees priority morning tee times at Southeast Asia&apos;s top-100 ranked layouts, including Hoiana Shores, Ba Na Hills, The Bluffs Grand Ho Tram, and Black Mountain.</li>
                             <li><strong>Elite Logistics &amp; Dedicated Caddies:</strong> Every golfer receives 1:1 dedicated caddie assignments, luxury private airport-to-fairway touring vehicle transfers, and seamlessly coordinated domestic flights between regional hubs.</li>
@@ -258,10 +259,7 @@ export default function Home() {
                         "duration": "PT1M5S",
                         "contentUrl": "https://www.asiagolfspecialists.com/videos/hero-montage.mp4",
                         "embedUrl": "https://www.asiagolfspecialists.com/",
-                        "publisher": {
-                            "@type": "Organization",
-                            "@id": "https://www.asiagolfspecialists.com/#organization"
-                        }
+                        "publisher": buildPublisherRef()
                     },
                     {
                         "@context": "https://schema.org",

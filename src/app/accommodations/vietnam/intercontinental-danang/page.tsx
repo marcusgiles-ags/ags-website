@@ -9,7 +9,7 @@ import VenueVideoSection from "@/components/media/VenueVideoSection";
 
 export const metadata = {
  title: { absolute: "InterContinental Da Nang | Vietnam" },
- description: "InterContinental Da Nang: 5-star golf resort on Son Tra Peninsula. Spectacular views. Book your Vietnam/Thailand Golf Tour with Asia Golf Specialists.",
+ description: "Bill Bensley's Forbes Five-Star sanctuary on Da Nang's Son Tra Peninsula—private cove villas paired with Ba Na Hills, BRG Da Nang & Hoiana Shores golf.",
  keywords: ["InterContinental Danang Sun Peninsula", "luxury golf accommodation Da Nang", "Son Tra Peninsula resort Vietnam", "Bill Bensley Vietnam hotel", "Da Nang five star resort"],
 
     alternates: {
@@ -18,7 +18,7 @@ export const metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "InterContinental Da Nang | Vietnam" },
-        description: "InterContinental Da Nang: 5-star golf resort on Son Tra Peninsula. Spectacular views. Book your Vietnam/Thailand Golf Tour with Asia Golf Specialists.",
+        description: "Bill Bensley's Forbes Five-Star sanctuary on Da Nang's Son Tra Peninsula—private cove villas paired with Ba Na Hills, BRG Da Nang & Hoiana Shores golf.",
         url: "https://www.asiagolfspecialists.com/accommodations/vietnam/intercontinental-danang/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -31,7 +31,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "InterContinental Da Nang | Vietnam" },
-        description: "InterContinental Da Nang: 5-star golf resort on Son Tra Peninsula. Spectacular views. Book your Vietnam/Thailand Golf Tour with Asia Golf Specialists.",
+        description: "Bill Bensley's Forbes Five-Star sanctuary on Da Nang's Son Tra Peninsula—private cove villas paired with Ba Na Hills, BRG Da Nang & Hoiana Shores golf.",
         images: ["https://www.asiagolfspecialists.com/images/accommodations/vietnam/intercontinental-danang/vietnam-luxury-hotel-intercontinental-danang-sun-peninsula-resort-hero-1.webp"],
     },
 };

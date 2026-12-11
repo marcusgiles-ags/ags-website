@@ -8,16 +8,16 @@ import fs from 'fs';
 import path from 'path';
 
 export const metadata = {
- title: { absolute: "Vietnam Golf Packages: Custom Tours & Expat Hosts | AGS" },
- description: "Premium Vietnam golf packages 2026. Conquer championship fairways in Da Nang, Hoi An & Hanoi with personalized itineraries, private caddies, and 5-star stays.",
+ title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
+ description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
  keywords: "Vietnam golf tours, luxury golf Vietnam, Da Nang golf, Vietnam hub",
  alternates: {
    canonical: "https://www.asiagolfspecialists.com/destinations/vietnam/",
  },
     openGraph: {
         type: "website",
-        title: { absolute: "Vietnam Golf Packages: Custom Tours & Expat Hosts | AGS" },
-        description: "Premium Vietnam golf packages 2026. Conquer championship fairways in Da Nang, Hoi An & Hanoi with personalized itineraries, private caddies, and 5-star stays.",
+        title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
+        description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
         url: "https://www.asiagolfspecialists.com/destinations/vietnam/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -29,8 +29,8 @@ export const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: { absolute: "Vietnam Golf Packages: Custom Tours & Expat Hosts | AGS" },
-        description: "Premium Vietnam golf packages 2026. Conquer championship fairways in Da Nang, Hoi An & Hanoi with personalized itineraries, private caddies, and 5-star stays.",
+        title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
+        description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
         images: ["https://www.asiagolfspecialists.com/images/destinations/vietnam/hero/vietnam-north-rice-terraces-hero.webp"],
     },
 };
@@ -49,7 +49,7 @@ function getArticles(category: string) {
       }
       return article;
  })
- .filter(article => article.category === category);
+ .filter(article => article.category === category && !article.noindex);
 }
 
 export default function VietnamHub() {
@@ -86,7 +86,7 @@ export default function VietnamHub() {
    <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px', paddingTop: '15vh' }}>
    <span style={{ color: '#D4AF37', letterSpacing: '0.25em', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '1.5rem', display: 'block', fontWeight: 600 }}>The AGS Collection</span>
    <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.5rem, 6vw, 5rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.1, fontWeight: 700 }}>
-   Personalized Golf Packages<br /><span style={{ color: "#D4AF37", fontStyle: "italic" }}>in Vietnam 2026</span>
+   Personalized Golf Packages<br /><span style={{ color: "#D4AF37", fontStyle: "italic" }}>in Vietnam 2026/27</span>
    </h1>
    <div style={{ fontSize: '1.15rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px', textAlign: 'left' }} itemProp="description" id="exec-summary">
      <h2 style={{ color: '#D4AF37', fontSize: '1.35rem', marginBottom: '1rem', fontFamily: 'var(--font-primary-serif)', textAlign: 'center' }}>Why Choose AGS for Vietnam Golf Packages?</h2>
@@ -96,7 +96,7 @@ export default function VietnamHub() {
        <li><span style={{ color: '#D4AF37' }}>✓</span> <strong>5-Star Comfort & VIP Logistics:</strong> Seamless transitions between championship fairways and premium resorts.</li>
        <li><span style={{ color: '#D4AF37' }}>✓</span> <strong>Elite Private Caddies:</strong> Mandatory, highly-trained caddies to elevate your round on every course.</li>
      </ul>
-     <p style={{ textAlign: 'center' }}>From the dramatic dunes of the Central Coast to the mist-shrouded greens of the North, we engineer the ultimate bespoke itineraries integrating championship fairways, VIP logistics, and Michelin-level dining with profound cultural heritage.</p>
+     <p style={{ textAlign: 'center' }}>In 2026/27, a 4-to-14-day bespoke Vietnam golf holiday costs <strong>$1,380–$6,140 AUD ($890–$3,990 USD) pp twin-share</strong>—covering prime morning tee times, 1:1 caddies, private touring vehicles, and 5-star beachfront villas with seamless 8–10 hr connections from Sydney, Melbourne, Brisbane, and Perth.</p>
    </div>
    <div style={{ marginTop: '2rem', display: 'flex', gap: '2rem', justifyContent: 'center', fontSize: '0.85rem' }}>
      <a href="https://vietnam.travel" target="_blank" rel="noopener noreferrer" style={{ color: '#D4AF37', textDecoration: 'none' }} className="hover:underline">Official Vietnam Tourism Board</a>
@@ -354,7 +354,7 @@ export default function VietnamHub() {
    <Image src="/images/courses/vietnam/hoiana-shores/hoiana-shores-golf-club-coastal-vietnam-1.webp" alt="Hoiana Shores Golf Club coastal links course in Vietnam" fill sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: 'cover' }} />
  </div>
 
- <p>In stark contrast to the coastal links, a short drive inland takes you to the breathtaking elevation changes of <Link href="/courses/vietnam/ba-na-hills/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>Ba Na Hills Golf Club</Link>. Designed by Luke Donald and managed by IMG, this mountain course is carved through dense tropical forests (7,858 yards from the championship tips) and features state-of-the-art floodlighting for spectacular night golf. Operating from a private beachfront villa in Da Nang or Hoi An allows seamless daily access to these iconic layouts, perfectly balanced with evenings exploring UNESCO World Heritage cultural sites and fine gastronomy.</p>
+ <p>In stark contrast to the coastal links, a short drive inland takes you to the breathtaking elevation changes of <Link href="/courses/vietnam/ba-na-hills/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>Ba Na Hills Golf Club</Link>. Designed by Luke Donald and managed by IMG, this mountain course is carved through dense tropical forests (7,858 yards from the championship tips) and features state-of-the-art floodlighting for spectacular night golf. Operating from a private beachfront villa on An Bang Beach or Forbes Five-Star <Link href="/accommodations/vietnam/four-seasons-nam-hai/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>Four Seasons Resort The Nam Hai</Link> allows seamless daily access to these iconic layouts, perfectly balanced with evenings exploring UNESCO World Heritage cultural sites and fine gastronomy.</p>
  </div>
 
  <div>
@@ -365,7 +365,7 @@ export default function VietnamHub() {
    <Image src="/images/courses/vietnam/flc-ha-long-bay/flc-ha-long-bay-golf-club-vietnam-1.webp" alt="FLC Ha Long Bay Golf Club overlooking limestone karsts in Northern Vietnam" fill sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: 'cover' }} />
  </div>
 
- <p>Further east, the spectacular <Link href="/courses/vietnam/flc-ha-long-bay/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>FLC Ha Long Bay Golf Club</Link> provides what might be the most dramatic backdrop in world golf. Perched high above the legendary UNESCO World Heritage site, nearly every hole offers panoramic vistas of the thousands of mist-shrouded limestone karsts erupting from the emerald waters of the Gulf of Tonkin.</p>
+ <p>Further east, the spectacular <Link href="/courses/vietnam/flc-ha-long-bay/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>FLC Ha Long Bay Golf Club</Link> provides what might be the most dramatic backdrop in world golf. Perched high above the legendary UNESCO World Heritage site, nearly every hole offers panoramic vistas of the thousands of mist-shrouded limestone karsts erupting from the emerald waters of the Gulf of Tonkin. Combine Hanoi, Ha Long, and Da Nang seamlessly on our 11-day <Link href="/tours/the-emperors-fairways/" style={{ color: "#D4AF37", textDecoration: "underline", fontWeight: 600 }}>The Emperor&apos;s Fairways</Link> signature tour.</p>
  </div>
 
  <div>

@@ -1,7 +1,7 @@
 {
  "src/app/about/page.tsx": {
-  "hash": "75d94ca22b5359df",
-  "lastmod": "2026-11-25"
+  "hash": "3bf7beb99070d479",
+  "lastmod": "2026-12-10"
  },
  "src/app/accommodations/cambodia/amansara/page.tsx": {
   "hash": "6baf1b16eb59d73f",
@@ -24,8 +24,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/accommodations/cambodia/rosewood-phnom-penh/page.tsx": {
-  "hash": "0ef92ce92c42b5db",
-  "lastmod": "2026-11-20"
+  "hash": "92f86ae87202f447",
+  "lastmod": "2026-12-10"
  },
  "src/app/accommodations/cambodia/song-saa-private-island/page.tsx": {
   "hash": "88e1ba4ffce2ec91",
@@ -120,8 +120,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/accommodations/vietnam/four-seasons-nam-hai/page.tsx": {
-  "hash": "de28210256845372",
-  "lastmod": "2026-11-20"
+  "hash": "adf53601de66ae1e",
+  "lastmod": "2026-12-10"
  },
  "src/app/accommodations/vietnam/fusion-resort-villa-da-nang/page.tsx": {
   "hash": "0f8baf49c570a824",
@@ -136,8 +136,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/accommodations/vietnam/intercontinental-danang/page.tsx": {
-  "hash": "7bed725301959048",
-  "lastmod": "2026-11-20"
+  "hash": "8366fdce590e7de2",
+  "lastmod": "2026-12-10"
  },
  "src/app/accommodations/vietnam/legacy-yen-tu-m-gallery/page.tsx": {
   "hash": "4f7ea449f7d9f9b8",
@@ -160,8 +160,8 @@
   "lastmod": "2026-11-20"
  },
  "src/app/accommodations/vietnam/palm-gardens-hoi-an/page.tsx": {
-  "hash": "5a078fa99b8c6aa1",
-  "lastmod": "2026-11-20"
+  "hash": "670e18a451c3b8e7",
+  "lastmod": "2026-12-10"
  },
  "src/app/accommodations/vietnam/park-hyatt-saigon/page.tsx": {
   "hash": "9213752495f36ae5",
@@ -232,8 +232,8 @@
   "lastmod": "2026-11-18"
  },
  "src/app/destinations/cambodia/page.tsx": {
-  "hash": "cc92f9d31071f74f",
-  "lastmod": "2026-11-25"
+  "hash": "a6024d021a114944",
+  "lastmod": "2026-12-10"
  },
  "src/app/destinations/page.tsx": {
   "hash": "f20903ca4b5026e8",
@@ -264,8 +264,8 @@
   "lastmod": "2026-11-18"
  },
  "src/app/destinations/thailand/page.tsx": {
-  "hash": "2448b0be7f1c7480",
-  "lastmod": "2026-11-25"
+  "hash": "f2152247b21f7fe6",
+  "lastmod": "2026-12-10"
  },
  "src/app/destinations/vietnam/[slug]/page.tsx": {
   "hash": "d797e915464fe330",
@@ -296,16 +296,16 @@
   "lastmod": "2026-11-18"
  },
  "src/app/destinations/vietnam/page.tsx": {
-  "hash": "6a1c19d72abc8c79",
-  "lastmod": "2026-11-25"
+  "hash": "2b91e68a9545918d",
+  "lastmod": "2026-12-10"
  },
  "src/app/download-guide/page.tsx": {
   "hash": "11a3d8b12234ae3b",
   "lastmod": "2026-12-01"
  },
  "src/app/events-tours/page.tsx": {
-  "hash": "99e23144cd8e35ac",
-  "lastmod": "2026-10-28"
+  "hash": "f8e01de3bfc2aae4",
+  "lastmod": "2026-12-10"
  },
  "src/app/gallery/page.tsx": {
   "hash": "238bcd89c49c716b",
@@ -328,8 +328,8 @@
   "lastmod": "2026-10-30"
  },
  "src/app/page.tsx": {
-  "hash": "0fd39b8d37e58c27",
-  "lastmod": "2026-12-03"
+  "hash": "e2bf85380e556532",
+  "lastmod": "2026-12-10"
  },
  "src/app/privacy-policy/page.tsx": {
   "hash": "d57a21f474494f54",
@@ -348,8 +348,8 @@
   "lastmod": "2026-11-23"
  },
  "src/app/site-directory/page.tsx": {
-  "hash": "e58cf1fedff1ccfb",
-  "lastmod": "2026-11-25"
+  "hash": "cbd26e3fe2828d66",
+  "lastmod": "2026-12-10"
  },
  "src/app/terms-of-service/page.tsx": {
   "hash": "1b48abb524b44069",
@@ -368,8 +368,8 @@
   "lastmod": "2026-11-25"
  },
  "src/app/tours/page.tsx": {
-  "hash": "b244b261a1231045",
-  "lastmod": "2026-11-25"
+  "hash": "669c3b4fd35d0cee",
+  "lastmod": "2026-12-10"
  },
  "src/app/tours/thailand-royal-siam/page.tsx": {
   "hash": "a23359a455d385d3",
@@ -496,8 +496,8 @@
   "lastmod": "2026-12-07"
  },
  "src/data/blog-posts/best-time-to-golf-in-vietnam.json": {
-  "hash": "d60e29d7ee10fae0",
-  "lastmod": "2026-12-07"
+  "hash": "3d3eb5f5e9223d01",
+  "lastmod": "2026-12-10"
  },
  "src/data/blog-posts/caddie-culture-southeast-asia.json": {
   "hash": "c23911e1c4af56ec",
@@ -532,8 +532,8 @@
   "lastmod": "2026-11-25"
  },
  "src/data/blog-posts/golfasian-vietnam-tour-alternatives.json": {
-  "hash": "0d79664c2f664c9d",
-  "lastmod": "2026-11-25"
+  "hash": "de9d91242467383e",
+  "lastmod": "2026-12-10"
  },
  "src/data/blog-posts/hoi-an-golf-guide-2026.json": {
   "hash": "5acad3b207760483",
@@ -580,12 +580,12 @@
   "lastmod": "2026-12-01"
  },
  "src/data/blog-posts/top-10-golf-courses-vietnam-2026.json": {
-  "hash": "f8d5d4cad51948a0",
-  "lastmod": "2026-12-07"
+  "hash": "a95c11854629472d",
+  "lastmod": "2026-12-10"
  },
  "src/data/blog-posts/vietnam-vs-thailand-golf-holiday.json": {
-  "hash": "a8beba50fd383b66",
-  "lastmod": "2026-12-01"
+  "hash": "1c53f1e6d09eb102",
+  "lastmod": "2026-12-10"
  },
  "src/data/blog-posts/womens-luxury-golf-wellness-retreat.json": {
   "hash": "02d519735131d7c8",
