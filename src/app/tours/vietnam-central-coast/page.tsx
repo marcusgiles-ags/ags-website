@@ -4,14 +4,14 @@ import { vietnamCentralCoastData } from "@/data/tours/vietnam-central-coast.data
 
 export const metadata: Metadata = {
   title: { absolute: "7-Day Vietnam Central Coast Golf Tour | An Bang 2026/27" },
-  description: "The An Bang Invitational: 7-day Central Vietnam society golf tour playing Hoiana Shores, Ba Na Hills, Laguna Lang Co, and BRG Da Nang from An Bang Beach Villa.",
+  description: "The An Bang Invitational: 7-day Central Vietnam golf tour playing Montgomerie Links, Ba Na Hills, BRG Nicklaus, and Hoiana Shores from An Bang Villa.",
   alternates: {
     canonical: "https://www.asiagolfspecialists.com/tours/vietnam-central-coast/",
   },
   openGraph: {
     type: "website",
     title: { absolute: "7-Day Vietnam Central Coast Golf Tour | An Bang 2026/27" },
-    description: "The An Bang Invitational: 7-day Central Vietnam society golf tour playing Hoiana Shores, Ba Na Hills, Laguna Lang Co, and BRG Da Nang from An Bang Beach Villa.",
+    description: "The An Bang Invitational: 7-day Central Vietnam golf tour playing Montgomerie Links, Ba Na Hills, BRG Nicklaus, and Hoiana Shores from An Bang Villa.",
     url: "https://www.asiagolfspecialists.com/tours/vietnam-central-coast/",
     siteName: "Asia Golf Specialists",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: { absolute: "7-Day Vietnam Central Coast Golf Tour | An Bang 2026/27" },
-    description: "The An Bang Invitational: 7-day Central Vietnam society golf tour playing Hoiana Shores, Ba Na Hills, Laguna Lang Co, and BRG Da Nang from An Bang Beach Villa.",
+    description: "The An Bang Invitational: 7-day Central Vietnam golf tour playing Montgomerie Links, Ba Na Hills, BRG Nicklaus, and Hoiana Shores from An Bang Villa.",
     images: ["https://www.asiagolfspecialists.com/images/courses/vietnam/hoiana-shores/hoiana-heart-bunker.webp"],
   },
 };

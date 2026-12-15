@@ -5,7 +5,7 @@ export const vietnamCentralCoastData: TourData = {
   titlePrefix: "The An Bang",
   titleHighlight: "Invitational",
   subtitle:
-    "A 7-day flagship sojourn along Vietnam's Golf Coast. 4 championship rounds across Luke Donald, Robert Trent Jones Jr., Colin Montgomerie, and Jack Nicklaus layouts, based at your private beachfront villa estate in An Bang.",
+    "A 7-day flagship sojourn along Vietnam's Golf Coast. 4 championship rounds across Colin Montgomerie, Luke Donald, Jack Nicklaus, and Robert Trent Jones Jr. layouts, based at your private beachfront villa estate in An Bang.",
   country: "Vietnam",
   flag: "🇻🇳",
   heroBadge: "🇻🇳 Vietnam Flagship Tournament Circuit • Da Nang & Hoi An",
@@ -22,12 +22,12 @@ export const vietnamCentralCoastData: TourData = {
     title: "The Ultimate Mates' Tournament Compound",
     paragraphs: [
       "The An Bang Invitational was born from a simple insight: elite traveling golf groups don't want hotel lobby queues, shared tourist buses, or dining separated across a hundred restaurant tables. They want their own private beachfront headquarters with a pool, cold beers on tap, private caddies, and championship fairways.",
-      "Anchored at Holiday Villa An Bang right on the sand of Central Vietnam, this 7-day flagship tour delivers a competitive match-play format across four contrasting masterpieces: the mountain heights of Ba Na Hills, the roaring ocean links of Hoiana Shores, the boutique bunkering of Montgomerie Links, and the bulkhead stadium drama of BRG Nicklaus. Curated chef dinners, poolside recovery rituals, and our signature Horn of Plenty trophy ceremony complete the experience.",
+      "Anchored at Holiday Villa An Bang right on the sand of Central Vietnam, this 7-day flagship tour builds to a crescendo across four contrasting masterpieces: opening on the boutique parkland dunes of Montgomerie Links, climbing to the mountain heights of Ba Na Hills, tackling the bulkhead stadium drama of BRG Da Nang Nicklaus, and culminating in a grand finale on the roaring ocean links of Hoiana Shores. Curated chef dinners, Hoi An Vespa tours, poolside recovery rituals, and a straight-from-the-18th-green Surf & Turf beachfront trophy ceremony complete the experience.",
     ],
     pacingLabel: "Tour Pacing",
-    pacingDesc: "Tournament Pacing (4 Rounds, 1 Sartorial Rest Day, Zero Hotel Swaps)",
+    pacingDesc: "Tournament Pacing (4 Rounds, 1 Golf-Free Day, Zero Hotel Swaps)",
     quote: "True tournament camaraderie happens in the garden pool after the round.",
-    author: "AGS Founder & Central Coast Guardian",
+    author: "Marcus Giles — Founder & Managing Director, AGS",
   },
   chapters: [
     {
@@ -92,17 +92,17 @@ export const vietnamCentralCoastData: TourData = {
     {
       day: 2,
       id: "day-2",
-      title: "Mountain Mastery & Leaderboard BBQ",
-      subtitle: "Ba Na Hills Golf Club | Luke Donald Design",
-      architect: "Luke Donald / IMG",
-      courseName: "Ba Na Hills Golf Club",
-      courseHref: "/courses/vietnam/ba-na-hills/",
-      pacing: "Mountain Expedition Round",
-      transferTime: "45 mins door-to-door",
+      title: "Boutique Parkland Opener & Leaderboard BBQ",
+      subtitle: "Montgomerie Links Vietnam | Colin Montgomerie Design",
+      architect: "Colin Montgomerie",
+      courseName: "Montgomerie Links Vietnam",
+      courseHref: "/courses/vietnam/montgomerie-links/",
+      pacing: "Tournament Opening Round",
+      transferTime: "15 mins door-to-door",
       whyItWorks:
-        "Kick off the tournament in the mist-shrouded Truong Son foothills. Luke Donald's layout features dramatic elevation drops and pristine highland turf, followed by a private chef BBQ back at the villa.",
+        "Ease into the tournament just 15 minutes from the villa on Colin Montgomerie's boutique parkland layout, weaving through native casuarina pines and sandy dunes, followed by a private chef BBQ back at the villa.",
       bullets: [
-        "18 championship holes through dense mountain jungle with pre-assigned caddies",
+        "18 opening tournament holes on Vietnam's premier boutique course with pristine greens and deep bunkers",
         "Villa recovery ritual: private cedar sauna, ice bath plunge, and poolside massage",
         "Inaugural tournament leaderboard update over a private chef BBQ feast on the terrace",
       ],
@@ -115,9 +115,72 @@ export const vietnamCentralCoastData: TourData = {
         {
           label: "Play",
           value:
-            "<a href='/courses/vietnam/ba-na-hills/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Ba Na Hills Golf Club</a>",
+            "<a href='/courses/vietnam/montgomerie-links/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Montgomerie Links Vietnam</a>",
         },
         { label: "Dinner", value: "Curated Private Chef Seafood BBQ (Available to organize)" },
+      ],
+      images: [
+        {
+          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-da-nang-1-hero.webp",
+          caption: "Montgomerie Links Vietnam — Classic Parkland Tournament Opener",
+          alt: "Montgomerie Links Vietnam golf course fairway Da Nang",
+        },
+        {
+          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-coastal-hole-3.webp",
+          caption: "Strategic Casuarina Pines & Extensive Sandy Waste Areas",
+          alt: "Strategic Bunkering at Montgomerie Links Vietnam",
+        },
+        {
+          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-greens-bunkers-4.webp",
+          caption: "Immaculate Green Complexes Demanding Accurate Approach Play",
+          alt: "Montgomerie Links greens and bunkers",
+        },
+        {
+          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-clubhouse-5.webp",
+          caption: "Montgomerie Links Modern Clubhouse & 19th Hole Dining",
+          alt: "Montgomerie Links Vietnam clubhouse",
+        },
+        {
+          url: "/images/accommodations/vietnam/an-bang-holiday-villa/holiday-villa-outdoor-living.webp",
+          caption: "Post-Round Leaderboard Debrief & Private Chef BBQ at the Villa",
+          alt: "Outdoor living pavilion at Holiday Villa An Bang Vietnam",
+        },
+      ],
+      courseSpecs: {
+        yardage: "7,090",
+        par: "72",
+        courseType: "Parkland Dunes",
+      },
+    },
+    {
+      day: 3,
+      id: "day-3",
+      title: "Mountain Mastery in the Clouds",
+      subtitle: "Ba Na Hills Golf Club | Luke Donald Design",
+      architect: "Luke Donald / IMG",
+      courseName: "Ba Na Hills Golf Club",
+      courseHref: "/courses/vietnam/ba-na-hills/",
+      pacing: "Mountain Expedition Round",
+      transferTime: "45 mins door-to-door",
+      whyItWorks:
+        "Round 2 climbs into the mist-shrouded Truong Son foothills. Luke Donald's highland layout delivers dramatic elevation drops, cooler mountain air, and pristine jungle-framed fairways that test club selection on every tee.",
+      bullets: [
+        "18 championship holes through dense mountain jungle with pre-assigned 1:1 caddies",
+        "Dramatic elevation changes and valley panoramas across Luke Donald's signature highland routing",
+        "Return to An Bang for poolside sundowners, sauna recovery, and leaderboard banter",
+      ],
+      logistics: [
+        {
+          label: "Stay",
+          value:
+            "<a href='/accommodations/vietnam/an-bang-beach-villas/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Holiday Villa An Bang</a>",
+        },
+        {
+          label: "Play",
+          value:
+            "<a href='/courses/vietnam/ba-na-hills/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Ba Na Hills Golf Club</a>",
+        },
+        { label: "Evening", value: "Villa Poolside Recovery or An Bang Beachfront Dining" },
       ],
       images: [
         {
@@ -153,82 +216,19 @@ export const vietnamCentralCoastData: TourData = {
       },
     },
     {
-      day: 3,
-      id: "day-3",
-      title: "Tropical Links Heaven",
-      subtitle: "Hoiana Shores Golf Club | Robert Trent Jones II",
-      architect: "Robert Trent Jones Jr.",
-      courseName: "Hoiana Shores Golf Club",
-      courseHref: "/courses/vietnam/hoiana-shores/",
-      pacing: "Morning Coastal Round",
-      transferTime: "22 mins door-to-door",
-      whyItWorks:
-        "Just 20 minutes from the villa, Hoiana Shores delivers world-top-100 Scottish links soul along the tropical coast. The ocean breeze and rumpled Zeon Zoysia fairways demand pure shotmaking creativity.",
-      bullets: [
-        "18 oceanfront links holes playing directly alongside Cham Island waters",
-        "Afternoon options: garden terrace sundowners or VIP entry to Nox Beach Club",
-        "Leaderboard debrief with craft beers overlooking the golden dunes",
-      ],
-      logistics: [
-        {
-          label: "Stay",
-          value:
-            "<a href='/accommodations/vietnam/an-bang-beach-villas/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Holiday Villa An Bang</a>",
-        },
-        {
-          label: "Play",
-          value:
-            "<a href='/courses/vietnam/hoiana-shores/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Hoiana Shores Golf Club</a>",
-        },
-        { label: "Nightlife", value: "Hoiana Casino & Nox Beach Club (Optional)" },
-      ],
-      images: [
-        {
-          url: "/images/courses/vietnam/hoiana-shores/hoiana-heart-bunker.webp",
-          caption: "Hoiana Shores — Coastal Links Mastery and the Iconic Heart Bunker",
-          alt: "Hoiana Shores Golf Club heart bunker coastal links Vietnam",
-        },
-        {
-          url: "/images/courses/vietnam/hoiana-shores/hoiana-shores-beachfront-golf.webp",
-          caption: "Seaside Links Action Right on the East Sea Shoreline",
-          alt: "Hoiana Shores beachfront golf course Vietnam",
-        },
-        {
-          url: "/images/courses/vietnam/hoiana-shores/hoiana-shores-golf-club-dunes-hoi-an-4.webp",
-          caption: "Undulating Natural Sand Dunes & Strategic Waste Hazards",
-          alt: "Hoiana Shores dunes fairway routing",
-        },
-        {
-          url: "/images/courses/vietnam/hoiana-shores/hoiana-17backwidelow-0508-scaled.webp",
-          caption: "Hole 17 Ocean Links Looking Across to Cham Island",
-          alt: "Hoiana Shores 17th hole ocean view",
-        },
-        {
-          url: "/images/tours/vietnam/hoiana-casino-sports-bar.webp",
-          caption: "Evening Entertainment at Hoiana Sports Bar & Casino Lounge",
-          alt: "Hoiana Casino Sports Bar entertainment and nightlife in Central Vietnam",
-        },
-      ],
-      courseSpecs: {
-        yardage: "7,004",
-        par: "71",
-        courseType: "Pure Coastal Links",
-      },
-    },
-    {
       day: 4,
       id: "day-4",
-      title: "Boutique Parkland & The Flavors of Faifo",
-      subtitle: "Montgomerie Links & Mango Rooms by Chef Duc",
-      architect: "Colin Montgomerie",
-      courseName: "Montgomerie Links Vietnam",
-      courseHref: "/courses/vietnam/montgomerie-links/",
-      pacing: "Mid-Tournament Precision Round",
-      transferTime: "15 mins door-to-door",
+      title: "Nicklaus Bulkheads & The Flavors of Faifo",
+      subtitle: "BRG Da Nang (Nicklaus Course) & Mango Rooms by Chef Duc",
+      architect: "Jack Nicklaus Design",
+      courseName: "BRG Da Nang Golf Resort (Nicklaus)",
+      courseHref: "/courses/vietnam/brg-da-nang-nicklaus/",
+      pacing: "Moving Day Championship Round",
+      transferTime: "18 mins door-to-door",
       whyItWorks:
-        "Colin Montgomerie crafted a boutique parkland layout weaving through native casuarina pines and sandy dunes. Tonight we venture into Hoi An Ancient Town for an extraordinary dinner at Mango Rooms.",
+        "Moving Day raises the stakes along the Florida-style timber bulkhead walls and sweeping water carries of BRG Da Nang's Nicklaus Course. Tonight we venture into Hoi An Ancient Town for an extraordinary dinner at Mango Rooms.",
       bullets: [
-        "18 holes on Vietnam's premier boutique course with pristine greens and deep bunkers",
+        "18 championship holes with authentic Florida timber bulkheads and risk-reward water carries",
         "Villa freshen-up with poolside gin & tonics before departing for the Ancient Town",
         "Dinner at Mango Rooms with Chef Duc Tran serving bold, Latin-Vietnamese fusion",
       ],
@@ -241,57 +241,57 @@ export const vietnamCentralCoastData: TourData = {
         {
           label: "Play",
           value:
-            "<a href='/courses/vietnam/montgomerie-links/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Montgomerie Links Vietnam</a>",
+            "<a href='/courses/vietnam/brg-da-nang-nicklaus/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>BRG Da Nang (Nicklaus Course)</a>",
         },
         { label: "Dinner", value: "Mango Rooms (UNESCO Ancient Town)" },
       ],
       images: [
         {
-          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-da-nang-1-hero.webp",
-          caption: "Montgomerie Links Vietnam — Classic Parkland Elegance",
-          alt: "Montgomerie Links Vietnam golf course fairway Da Nang",
+          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-water-feature-3.webp",
+          caption: "BRG Da Nang Nicklaus Course — Island Bulkhead Green Challenge",
+          alt: "BRG Da Nang Golf Resort Nicklaus Course water feature",
         },
         {
-          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-coastal-hole-3.webp",
-          caption: "Strategic Casuarina Pines & Extensive Sandy Waste Areas",
-          alt: "Strategic Bunkering at Montgomerie Links Vietnam",
+          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-bulkhead-green-2.webp",
+          caption: "Signature Florida Timber Bulkheads Protecting the Greens",
+          alt: "BRG Da Nang Nicklaus Course bulkhead green Da Nang",
         },
         {
-          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-greens-bunkers-4.webp",
-          caption: "Immaculate Green Complexes Demanding Accurate Approach Play",
-          alt: "Montgomerie Links greens and bunkers",
+          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-fairway-vietnam-4.webp",
+          caption: "Manicured Stadium Fairways and Sparkling Water Hazards",
+          alt: "BRG Da Nang Golf Resort Nicklaus course fairway Da Nang",
         },
         {
-          url: "/images/courses/vietnam/montgomerie-links/montgomerie-links-vietnam-clubhouse-5.webp",
-          caption: "Montgomerie Links Modern Clubhouse & 19th Hole Dining",
-          alt: "Montgomerie Links Vietnam clubhouse",
+          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-hole-17-5.webp",
+          caption: "Late-Round Drama Along the Nicklaus Championship Stretch",
+          alt: "BRG Da Nang Nicklaus Course hole 17 Vietnam",
         },
         {
-          url: "/images/tours/vietnam/mango-rooms-chef-duc-tran.webp",
+          url: "/images/restaurants-bars/vietnam/mango-rooms-chef-duc-tran.webp",
           caption: "Eclectic Dining at Mango Rooms with Chef Duc Tran",
           alt: "Eclectic Dining at Mango Rooms with Chef Duc Tran in Hoi An",
         },
       ],
       courseSpecs: {
-        yardage: "7,090",
+        yardage: "7,380",
         par: "72",
-        courseType: "Parkland Dunes",
+        courseType: "Timber Bulkhead Stadium",
       },
     },
     {
       day: 5,
       id: "day-5",
-      title: "The Sartorial Rest Day & Village Craft",
-      subtitle: "Bespoke Hoi An Tailoring & Private Garden Sanctuary",
+      title: "Golf-Free Day & Hoi An Vespa Tours",
+      subtitle: "Bespoke Hoi An Tailoring, Vintage Vespas & Rice Paddy Dining",
       architect: "Local Guardian Host",
       courseName: "Hoi An Heritage & An Bang",
-      pacing: "Tactical Rest & Cultural Exploration",
+      pacing: "Golf-Free Day & Cultural Exploration",
       transferTime: "10 mins to Ancient Town",
       whyItWorks:
-        "The clubs rest as we celebrate the Golden Age of Travel. Savor a slow morning at the villa, commission bespoke suits or blazers from Hoi An's master tailors, and dine amidst scenic rice paddies.",
+        "The clubs rest ahead of the Hoiana Shores grand finale. Commission bespoke suits or blazers from Hoi An's master tailors, then climb aboard vintage scooters with Hoi An Vespa tours to weave through emerald rice paddies, craft villages, and hidden riverside lanes before dining at twilight.",
       bullets: [
         "Private VIP appointment at Yaly Couture or Bebe Tailors for custom linen blazers and shirts",
-        "Explore An Bang's artisan coffee scene or join a Tra Que organic village cooking masterclass",
+        "Hoi An Vespa tours through emerald rice paddies, Cam Kim craft villages, and coastal backroads",
         "Optional sunset dinner at TOK Restaurant set directly on the emerald rice paddies",
       ],
       logistics: [
@@ -300,58 +300,58 @@ export const vietnamCentralCoastData: TourData = {
           value:
             "<a href='/accommodations/vietnam/an-bang-beach-villas/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Holiday Villa An Bang</a>",
         },
-        { label: "Activity", value: "Bespoke Tailoring & Local Exploration" },
+        { label: "Activity", value: "Bespoke Tailoring & Hoi An Vespa Tours" },
         { label: "Evening", value: "TOK Restaurant Paddy-View Dining (Optional)" },
       ],
       images: [
-        {
-          url: "/images/tours/vietnam/yaly-couture-experienced-tailor-hoi-an.webp",
-          caption: "Master Tailoring in Hoi An — Bespoke Garments Crafted Overnight",
-          alt: "Master Tailor measuring bespoke garments in Hoi An Ancient Town",
-        },
-        {
-          url: "/images/tours/vietnam/tok-restaurant-on-rice-paddies.webp",
-          caption: "TOK Restaurant's Peaceful Paddy-View Dining in Cam Thanh",
-          alt: "TOK Restaurant's Paddy-View Dining",
-        },
         {
           url: "/images/destinations/vietnam/culture/hoi-an-lantern-boat.webp",
           caption: "Hoi An Lantern River Cruise at Twilight",
           alt: "Hoi An lantern boat on Thu Bon River",
         },
         {
+          url: "/images/tours/vietnam/vespa-hoi-an/hoi-an-vespa-tours-rice-paddies.webp",
+          caption: "Hoi An Vespa Tours — Vintage Scooters Through Emerald Rice Paddies",
+          alt: "Hoi An Vespa tours cruising through emerald rice paddies in Hoi An",
+        },
+        {
+          url: "/images/tours/vietnam/yaly-couture-experienced-tailor-hoi-an.webp",
+          caption: "Master Tailoring in Hoi An — Bespoke Garments Crafted Overnight",
+          alt: "Master Tailor measuring bespoke garments in Hoi An Ancient Town",
+        },
+        {
+          url: "/images/restaurants-bars/vietnam/tok-restaurant-on-rice-paddies.webp",
+          caption: "TOK Restaurant's Peaceful Paddy-View Dining in Cam Thanh",
+          alt: "TOK Restaurant's Paddy-View Dining",
+        },
+        {
           url: "/images/accommodations/vietnam/an-bang-holiday-villa/holiday-villa-sauna-2.webp",
           caption: "Mid-Tour Wellness — Private Cedar Sauna & Ice Bath",
           alt: "Holiday Villa An Bang cedar sauna",
-        },
-        {
-          url: "/images/accommodations/vietnam/an-bang-holiday-villa/holiday-villa-outdoor-living.webp",
-          caption: "Afternoon Garden Lounging by the Frangipani Trees",
-          alt: "Outdoor living area at Holiday Villa An Bang",
         },
       ],
       courseSpecs: {
         yardage: "N/A",
         par: "N/A",
-        courseType: "Cultural Rest Day",
+        courseType: "Golf-Free Day",
       },
     },
     {
       day: 6,
       id: "day-6",
-      title: "The Nicklaus Finale & Champions Feast",
-      subtitle: "BRG Da Nang (Nicklaus Course) & Surf & Turf Beach Club",
-      architect: "Jack Nicklaus Design",
-      courseName: "BRG Da Nang Golf Resort (Nicklaus)",
-      courseHref: "/courses/vietnam/brg-da-nang-nicklaus/",
-      pacing: "Final Round Championship Shootout",
-      transferTime: "18 mins door-to-door",
+      title: "The Hoiana Shores Grand Finale & Champions Feast",
+      subtitle: "Hoiana Shores Golf Club & Surf & Turf Beachfront Restaurant",
+      architect: "Robert Trent Jones Jr.",
+      courseName: "Hoiana Shores Golf Club",
+      courseHref: "/courses/vietnam/hoiana-shores/",
+      pacing: "Grand Finale Championship Shootout",
+      transferTime: "22 mins door-to-door",
       whyItWorks:
-        "The tournament championship comes down to the timber bulkhead walls of BRG Nicklaus. Afterward, celebrate your tour champion with an al fresco beachfront banquet at The Surf & Turf Beach Club.",
+        "Save the crown jewel for last: the tournament decider unfolds on the world-top-100 ocean links of Hoiana Shores. Straight from the 18th green, the group transfers directly to Surf & Turf beachfront restaurant for cold sundowners, a full round review, and trophy presentations—and with Surf & Turf's on-site golf simulator, the competition can keep rolling into the night.",
       bullets: [
-        "18 championship holes with authentic Florida timber bulkheads and water carries",
-        "Tour match play final round with official AGS scorekeeping",
-        "Farewell Champions Dinner at The Surf & Turf on An Bang Beach with Horn of Plenty ceremony",
+        "18 oceanfront championship links holes alongside Cham Island waters for the tour grand finale",
+        "Transfer straight from the course to Surf & Turf beachfront restaurant for sundowners, round review, and trophy presentations",
+        "Continue the competition on Surf & Turf's on-site golf simulator with nearest-the-pin shootouts and friendly rematches",
       ],
       logistics: [
         {
@@ -362,41 +362,44 @@ export const vietnamCentralCoastData: TourData = {
         {
           label: "Play",
           value:
-            "<a href='/courses/vietnam/brg-da-nang-nicklaus/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>BRG Da Nang (Nicklaus Course)</a>",
+            "<a href='/courses/vietnam/hoiana-shores/' style='color: #D4AF37; text-decoration: underline; text-underline-offset: 4px;'>Hoiana Shores Golf Club</a>",
         },
-        { label: "Celebration", value: "Surf & Turf Champions Dinner & Horn of Plenty Presentation" },
+        {
+          label: "Celebration",
+          value: "Surf & Turf Sundowners, Trophy Presentations & Golf Simulator",
+        },
       ],
       images: [
         {
-          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-water-feature-3.webp",
-          caption: "BRG Legends Nicklaus Course — Island Bulkhead Green Challenge",
-          alt: "BRG Legends Golf Resort – Nicklaus Course",
+          url: "/images/courses/vietnam/hoiana-shores/hoiana-heart-bunker.webp",
+          caption: "Hoiana Shores — Grand Finale on the Coastal Links & Iconic Heart Bunker",
+          alt: "Hoiana Shores Golf Club heart bunker coastal links Vietnam",
         },
         {
-          url: "/images/courses/vietnam/brg-da-nang-nicklaus/brg-da-nang-golf-resort-nicklaus-fairway-vietnam-4.webp",
-          caption: "Manicured Stadium Fairways and Sparkling Water Hazards",
-          alt: "BRG Da Nang Golf Resort Nicklaus course fairway Da Nang",
+          url: "/images/courses/vietnam/hoiana-shores/hoiana-17backwidelow-0508-scaled.webp",
+          caption: "Hole 17 Ocean Links Decider Looking Across to Cham Island",
+          alt: "Hoiana Shores 17th hole ocean view",
         },
         {
-          url: "/images/tours/vietnam/surf-and-turf-restaurant-evening.webp",
-          caption: "The Surf & Turf Beach Club — Sunset Farewell Dinner in An Bang",
-          alt: "The Surf & Turf Beach Club evening dining in An Bang",
+          url: "/images/restaurants-bars/vietnam/surf-and-turf-restaurant-evening.webp",
+          caption: "Surf & Turf Beachfront Restaurant — Direct Post-Round Sundowners & Round Review",
+          alt: "Surf & Turf beachfront restaurant evening dining in An Bang",
         },
         {
           url: "/images/restaurants-bars/vietnam/surf-and-turf-beachclub-hoi-an.webp",
-          caption: "Freshly Grilled Local Seafood & Prime Steaks for the Champions",
+          caption: "Freshly Grilled Seafood, Prime Steaks & Trophy Presentations by the Beach",
           alt: "Beachside feast at Surf and Turf An Bang",
         },
         {
-          url: "/images/homepage/ags-difference/horn-of-plenty-winner.webp",
-          caption: "The Horn of Plenty — Presentation to the Tour Champion",
-          alt: "AGS Signature Ritual: The Horn of Plenty - Premium Post-Round Winners Celebration",
+          url: "/images/restaurants-bars/vietnam/the-surf-and-turf-al-fresco.webp",
+          caption: "Surf & Turf Al Fresco Deck — Sundowners & On-Site Golf Simulator Shootouts",
+          alt: "Surf & Turf beachfront restaurant al fresco deck in An Bang",
         },
       ],
       courseSpecs: {
-        yardage: "7,380",
-        par: "72",
-        courseType: "Timber Bulkhead Stadium",
+        yardage: "7,004",
+        par: "71",
+        courseType: "Pure Coastal Links",
       },
     },
     {
@@ -550,7 +553,7 @@ export const vietnamCentralCoastData: TourData = {
     included: [
       {
         title: "4 Championship Tournament Rounds (72 Holes)",
-        desc: "Ba Na Hills, Hoiana Shores, Montgomerie Links, and BRG Da Nang Nicklaus Course with pre-booked prime morning tee times.",
+        desc: "Montgomerie Links, Ba Na Hills, BRG Da Nang Nicklaus Course, and a grand finale at Hoiana Shores with pre-booked prime morning tee times.",
       },
       {
         title: "1:1 Dedicated Caddies & Shared Motorized Carts",
@@ -562,7 +565,7 @@ export const vietnamCentralCoastData: TourData = {
       },
       {
         title: "2 Signature Group Feasts Included",
-        desc: "Private Chef Welcome BBQ at the villa (Day 2) and farewell Champions Dinner at The Surf & Turf Beach Club (Day 6).",
+        desc: "Private Chef Welcome BBQ at the villa (Day 2) and farewell Champions Dinner with sundowners, trophy presentations, and golf simulator competition at Surf & Turf beachfront restaurant (Day 6).",
       },
       {
         title: "Private VIP Executive Fleet Transit",
@@ -587,8 +590,8 @@ export const vietnamCentralCoastData: TourData = {
         desc: "Standard tipping in Southeast Asia (400,000–500,000 VND (~$25–$30 AUD) per round) is paid directly to your caddie upon completion of play.",
       },
       {
-        title: "Optional Rest-Day Excursions & Charters",
-        desc: "Private chef villa BBQs, catamaran cruises to Cham Island, and bespoke tailoring are optional add-ons that our team can quote and organize for your group upon request.",
+        title: "Optional Golf-Free Day Excursions & Charters",
+        desc: "Hoi An Vespa tours, private chef villa BBQs, catamaran cruises to Cham Island, and bespoke tailoring are optional add-ons that our team can quote and organize for your group upon request.",
       },
       {
         title: "Personal Travel & Golf Equipment Insurance",
@@ -625,7 +628,7 @@ export const vietnamCentralCoastData: TourData = {
     groupMatrix: {
       heading: "2026/27 Da Nang & Hoi An Society Tournament Matrix (8 to 16+ Golfers • AUD Land-Only, Flights Excluded)",
       subnote:
-        "Audited AUD benchmarks (~0.65 AUD/USD) for Australian club captains & society organizers. Includes championship green fees (Hoiana Shores, Ba Na Hills LED twilight, BRG Da Nang & Montgomerie Links), mandatory 1:1 caddies, shared carts, daily breakfast, and dedicated luxury private touring vehicles. International flights ex-SYD/MEL/BNE/PER and cash caddie tips (~$31–$38 AUD / round) are excluded.",
+        "Audited AUD benchmarks (~0.65 AUD/USD) for Australian club captains & society organizers. Includes championship green fees (Montgomerie Links, Ba Na Hills LED twilight, BRG Da Nang Nicklaus & Hoiana Shores), mandatory 1:1 caddies, shared carts, daily breakfast, and dedicated luxury private touring vehicles. International flights ex-SYD/MEL/BNE/PER and cash caddie tips (~$31–$38 AUD / round) are excluded.",
       rows: [
         {
           groupTier: "4-Ball (4 Golfers · 1 Flight)",
@@ -661,11 +664,11 @@ export const vietnamCentralCoastData: TourData = {
     },
     {
       q: "Which golf courses are included in The An Bang Invitational?",
-      a: "The tour features 4 championship rounds across Central Vietnam: Ba Na Hills Golf Club (Luke Donald), Hoiana Shores Golf Club (Robert Trent Jones Jr.), Montgomerie Links Vietnam (Colin Montgomerie), and BRG Da Nang Golf Resort (Jack Nicklaus Design).",
+      a: "The tour features 4 championship rounds across Central Vietnam in tournament sequence: Montgomerie Links Vietnam (Colin Montgomerie), Ba Na Hills Golf Club (Luke Donald), BRG Da Nang Golf Resort (Jack Nicklaus Design), and the grand finale at Hoiana Shores Golf Club (Robert Trent Jones Jr.).",
     },
     {
       q: "Are group dinners and caddies included in the tour price?",
-      a: "Yes. Every round includes 1:1 dedicated caddies, shared carts, and practice balls. The tour also includes two signature group dinners: a Private Chef BBQ at the villa on Day 2 and the Champions Dinner at The Surf & Turf Beach Club on Day 6.",
+      a: "Yes. Every round includes 1:1 dedicated caddies, shared carts, and practice balls. The tour also includes two signature group dinners: a Private Chef BBQ at the villa on Day 2 and the Champions Dinner at Surf & Turf beachfront restaurant on Day 6, complete with sundowners, trophy presentations, and an on-site golf simulator.",
     },
     {
       q: "Can we add extra rounds or customize the accommodation?",
@@ -679,7 +682,7 @@ export const vietnamCentralCoastData: TourData = {
   schema: {
     name: "The An Bang Invitational",
     description:
-      "A 7-Day flagship luxury golf tour along Vietnam's Golf Coast featuring Ba Na Hills, Hoiana Shores, Montgomerie Links, and BRG Da Nang Nicklaus, based at Holiday Villa An Bang.",
+      "A 7-Day flagship luxury golf tour along Vietnam's Golf Coast featuring Montgomerie Links, Ba Na Hills, BRG Da Nang Nicklaus, and a grand finale at Hoiana Shores, based at Holiday Villa An Bang.",
     canonicalUrl: "https://www.asiagolfspecialists.com/tours/vietnam-central-coast/",
     heroImage:
       "https://www.asiagolfspecialists.com/images/courses/vietnam/hoiana-shores/hoiana-heart-bunker.webp",
