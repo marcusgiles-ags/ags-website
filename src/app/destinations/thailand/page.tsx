@@ -10,16 +10,16 @@ import fs from 'fs';
 import path from 'path';
 
 export const metadata = {
- title: { absolute: "Luxury Golf Holidays & Tours Thailand (2026/27) | AGS" },
- description: "Bespoke 2026/27 Thailand luxury golf holidays & 5-star spa packages across Bangkok, Hua Hin, Phuket & Chiang Mai—priority tee times & private transfers.",
- keywords: "Thailand golf vacations, best golf courses Thailand, Phuket golf packages, Bangkok golf tours, Thailand hub",
+ title: { absolute: "Thailand Golf Holidays & All-Inclusive Packages | AGS" },
+ description: "Compare bespoke 2026/27 Thailand golf holidays & all-inclusive resort packages across Hua Hin, Phuket, Bangkok & Chiang Mai—with AUD group trip breakdowns.",
+ keywords: "Thailand golf holidays, all inclusive golf holidays Thailand, Thailand golf packages, Phuket golf packages, Hua Hin golf holidays, Bangkok golf tours",
  alternates: {
    canonical: "https://www.asiagolfspecialists.com/destinations/thailand/",
  },
     openGraph: {
         type: "website",
-        title: { absolute: "Luxury Golf Holidays & Tours Thailand (2026/27) | AGS" },
-        description: "Bespoke 2026/27 Thailand luxury golf holidays & 5-star spa packages across Bangkok, Hua Hin, Phuket & Chiang Mai—priority tee times & private transfers.",
+        title: { absolute: "Thailand Golf Holidays & All-Inclusive Packages | AGS" },
+        description: "Compare bespoke 2026/27 Thailand golf holidays & all-inclusive resort packages across Hua Hin, Phuket, Bangkok & Chiang Mai—with AUD group trip breakdowns.",
         url: "https://www.asiagolfspecialists.com/destinations/thailand/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -31,8 +31,8 @@ export const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: { absolute: "Luxury Golf Holidays & Tours Thailand (2026/27) | AGS" },
-        description: "Bespoke 2026/27 Thailand luxury golf holidays & 5-star spa packages across Bangkok, Hua Hin, Phuket & Chiang Mai—priority tee times & private transfers.",
+        title: { absolute: "Thailand Golf Holidays & All-Inclusive Packages | AGS" },
+        description: "Compare bespoke 2026/27 Thailand golf holidays & all-inclusive resort packages across Hua Hin, Phuket, Bangkok & Chiang Mai—with AUD group trip breakdowns.",
         images: ["https://www.asiagolfspecialists.com/images/destinations/thailand/hero/thailand-travel-brochure-hero.webp"],
     },
 };
@@ -91,7 +91,7 @@ export default function ThailandHub() {
  Luxury Golf Tours<br /><span style={{ color: "#D4AF37", fontStyle: "italic" }}>in Thailand 2026/27</span>
  </h1>
  <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }} itemProp="description" id="exec-summary">
- Bespoke 2026/27 Thailand golf holidays from $2,140–$3,830 AUD ($1,390–$2,490 USD) pp across Bangkok, Hua Hin, Phuket & Chiang Mai—direct 8–9.5 hr flights from Australia, priority morning tee times, and private 5-star logistics.
+ Bespoke 2026/27 Thailand golf holidays and all-inclusive stay-and-play resort packages across Bangkok, Hua Hin, Phuket &amp; Chiang Mai—direct 8–9.5 hr flights from Australia, guaranteed morning tee blocks, 1:1 caddies, and luxury private touring vehicles.
  </p>
  <div style={{ marginTop: '2rem', display: 'flex', gap: '2rem', justifyContent: 'center', fontSize: '0.85rem' }}>
    <a href="https://www.tourismthailand.org" target="_blank" rel="noopener noreferrer" style={{ color: '#D4AF37', textDecoration: 'none' }} className="hover:underline">Official Thailand Tourism</a>
@@ -267,9 +267,9 @@ export default function ThailandHub() {
   <p>Thailand is unequivocally the capital of golf in Southeast Asia. With over 300 courses scattered across the Kingdom, ranging from bustling urban layouts in Bangkok to pristine coastal fairways in Phuket, it presents an unparalleled ecosystem for the traveling golfer. But navigating this vast landscape requires absolute precision. At Asia Golf Specialists, we engineer Thailand golf itineraries that bypass the mass-market tourist traps, elevating you directly to the Kingdom's most elite, private, and immaculately groomed championship courses.</p>
   <p>Review our <Link href="/blog/best-time-to-golf-in-thailand/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Month-by-Month Guide to the Best Time to Golf in Thailand</Link>, compare our <Link href="/blog/top-10-golf-courses-thailand-2026/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Top 10 Championship Golf Courses in Thailand</Link>, or explore our curated <Link href="/blog/golf-and-spa-thailand/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Luxury Golf &amp; Spa Thailand Resort Pairings</Link> across Phuket, Hua Hin, and Bangkok.</p>
   <div style={{ marginTop: '2rem' }}>
-    <h3 style={{ color: '#F8FAFC', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-primary-serif)' }}>2026/27 Thailand Luxury Golf &amp; 5-Star Spa Packages (USD &amp; AUD Matrix)</h3>
-    <p>Every AGS Thailand itinerary is benchmarked against published 2026/27 green-fee and 5-star sanctuary rack rates with flat $120 USD/day private touring logistics and zero hidden broker markups:</p>
-    <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
+    <h3 style={{ color: '#F8FAFC', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-primary-serif)' }}>2026/27 Thailand Golf Holidays &amp; All-Inclusive Resort Packages (AUD &amp; USD Matrix)</h3>
+    <p>Unlike generic voucher aggregators, every AGS Thailand golf holiday bundles guaranteed morning tee times, mandatory 1:1 caddie fees, golf carts, daily 5-star breakfast, and dedicated luxury private touring vehicles—plus true all-inclusive clubhouse dining &amp; caddie gratuities at courses like <Link href="/courses/thailand/nikanti/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Nikanti Golf Club</Link> and wellness board packages in Hua Hin &amp; Phuket:</p>
+    <div data-nosnippet style={{ overflowX: 'auto', marginBottom: '1.75rem' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.95rem' }}>
         <thead>
           <tr style={{ backgroundColor: 'rgba(212, 175, 55, 0.1)', borderBottom: '2px solid #D4AF37' }}>
@@ -294,35 +294,46 @@ export default function ThailandHub() {
             </td>
             <td style={{ padding: '1rem' }}>8 Days / 5 Rounds</td>
             <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>$1,650 USD (~$2,540 AUD)</td>
-            <td style={{ padding: '1rem' }}>Black Mountain, Pineapple Valley (Banyan), Nikanti &amp; Sindhorn Kempinski / V Villas.</td>
+            <td style={{ padding: '1rem' }}>Black Mountain, Pineapple Valley (Banyan), all-inclusive Nikanti &amp; Sindhorn Kempinski / V Villas.</td>
+          </tr>
+          <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.1)' }}>
+            <td style={{ padding: '1rem', fontWeight: 600, color: '#F8FAFC' }}>
+              <Link href="/packages/phuket-banyan-tree-championship/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Phuket Banyan Tree Pool Villa Golf Holiday</Link>
+            </td>
+            <td style={{ padding: '1rem' }}>7 Days / 4 Rounds</td>
+            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>4–16 Golfer Group Favorite</td>
+            <td style={{ padding: '1rem' }}>Red Mountain, Blue Canyon Canyon Course, Laguna Phuket &amp; private pool villas with 24h host.</td>
           </tr>
           <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.1)' }}>
             <td style={{ padding: '1rem', fontWeight: 600, color: '#F8FAFC' }}>
               <Link href="/packages/amanpuri-phuket-ultimate-sanctuary/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Amanpuri Phuket Ultimate Golf &amp; Spa Sanctuary</Link>
             </td>
             <td style={{ padding: '1rem' }}>7 Days / 4 Rounds</td>
-            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Bespoke 5-Star Pool Villa</td>
-            <td style={{ padding: '1rem' }}>Red Mountain, Blue Canyon Canyon Course, Aquella &amp; Amanpuri / Banyan Tree Phuket recovery.</td>
+            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Ultra-Luxury Peninsula Villa</td>
+            <td style={{ padding: '1rem' }}>Red Mountain, Blue Canyon, Aquella &amp; Amanpuri holistic wellness recovery.</td>
           </tr>
           <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.1)' }}>
             <td style={{ padding: '1rem', fontWeight: 600, color: '#F8FAFC' }}>
-              <Link href="/packages/chiva-som-hua-hin-wellness-golf/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Chiva-Som Hua Hin Wellness &amp; Championship Golf</Link>
+              <Link href="/packages/chiva-som-hua-hin-wellness-golf/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Chiva-Som Hua Hin All-Inclusive Wellness &amp; Golf</Link>
             </td>
             <td style={{ padding: '1rem' }}>7 Days / 3–4 Rounds</td>
-            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Couples &amp; Wellness Focus</td>
-            <td style={{ padding: '1rem' }}>Black Mountain, Springfield Royal &amp; world-leading Chiva-Som beachfront wellness sanctuary.</td>
+            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Full-Board Spa &amp; Golf</td>
+            <td style={{ padding: '1rem' }}>Black Mountain, Springfield Royal &amp; full-board Chiva-Som beachfront wellness retreat.</td>
           </tr>
           <tr style={{ borderBottom: '1px solid rgba(248, 250, 252, 0.1)' }}>
             <td style={{ padding: '1rem', fontWeight: 600, color: '#F8FAFC' }}>
               <Link href="/packages/bangkok-elite-private-clubs/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Bangkok Elite Private Clubs Experience</Link>
             </td>
-            <td style={{ padding: '1rem' }}>6 Days / 4 Rounds</td>
-            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Private Club Access</td>
-            <td style={{ padding: '1rem' }}>Thai Country Club, Alpine Golf Club, Ballyshear Links &amp; Michelin-star Bangkok dining.</td>
+            <td style={{ padding: '1rem' }}>5 Days / 3 Rounds</td>
+            <td style={{ padding: '1rem', whiteSpace: 'nowrap' }}>Member-Only Club Access</td>
+            <td style={{ padding: '1rem' }}>Thai Country Club, Alpine Golf Club, all-inclusive Nikanti &amp; Sindhorn Kempinski suites.</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p style={{ fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '1.75rem' }}>
+      <strong>More Regional Thailand Golf Holiday Blueprints:</strong> Compare our <Link href="/packages/hua-hin-v-villas-royal-links/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Hua Hin V Villas Private Pool Golf Package</Link>, <Link href="/packages/hua-hin-standard-seaside-golf/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Hua Hin Seaside Golf &amp; Dining Escape</Link>, <Link href="/packages/thailand-dual-coast-bangkok-hua-hin/" style={{ color: "#D4AF37", textDecoration: "underline" }}>9-Day Bangkok &amp; Hua Hin Dual-Destination Holiday</Link>, <Link href="/packages/phuket-beach-club-golf-nightlife/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Phuket Fairways &amp; Beach Clubs Tour</Link>, <Link href="/packages/pattaya-championship-golf-swing/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Pattaya Siam Country Club Golf Swing</Link>, and <Link href="/packages/chiang-mai-highlands-golf/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Chiang Mai Mountain Highlands Golf Escape</Link>.
+    </p>
     <div style={{ marginTop: '2.5rem' }}>
       <ConciergeWhatsAppButton
         itemType="article"

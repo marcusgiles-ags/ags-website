@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   getSupabaseServerClient,
   safeIpHash,
+  computeLeadScore,
   CURRENT_POLICY_VERSION,
   type DbConsentLogInsert,
   type DbBehavioralEvtInsert,
@@ -52,6 +53,15 @@ export async function POST(req: Request) {
       sourceUrl ? `[Source: ${sourceUrl}]` : null,
     ].filter(Boolean);
 
+    const guideMessage = guideMsgParts.join(' | ');
+    const leadScore = computeLeadScore({
+      inquiryType: 'guide',
+      email: d.email,
+      message: guideMessage,
+      utmSource,
+      refCode,
+    });
+
     // ── 1. Insert guide download lead (exact live Postgres schema) ──
     let db: ReturnType<typeof getSupabaseServerClient> | null = null;
     let leadId: number | null = null;
@@ -65,10 +75,11 @@ export async function POST(req: Request) {
           name:            d.name.trim().slice(0, 150),
           email:           d.email.trim().slice(0, 254),
           destination:     d.region ? d.region.trim().slice(0, 100) : null,
-          message:         guideMsgParts.join(' | '),
+          message:         guideMessage,
           inquiry_type:    'guide',
           privacy_consent: true,
           ip_hash:         ipHash,
+          lead_score:      leadScore,
         })
         .select('id')
         .single();
@@ -148,6 +159,7 @@ export async function POST(req: Request) {
         'Source':             sourceUrl  || '—',
         'Marketing':          d.marketing_consent ? '✅ Opted In' : 'No',
         'Time':               new Date().toISOString(),
+        'Lead Score':         `${leadScore} / 100`,
         'Lead ID':            String(leadId ?? 'DB_OFFLINE'),
         'DB Persisted':       dbPersisted ? 'Yes' : `NO — CHECK SUPABASE (${dbErrorDetail || 'unknown error'})`,
       });

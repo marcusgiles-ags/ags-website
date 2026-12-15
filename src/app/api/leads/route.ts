@@ -6,6 +6,7 @@ import {
   parseGroupSizeInt,
   parseTravelDateIso,
   toIsoCountryCode,
+  computeLeadScore,
   CURRENT_POLICY_VERSION,
   type DbConsentLogInsert,
   type DbBehavioralEvtInsert,
@@ -111,6 +112,22 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join('\n') || null;
 
+    const parsedGroupSize = parseGroupSizeInt(d.groupSize, 4);
+    const nationalityIso = toIsoCountryCode(d.nationality);
+    const leadScore = computeLeadScore({
+      inquiryType: 'quote',
+      isB2BTradeHold,
+      groupSize: parsedGroupSize,
+      hotelTier: d.hotelTier,
+      nationalityIso,
+      phone,
+      email: d.email,
+      message: dbMessage,
+      utmSource,
+      refCode,
+      dwellSeconds: sessionSeconds,
+    });
+
     // ── 1. Insert lead into web_inquiries (exact live Postgres schema) ──
     let db: ReturnType<typeof getSupabaseServerClient> | null = null;
     let leadId: number | null = null;
@@ -124,15 +141,16 @@ export async function POST(request: Request) {
           name:            d.name.trim().slice(0, 150),
           email:           d.email.trim().slice(0, 254),
           phone:           phone ? phone.slice(0, 30) : null,
-          nationality:     toIsoCountryCode(d.nationality),
+          nationality:     nationalityIso,
           destination:     d.destination ? d.destination.trim().slice(0, 100) : null,
-          group_size:      parseGroupSizeInt(d.groupSize, 4),
+          group_size:      parsedGroupSize,
           travel_date:     parseTravelDateIso(d.travelMonth, d.travelYear),
           hotel_tier:      d.hotelTier ? d.hotelTier.trim().slice(0, 50) : null,
           message:         dbMessage,
           inquiry_type:    'quote',
           privacy_consent: true,
           ip_hash:         ipHash,
+          lead_score:      leadScore,
         })
         .select('id')
         .single();
@@ -233,6 +251,7 @@ export async function POST(request: Request) {
           'Marketing':         d.marketing_consent ? '✅ Opted In' : 'No',
           'First Landing':     firstLanding  || '—',
           'Source':            sourceUrl,
+          'Lead Score':        `${leadScore} / 100${leadScore >= 80 ? ' (🔥 VIP Priority)' : leadScore >= 55 ? ' (Qualified)' : ''}`,
           'Lead ID':           String(leadId ?? 'DB_OFFLINE'),
           'DB Persisted':      dbPersisted ? 'Yes' : `NO — CHECK SUPABASE (${dbErrorDetail || 'unknown error'})`,
         }

@@ -621,9 +621,44 @@ export const vietnamCentralCoastData: TourData = {
       },
     ],
     customizationNote:
-      "* Guide pricing strictly covers your core golf package: championship green fees, carts, caddies, luxury beachfront villa accommodation, and private vehicle fleet transfers. All dining recommendations, rest-day excursions, and celebratory dinners are suggested highlights that our concierge team can seamlessly organize and book for your group on request.",
+      "* Guide pricing strictly covers your core land golf package (international & domestic flights excluded): championship green fees, carts, 1:1 caddies, luxury beachfront villa or 5-star resort accommodation, and luxury private touring vehicles.",
+    groupMatrix: {
+      heading: "2026/27 Da Nang & Hoi An Society Tournament Matrix (8 to 16+ Golfers • AUD Land-Only, Flights Excluded)",
+      subnote:
+        "Audited AUD benchmarks (~0.65 AUD/USD) for Australian club captains & society organizers. Includes championship green fees (Hoiana Shores, Ba Na Hills LED twilight, BRG Da Nang & Montgomerie Links), mandatory 1:1 caddies, shared carts, daily breakfast, and dedicated luxury private touring vehicles. International flights ex-SYD/MEL/BNE/PER and cash caddie tips (~$31–$38 AUD / round) are excluded.",
+      rows: [
+        {
+          groupTier: "4-Ball (4 Golfers · 1 Flight)",
+          fiveNightThreeRoundAud: "~$1,890 AUD pp Twin (~$2,340 Single) · $1,230 USD",
+          sixNightFourRoundAud: "~$2,390 AUD pp Twin (~$2,920 Single) · $1,550 USD",
+          fleetAndLogistics: "1x luxury private touring vehicle + 3–4BR beachfront pool villa or 5-star resort suites",
+        },
+        {
+          groupTier: "8-Golfer Tour (2 Consecutive Flights)",
+          fiveNightThreeRoundAud: "~$1,770 AUD pp Twin (~$2,195 Single) · $1,150 USD",
+          sixNightFourRoundAud: "~$2,250 AUD pp Twin (~$2,760 Single) · $1,460 USD",
+          fleetAndLogistics: "Back-to-back 07:30 AM tee times, whole 6BR An Bang beachfront villa compound & private fleet (-6% pp)",
+        },
+        {
+          groupTier: "12-Golfer Club Group (3 Flights)",
+          fiveNightThreeRoundAud: "~$1,690 AUD pp Twin (~$2,110 Single) · $1,095 USD",
+          sixNightFourRoundAud: "~$2,150 AUD pp Twin (~$2,650 Single) · $1,395 USD",
+          fleetAndLogistics: "3 consecutive morning tee blocks, twin neighbouring An Bang villas, live Stableford leaderboard & private chef BBQ (-10% pp)",
+        },
+        {
+          groupTier: "16-Golfer Society Tournament (4 Flights)",
+          fiveNightThreeRoundAud: "~$1,630 AUD pp Twin (~$2,045 Single) · $1,060 USD",
+          sixNightFourRoundAud: "~$2,080 AUD pp Twin (~$2,575 Single) · $1,350 USD",
+          fleetAndLogistics: "4 locked consecutive tee slots, 2x luxury private touring vehicles + dedicated airport golf-bag van, pre-briefed senior caddie pool & Horn of Plenty trophy dinner (-13% pp)",
+        },
+      ],
+    },
   },
   faqs: [
+    {
+      q: "How much does a 12-to-16 golfer Da Nang & Hoi An tournament trip cost in AUD (excluding flights)?",
+      a: "For 12 to 16 Australian golfers in 2026/27, a 5-Night / 3-Round Da Nang & Hoi An society package runs approximately ~$1,630–$1,690 AUD per golfer twin-share (~$2,045–$2,110 AUD single occupancy; $1,060–$1,095 USD), while the flagship 6-Night / 4-Round An Bang Invitational runs ~$2,080–$2,150 AUD per golfer twin-share ($1,350–$1,395 USD). Rates are land-only (international flights excluded) and cover 4 consecutive morning tee blocks, 1:1 caddies, carts, beachfront villas or 5-star resorts, two luxury private touring vehicles plus a dedicated airport golf-bag van, and daily tournament scoring.",
+    },
     {
       q: "Which golf courses are included in The An Bang Invitational?",
       a: "The tour features 4 championship rounds across Central Vietnam: Ba Na Hills Golf Club (Luke Donald), Hoiana Shores Golf Club (Robert Trent Jones Jr.), Montgomerie Links Vietnam (Colin Montgomerie), and BRG Da Nang Golf Resort (Jack Nicklaus Design).",

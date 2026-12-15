@@ -98,16 +98,41 @@ export default function ConsentAnalytics() {
 
     // 3. Load GTM (deferred for Core Web Vitals & bot hygiene) with the standard
     //    gtm.js event so "All Pages"/gtm.js triggers in the container can fire.
-    //    Skip automated headless browsers & crawlers to prevent zero-engagement
-    //    cloud scraper spikes (e.g. AWS Singapore) polluting GA4.
+    //    Skip automated headless browsers & cloud scrapers (e.g. AWS Singapore /
+    //    China data-center containers using SwiftShader/llvmpipe) to prevent
+    //    0-engagement bot spikes from polluting GA4.
+    const detectSoftwareWebGL = (): boolean => {
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
+        if (!gl) return false;
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (!dbg) return false;
+        const renderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        return /SwiftShader|llvmpipe|Mesa OffScreen|Software Rasterizer/i.test(renderer);
+      } catch {
+        return false;
+      }
+    };
+
     if (typeof navigator !== 'undefined') {
       const ua = navigator.userAgent || '';
+      const emptyLangs = Array.isArray(navigator.languages) && navigator.languages.length === 0;
       const isAutomated =
         Boolean((navigator as any).webdriver) ||
-        /HeadlessChrome|PhantomJS|SlimerJS|Puppeteer|Playwright|Lighthouse|GTmetrix|AhrefsBot|SemrushBot|Bytespider|PetalBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Googlebot|bingbot|GPTBot|OAI-SearchBot|ClaudeBot|PerplexityBot/i.test(ua) ||
-        (window.outerWidth === 0 && window.outerHeight === 0);
+        emptyLangs ||
+        /HeadlessChrome|PhantomJS|SlimerJS|Puppeteer|Playwright|Lighthouse|GTmetrix|AhrefsBot|SemrushBot|Bytespider|PetalBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Googlebot|bingbot|GPTBot|OAI-SearchBot|ClaudeBot|PerplexityBot|Baiduspider|YisouSpider|Sogou|360Spider|curl|wget|python-requests|Go-http-client|Scrapy|axios/i.test(ua) ||
+        (window.outerWidth === 0 && window.outerHeight === 0) ||
+        detectSoftwareWebGL();
       if (isAutomated) return;
     }
+
+    const pathname = window.location.pathname || '/';
+    // Scraper-targeted transactional templates (/packages/* and /quote/*) require
+    // genuine trusted human interaction (pointer/touch/scroll/keydown) rather than
+    // the 6s passive timer, preventing 0m 00s-0m 07s headless cloud hits in GA4.
+    const requireHumanInteraction =
+      pathname.startsWith('/packages') || pathname.startsWith('/quote');
 
     let loaded = false;
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -134,11 +159,13 @@ export default function ConsentAnalytics() {
       document.head.appendChild(script);
     };
 
-    const onHumanInteraction = () => {
+    const onHumanInteraction = (evt?: Event) => {
+      if (evt && evt.isTrusted === false) return;
       loadGTM();
     };
 
     const armPassiveFallback = () => {
+      if (requireHumanInteraction) return;
       if (loaded || fallbackTimer) return;
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       // Passive-reader fallback: fires only after 6s on a focused, visible foreground tab

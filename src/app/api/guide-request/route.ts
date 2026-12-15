@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   getSupabaseServerClient,
   safeIpHash,
+  computeLeadScore,
   type DbBehavioralEvtInsert,
 } from '@/lib/supabase';
 
@@ -26,6 +27,14 @@ export async function POST(request: Request) {
 
     const db = getSupabaseServerClient();
 
+    const guideReqMsg = referer ? `Guide Request | Source: ${referer}` : 'Guide Request';
+    const leadScore = computeLeadScore({
+      inquiryType: 'guide',
+      email,
+      message: guideReqMsg,
+      utmSource: referer,
+    });
+
     // Store as a 'guide' inquiry with minimal data (email-only capture)
     let dbPersisted = false;
     let leadId: number | null = null;
@@ -35,10 +44,11 @@ export async function POST(request: Request) {
         .insert({
           name:            'Guide Request',
           email:           email.trim().slice(0, 254),
-          message:         referer ? `Guide Request | Source: ${referer}` : 'Guide Request',
+          message:         guideReqMsg,
           inquiry_type:    'guide',
           privacy_consent: true,
           ip_hash:         ipHash,
+          lead_score:      leadScore,
         })
         .select('id')
         .single();

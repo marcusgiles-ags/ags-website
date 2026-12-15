@@ -6,16 +6,16 @@ import fs from "fs";
 import path from "path";
 
 export const metadata = {
-    title: { absolute: "68 Best SE Asia Golf Courses & 2026/27 Green Fees | AGS" },
-    description: "Compare all 68 championship golf courses in Vietnam, Thailand & Cambodia—with verified pars, architects, 2026/27 fee tiers & guaranteed morning tee times.",
+    title: { absolute: "68 Best Golf Courses: Vietnam, Thailand & Cambodia | AGS" },
+    description: "Compare all 68 championship golf courses across Vietnam, Thailand & Cambodia—verified pars, architects, AUD/USD fee tiers & priority morning tee blocks.",
     keywords: ["championship golf courses Southeast Asia", "golf courses Vietnam Da Nang", "golf courses Thailand Bangkok Hua Hin", "golf courses Cambodia Siem Reap", "luxury golf Asia"],
     alternates: {
         canonical: "https://www.asiagolfspecialists.com/courses/",
     },
     openGraph: {
         type: "website",
-        title: { absolute: "68 Best SE Asia Golf Courses & 2026/27 Green Fees | AGS" },
-        description: "Compare all 68 championship golf courses in Vietnam, Thailand & Cambodia—with verified pars, architects, 2026/27 fee tiers & guaranteed morning tee times.",
+        title: { absolute: "68 Best Golf Courses: Vietnam, Thailand & Cambodia | AGS" },
+        description: "Compare all 68 championship golf courses across Vietnam, Thailand & Cambodia—verified pars, architects, AUD/USD fee tiers & priority morning tee blocks.",
         url: "https://www.asiagolfspecialists.com/courses/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -27,8 +27,8 @@ export const metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: { absolute: "68 Best SE Asia Golf Courses & 2026/27 Green Fees | AGS" },
-        description: "Compare all 68 championship golf courses in Vietnam, Thailand & Cambodia—with verified pars, architects, 2026/27 fee tiers & guaranteed morning tee times.",
+        title: { absolute: "68 Best Golf Courses: Vietnam, Thailand & Cambodia | AGS" },
+        description: "Compare all 68 championship golf courses across Vietnam, Thailand & Cambodia—verified pars, architects, AUD/USD fee tiers & priority morning tee blocks.",
         images: ["https://www.asiagolfspecialists.com/images/courses/vietnam-courses-lagunalang-09aerialfwsunrise.webp"],
     },
 };

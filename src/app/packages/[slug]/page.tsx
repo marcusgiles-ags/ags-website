@@ -46,6 +46,7 @@ interface ItineraryDay {
 interface PackageData {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   heroImage: string;
   destination: string;
@@ -84,7 +85,22 @@ function getPackageData(slug: string): PackageData | null {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
-function getRelatedPackages(currentSlug: string, destination: string) {
+function deriveCountryKey(destination?: string, country?: string): string {
+  const combined = `${country || ''} ${destination || ''}`.toLowerCase();
+  if (combined.includes('thailand')) return 'thailand';
+  if (combined.includes('cambodia')) return 'cambodia';
+  return 'vietnam';
+}
+
+function trimAtWordBoundary(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const clean = (lastSpace > 24 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s,&:\-–—]+$/, '');
+  return clean;
+}
+
+function getRelatedPackages(currentSlug: string, destination: string, country?: string) {
   const dataDir = path.join(process.cwd(), 'src', 'data', 'packages');
   if (!fs.existsSync(dataDir)) return [];
   const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json')).sort();
@@ -92,23 +108,36 @@ function getRelatedPackages(currentSlug: string, destination: string) {
     const raw = fs.readFileSync(path.join(dataDir, file), 'utf8');
     return JSON.parse(raw);
   });
-  
-  // Deterministic ring rotation across all packages in the same destination so every package receives 3 inbound links
-  const sameDest = allPackages
-    .filter(p => p.destination === destination)
+
+  const targetCountry = deriveCountryKey(destination, country);
+
+  // Prioritize exact regional peers first, then deterministic country ring rotation
+  // so every one of the 27 packages always renders 4 sibling internal links (never 0).
+  const sameRegion = allPackages
+    .filter(p => p.slug !== currentSlug && p.destination === destination)
     .sort((a, b) => a.slug.localeCompare(b.slug));
-  
-  const currentIndex = sameDest.findIndex(p => p.slug === currentSlug);
-  const picked: typeof allPackages = [];
-  if (sameDest.length > 1) {
-    const startIdx = currentIndex >= 0 ? currentIndex : 0;
-    const count = Math.min(3, sameDest.length - 1);
-    for (let i = 1; i <= count; i++) {
-      picked.push(sameDest[(startIdx + i) % sameDest.length]);
+
+  const sameCountry = allPackages
+    .filter(p => deriveCountryKey(p.destination, p.country) === targetCountry)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+
+  const pickedMap = new Map<string, (typeof allPackages)[number]>();
+  for (const p of sameRegion) {
+    if (pickedMap.size >= 4) break;
+    pickedMap.set(p.slug, p);
+  }
+
+  if (pickedMap.size < 4 && sameCountry.length > 1) {
+    const currentIndex = Math.max(0, sameCountry.findIndex(p => p.slug === currentSlug));
+    for (let i = 1; i < sameCountry.length && pickedMap.size < 4; i++) {
+      const candidate = sameCountry[(currentIndex + i) % sameCountry.length];
+      if (candidate.slug !== currentSlug && !pickedMap.has(candidate.slug)) {
+        pickedMap.set(candidate.slug, candidate);
+      }
     }
   }
 
-  return picked.map(p => ({
+  return Array.from(pickedMap.values()).map(p => ({
     slug: p.slug,
     title: p.title,
     heroImage: p.heroImage,
@@ -121,10 +150,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const data = getPackageData(slug);
   if (!data) return {};
   
-  const rawTitle = data.title;
+  const rawTitle = (data.seoTitle || data.title).trim();
   const seoTitle = (rawTitle.length + 6 <= 60)
     ? rawTitle
-    : { absolute: `${rawTitle.slice(0, 50).trim()} | AGS` };
+    : { absolute: `${trimAtWordBoundary(rawTitle, 53)} | AGS` };
   
   return {
     title: seoTitle,
@@ -147,7 +176,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   const data = getPackageData(slug);
   if (!data) notFound();
 
-  const relatedPackages = getRelatedPackages(slug, data.destination);
+  const relatedPackages = getRelatedPackages(slug, data.destination, data.country);
 
   // Derive canonical country slug for breadcrumb links and schema
   const destLower = (data.destination || '').toLowerCase();
@@ -284,7 +313,9 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
 
           {/* Above-the-Fold Dual-Currency Guide Price Pill (USD Primary, Approx. AUD Subtext) */}
           {usdGuidePrice && (
-            <div style={{
+            <div
+              data-nosnippet
+              style={{
               display: 'inline-flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -333,8 +364,8 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             >
               Customize Group &amp; USD/AUD Price &darr;
             </a>
-            <Link
-              href={heroQuoteHref}
+            <a
+              href="#fast-inquiry"
               style={{
                 display: 'inline-block',
                 backgroundColor: 'rgba(5, 11, 26, 0.78)',
@@ -351,8 +382,8 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
                 backdropFilter: 'blur(6px)',
               }}
             >
-              Request This Package &rarr;
-            </Link>
+              60-Second Inline Quote &darr;
+            </a>
           </div>
         </div>
       </section>
@@ -759,16 +790,18 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Crawl-Safe WhatsApp & Fast Inquiry Module */}
-        <ConciergeWhatsAppButton
-          itemType="package"
-          itemTitle={data.title}
-          destination={data.destination}
-        />
-        <InlineFastInquiry
-          packageTitle={data.title}
-          destination={data.destination}
-          defaultGroupProfile={data.groupProfile}
-        />
+        <div id="fast-inquiry" style={{ scrollMarginTop: '6rem' }}>
+          <ConciergeWhatsAppButton
+            itemType="package"
+            itemTitle={data.title}
+            destination={data.destination}
+          />
+          <InlineFastInquiry
+            packageTitle={data.title}
+            destination={data.destination}
+            defaultGroupProfile={data.groupProfile}
+          />
+        </div>
 
         {/* FAQs */}
         <section style={{ marginBottom: '4rem' }}>

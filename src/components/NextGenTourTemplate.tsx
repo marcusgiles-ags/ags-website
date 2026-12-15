@@ -261,7 +261,7 @@ export default function NextGenTourTemplate({ data }: { data: TourData }) {
             </a>
 
             <a
-              href="/quote/"
+              href="#fast-inquiry"
               style={{
                 background: "rgba(2, 6, 23, 0.65)",
                 border: "1px solid rgba(212, 175, 55, 0.45)",
@@ -276,12 +276,13 @@ export default function NextGenTourTemplate({ data }: { data: TourData }) {
                 backdropFilter: "blur(6px)",
               }}
             >
-              Request Custom Quote
+              Lock Group Dates &amp; AUD Quote ↓
             </a>
           </div>
 
           {/* High-Intent Key Metrics Strip */}
           <div
+            data-nosnippet
             className="tour-stats-grid"
             style={{
               maxWidth: "960px",
@@ -705,6 +706,7 @@ export default function NextGenTourTemplate({ data }: { data: TourData }) {
           </h2>
 
           <div
+            data-nosnippet
             style={{
               padding: "2rem",
               borderRadius: "12px",
@@ -799,8 +801,72 @@ export default function NextGenTourTemplate({ data }: { data: TourData }) {
             </p>
           </div>
 
+          {data.pricing.groupMatrix && (
+            <div
+              data-nosnippet
+              style={{
+                textAlign: "left",
+                padding: "1.75rem",
+                borderRadius: "12px",
+                background: "rgba(5, 11, 26, 0.88)",
+                border: "1px solid rgba(212, 175, 55, 0.32)",
+                marginBottom: "2.5rem",
+              }}
+            >
+              <h3
+                style={{
+                  fontFamily: "var(--font-primary-serif)",
+                  fontSize: "clamp(1.35rem, 2.4vw, 1.7rem)",
+                  color: "#D4AF37",
+                  margin: "0 0 0.65rem 0",
+                }}
+              >
+                {data.pricing.groupMatrix.heading}
+              </h3>
+              <p style={{ fontSize: "0.9rem", color: "rgba(248, 250, 252, 0.78)", lineHeight: 1.65, margin: "0 0 1.25rem 0" }}>
+                {data.pricing.groupMatrix.subnote}
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem", textAlign: "left" }}>
+                  <thead>
+                    <tr style={{ backgroundColor: "rgba(212, 175, 55, 0.1)", borderBottom: "2px solid rgba(212, 175, 55, 0.35)" }}>
+                      <th style={{ padding: "0.8rem 0.9rem", color: "#D4AF37", fontWeight: 700 }}>Group Size &amp; Flights</th>
+                      <th style={{ padding: "0.8rem 0.9rem", color: "#D4AF37", fontWeight: 700 }}>5 Nights / 3 Rounds (Land AUD)</th>
+                      <th style={{ padding: "0.8rem 0.9rem", color: "#D4AF37", fontWeight: 700 }}>6 Nights / 4 Rounds (Land AUD)</th>
+                      <th style={{ padding: "0.8rem 0.9rem", color: "#D4AF37", fontWeight: 700 }}>Fleet, Villa &amp; Tee-Block Logistics</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.pricing.groupMatrix.rows.map((row, idx) => (
+                      <tr
+                        key={row.groupTier}
+                        style={{
+                          borderBottom: "1px solid rgba(248, 250, 252, 0.08)",
+                          backgroundColor: idx % 2 === 1 ? "rgba(248, 250, 252, 0.02)" : "transparent",
+                        }}
+                      >
+                        <td style={{ padding: "0.8rem 0.9rem", fontWeight: 700, color: "#F8FAFC", whiteSpace: "nowrap" }}>
+                          {row.groupTier}
+                        </td>
+                        <td style={{ padding: "0.8rem 0.9rem", color: "#F8FAFC", fontWeight: 600 }}>
+                          {row.fiveNightThreeRoundAud}
+                        </td>
+                        <td style={{ padding: "0.8rem 0.9rem", color: "#D4AF37", fontWeight: 700 }}>
+                          {row.sixNightFourRoundAud}
+                        </td>
+                        <td style={{ padding: "0.8rem 0.9rem", color: "rgba(248, 250, 252, 0.82)", lineHeight: 1.55 }}>
+                          {row.fleetAndLogistics}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {/* Crawl-Safe WhatsApp & Inline Fast Inquiry Form */}
-          <div style={{ maxWidth: "680px", margin: "0 auto 3rem auto" }}>
+          <div id="fast-inquiry" style={{ maxWidth: "680px", margin: "0 auto 3rem auto", scrollMarginTop: "6rem" }}>
             <ConciergeWhatsAppButton
               itemType="tour"
               itemTitle={tourTitle}

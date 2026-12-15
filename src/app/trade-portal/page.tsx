@@ -4,7 +4,11 @@ import {
   CENTRAL_COAST_CLASSIC_TRADE,
   HOI_AN_CHAMPIONSHIP_WEEK_TRADE,
 } from "@/data/trade/trade-tours";
-import { TradePartnerBadge, TradePortalLink } from "@/components/trade/TradePortalLink";
+import {
+  TradePartnerBadge,
+  TradePortalLink,
+  TradePartnerLinkBuilder,
+} from "@/components/trade/TradePortalLink";
 
 export const metadata: Metadata = {
   title: { absolute: "Travel Trade & Wholesale Portal | AGS" },
@@ -119,13 +123,17 @@ export default function TradePortalIndexPage() {
             fontSize: "clamp(1rem, 1.8vw, 1.25rem)",
             color: "rgba(248, 250, 252, 0.8)",
             maxWidth: "780px",
-            margin: "0 auto 3rem",
+            margin: "0 auto 2rem",
             lineHeight: 1.7,
             fontWeight: 300,
           }}
         >
           Dedicated rate sheets, full-resolution commercial image assets, ready-to-use client sales pitch blurbs, and dynamic margin calculators for registered travel advisors and tour operators.
         </p>
+
+        <div style={{ marginBottom: "2.5rem" }}>
+          <TradePartnerLinkBuilder />
+        </div>
 
         {/* Trade Value Props */}
         <div

@@ -9,15 +9,15 @@ import path from 'path';
 
 export const metadata = {
  title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
- description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
- keywords: "Vietnam golf tours, luxury golf Vietnam, Da Nang golf, Vietnam hub",
+ description: "Compare 2026/27 Vietnam golf packages & expat-hosted group tours across Da Nang, Hoi An, Hanoi & Ho Tram—private beachfront villas & AUD trip breakdowns.",
+ keywords: "Vietnam golf packages, Vietnam golf tours, luxury golf Vietnam, Da Nang golf packages, Hoi An golf holiday",
  alternates: {
    canonical: "https://www.asiagolfspecialists.com/destinations/vietnam/",
  },
     openGraph: {
         type: "website",
         title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
-        description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
+        description: "Compare 2026/27 Vietnam golf packages & expat-hosted group tours across Da Nang, Hoi An, Hanoi & Ho Tram—private beachfront villas & AUD trip breakdowns.",
         url: "https://www.asiagolfspecialists.com/destinations/vietnam/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Vietnam Golf Packages 2026/27: Expat-Hosted Tours | AGS" },
-        description: "2026/27 Vietnam golf packages from $1,380 AUD ($890 USD) pp. Play Hoiana Shores, Ba Na Hills & The Bluffs with private villas & Aussie expat hosts in Hoi An.",
+        description: "Compare 2026/27 Vietnam golf packages & expat-hosted group tours across Da Nang, Hoi An, Hanoi & Ho Tram—private beachfront villas & AUD trip breakdowns.",
         images: ["https://www.asiagolfspecialists.com/images/destinations/vietnam/hero/vietnam-north-rice-terraces-hero.webp"],
     },
 };
@@ -96,7 +96,7 @@ export default function VietnamHub() {
        <li><span style={{ color: '#D4AF37' }}>✓</span> <strong>5-Star Comfort & VIP Logistics:</strong> Seamless transitions between championship fairways and premium resorts.</li>
        <li><span style={{ color: '#D4AF37' }}>✓</span> <strong>Elite Private Caddies:</strong> Mandatory, highly-trained caddies to elevate your round on every course.</li>
      </ul>
-     <p style={{ textAlign: 'center' }}>In 2026/27, a 4-to-14-day bespoke Vietnam golf holiday costs <strong>$1,380–$6,140 AUD ($890–$3,990 USD) pp twin-share</strong>—covering prime morning tee times, 1:1 caddies, private touring vehicles, and 5-star beachfront villas with seamless 8–10 hr connections from Sydney, Melbourne, Brisbane, and Perth.</p>
+     <p style={{ textAlign: 'center' }}>Because Central, Northern, and Southern Vietnam operate on distinct playing seasons and group fleet tiers, trip budgets scale by duration and villa vs. resort configuration <span data-nosnippet>(ranging from $1,380–$6,140 AUD / $890–$3,990 USD pp twin-share for 4–14 day bespoke itineraries, flights excluded)</span>—covering prime morning tee blocks, 1:1 caddies, and luxury private touring vehicles with 8–10 hr connections from Sydney, Melbourne, Brisbane, and Perth.</p>
    </div>
    <div style={{ marginTop: '2rem', display: 'flex', gap: '2rem', justifyContent: 'center', fontSize: '0.85rem' }}>
      <a href="https://vietnam.travel" target="_blank" rel="noopener noreferrer" style={{ color: '#D4AF37', textDecoration: 'none' }} className="hover:underline">Official Vietnam Tourism Board</a>
@@ -298,7 +298,7 @@ export default function VietnamHub() {
    <div className="seo-content" style={{ fontSize: '1.05rem', marginBottom: '2rem' }}>
      <h3 style={{ color: '#D4AF37', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-primary-serif)' }}>What constitutes a premium Vietnam golf tour?</h3>
      <p>A premium Vietnam golf tour is a highly curated travel experience that integrates championship-caliber golf courses with elite, on-the-ground VIP logistics and authentic Southeast Asian cultural immersion. Voted the "World's Best Golf Destination" multiple times by the World Golf Awards, Vietnam currently features over 80 operational courses across three distinct climatic zones: the historical North (Hanoi), the coastal links of the Central region (Da Nang and Hoi An), and the energetic South (Ho Chi Minh City). Premium tours are defined by mandatory, highly-trained private caddies at every course, private luxury vehicle transfers, and stays at 5-star beachfront resorts or pool villas. Unlike do-it-yourself tee-time bookings, a truly personalized tour is engineered end-to-end by local expats to include un-googleable culinary experiences, from Michelin-starred gastronomy to guided Vespa street-food safaris, ensuring a seamless, 5-star experience both on and off the fairways.</p>
-     <p>Explore our <Link href="/blog/top-10-golf-courses-vietnam-2026/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Top 10 Championship Golf Courses in Vietnam Ranking</Link> and our <Link href="/blog/best-time-to-golf-in-vietnam/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Vietnam Golf Seasonality Guide</Link> to plan your ideal Central Coast, Northern, or Southern itinerary.</p>
+     <p>Explore our <Link href="/blog/top-10-golf-courses-vietnam-2026/" style={{ color: "#D4AF37", textDecoration: "underline" }}>10 Best Championship Golf Courses in Vietnam Ranking</Link>, <Link href="/blog/best-golf-courses-da-nang-hoi-an-ranked-2026/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Da Nang &amp; Hoi An Course Rankings</Link>, <Link href="/blog/da-nang-golf-guide-2026/" style={{ color: "#D4AF37", textDecoration: "underline" }}>2026/27 Da Nang &amp; Hoi An Group Golf Blueprint</Link>, <Link href="/blog/7-day-vietnam-golf-itinerary/" style={{ color: "#D4AF37", textDecoration: "underline" }}>7-Day Da Nang &amp; Hoi An Golf Itinerary</Link>, <Link href="/blog/beginners-guide-golf-in-vietnam/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Vietnam Golf for Beginners Playbook</Link>, and <Link href="/blog/best-time-to-golf-in-vietnam/" style={{ color: "#D4AF37", textDecoration: "underline" }}>3-Region Vietnam Golf Weather Matrix</Link>—plus flagship reviews of <Link href="/courses/vietnam/hoiana-shores/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Hoiana Shores Golf Club</Link>, <Link href="/courses/vietnam/ba-na-hills/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Ba Na Hills Night Golf</Link>, <Link href="/courses/vietnam/the-bluffs-ho-tram/" style={{ color: "#D4AF37", textDecoration: "underline" }}>The Bluffs Grand Ho Tram</Link>, and <Link href="/courses/vietnam/royal-long-an/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Royal Long An</Link>.</p>
      <div style={{ marginTop: '2rem' }}>
        <h3 style={{ color: '#F8FAFC', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-primary-serif)' }}>Comparison: Classic Itinerary Architectures</h3>
        <p>When engineering a Vietnam golf tour, we typically structure itineraries around distinct travel philosophies. Here is a comparison of the most popular architectures:</p>
@@ -340,6 +340,9 @@ export default function VietnamHub() {
            </tbody>
          </table>
        </div>
+       <p style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>
+         <strong>All Regional Vietnam Golf Packages:</strong> Compare <Link href="/packages/four-seasons-nam-hai-prestige/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Four Seasons The Nam Hai Golf Package</Link>, <Link href="/packages/da-nang-luxury-villa-sanctuary/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Da Nang Private Pool Villa Golf Retreat</Link>, <Link href="/packages/intercontinental-danang-escape/" style={{ color: "#D4AF37", textDecoration: "underline" }}>InterContinental Danang Peninsula Golf Escape</Link>, <Link href="/packages/da-nang-golf-and-nightlife/" style={{ color: "#D4AF37", textDecoration: "underline" }}>5-Day Da Nang Golf &amp; Nightlife Package</Link>, <Link href="/packages/lang-co-bay-secluded-links/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Lang Co Bay Banyan Tree Links Retreat</Link>, <Link href="/packages/saigon-bluffs-ho-tram-executive/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Saigon &amp; The Bluffs Ho Tram Coastal Package</Link>, <Link href="/packages/capella-hanoi-ultra-luxe/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Capella Hanoi Ultra-Luxury Golf Showcase</Link>, <Link href="/packages/hanoi-heritage-golf-classic/" style={{ color: "#D4AF37", textDecoration: "underline" }}>7-Day Hanoi Heritage &amp; Mountain Golf Package</Link>, and <Link href="/packages/sofitel-metropole-hanoi-colonial/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Sofitel Legend Metropole Hanoi Golf Tour</Link>.
+       </p>
      </div>
    </div>
  }>

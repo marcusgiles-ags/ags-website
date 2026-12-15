@@ -2,6 +2,8 @@ import { buildPublisherRef } from "@/lib/schema";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import InlineFastInquiry from "@/components/InlineFastInquiry";
+import ConciergeWhatsAppButton from "@/components/ConciergeWhatsAppButton";
 import fs from "fs";
 import path from "path";
 
@@ -141,9 +143,27 @@ export default function GlobalAccommodations() {
                     <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.5rem, 6vw, 5rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.1, fontWeight: 700 }}>
                         Elite Recovery &amp; <span style={{ color: '#D4AF37', fontStyle: 'italic' }}>Sanctuaries</span>
                     </h1>
-                    <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }}>
+                    <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto 1.75rem', maxWidth: '800px' }}>
                         Where you sleep is just as important as where you play. Discover our curated collection of 5-star recovery environments across Southeast Asia.
                     </p>
+                    <a
+                        href="#fast-inquiry"
+                        style={{
+                            display: 'inline-block',
+                            padding: '0.95rem 2.1rem',
+                            backgroundColor: '#D4AF37',
+                            color: '#020617',
+                            fontWeight: 700,
+                            fontSize: '0.84rem',
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            textDecoration: 'none',
+                            borderRadius: '4px',
+                            boxShadow: '0 10px 24px rgba(212, 175, 55, 0.35)',
+                        }}
+                    >
+                        Match Villa &amp; Tee Times in 60s &darr;
+                    </a>
                 </div>
             </header>
 
@@ -261,6 +281,19 @@ export default function GlobalAccommodations() {
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <div id="fast-inquiry" style={{ maxWidth: '720px', margin: '3rem auto 0', scrollMarginTop: '6rem' }}>
+                        <ConciergeWhatsAppButton
+                            itemType="package"
+                            itemTitle="AGS Preferred 5-Star Resorts & Private Golf Villas"
+                            destination="Southeast Asia"
+                        />
+                        <InlineFastInquiry
+                            packageTitle="Luxury Golf Resort & Private Pool Villa Stay-and-Play"
+                            destination="Vietnam"
+                            defaultGroupProfile="8 Golfers"
+                        />
                     </div>
                 </div>
             </section>

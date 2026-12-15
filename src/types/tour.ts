@@ -81,12 +81,24 @@ export interface TourSeasonWindow {
   statusColor: string;
 }
 
+export interface TourGroupMatrixRow {
+  groupTier: string;
+  fiveNightThreeRoundAud: string;
+  sixNightFourRoundAud: string;
+  fleetAndLogistics: string;
+}
+
 export interface TourPricing {
   guidePriceUSD: string;
   guidePriceAUD: string;
   perGolferLabel: string;
   seasonWindows: TourSeasonWindow[];
   customizationNote: string;
+  groupMatrix?: {
+    heading: string;
+    subnote: string;
+    rows: TourGroupMatrixRow[];
+  };
 }
 
 export interface TourFAQ {

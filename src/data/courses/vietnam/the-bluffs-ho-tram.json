@@ -116,8 +116,8 @@
     "label": "See How The Bluffs Ranks in Our Top 10 Golf Courses in Vietnam (2026/27)"
   },
   "decisionTables": {
-    "costHeading": "The Bluffs Grand Ho Tram 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
-    "costIntro": "Quoted in USD (international benchmark) with approximate AUD conversions for Australian touring groups. Covers green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers from Saigon/Tan Son Nhat Airport (excludes customary $20–$25 USD / approx. ~$31–$38 AUD cash caddie tip).",
+    "costHeading": "The Bluffs Grand Ho Tram 2026/27 Group Pricing (4 / 8 / 12 / 16 Golfers)",
+    "costIntro": "Land-only benchmarks in USD with approximate AUD conversions for Australian touring groups (international flights excluded). Covers green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers from Saigon/Tan Son Nhat Airport (excludes customary $20–$25 USD / approx. ~$31–$38 AUD cash caddie tip).",
     "costRows": [
       {
         "groupSize": "4-Ball (4 Golfers)",
@@ -142,6 +142,14 @@
         "stayPlayUsd": "From $1,520 USD pp",
         "stayPlayAudNote": "(approx. ~$2,340 AUD twin-share)",
         "includedHighlights": "Three consecutive morning slots, on-site 36-hole stay-and-play logistics, private dining & full touring fleet (-10% pp)"
+      },
+      {
+        "groupSize": "16-Golfer Society Tournament",
+        "roundBandUsd": "$160 – $215 USD pp",
+        "roundBandAudNote": "(approx. ~$246 – $330 AUD)",
+        "stayPlayUsd": "From $1,465 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,255 AUD twin-share)",
+        "includedHighlights": "Four consecutive 07:30 AM dunes tee blocks, 2x luxury private touring vehicles + dedicated golf-bag van & InterContinental ocean-wing block (-13% pp)"
       }
     ],
     "playabilityHeading": "The Bluffs Playability, Coastal Wind & Stay-and-Play Strategy",

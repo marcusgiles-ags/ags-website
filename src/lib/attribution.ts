@@ -12,13 +12,33 @@ export interface AttributionData {
 const STORAGE_KEY = 'ags_attribution';
 const ATTRIBUTION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
-// Vanity partner route defaults when a clean URL without query strings is shared.
+// Vanity partner & dark-social route defaults when a clean URL without query strings is shared.
 const PARTNER_PATH_DEFAULTS: Record<string, Partial<AttributionData>> = {
   '/johnno': {
     ref: 'JOHNNO',
     utm_source: 'brad_johnson',
     utm_medium: 'social',
     utm_campaign: 'johnno_2026',
+  },
+  '/ig': {
+    utm_source: 'instagram',
+    utm_medium: 'social',
+    utm_campaign: 'ig_bio_2027',
+  },
+  '/fb': {
+    utm_source: 'facebook',
+    utm_medium: 'social',
+    utm_campaign: 'fb_page_2027',
+  },
+  '/linkedin': {
+    utm_source: 'linkedin',
+    utm_medium: 'social',
+    utm_campaign: 'marcus_linkedin_2027',
+  },
+  '/ausgolf': {
+    utm_source: 'reddit_ausgolf',
+    utm_medium: 'social',
+    utm_campaign: 'ausgolf_community_2027',
   },
 };
 

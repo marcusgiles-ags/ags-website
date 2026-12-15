@@ -759,6 +759,88 @@ console.log('\n--- 12. Next-Gen Tour Lock, Hydration, Schema & LLMs Data Gate --
   }
 }
 
+// ─── 13. ANTI-ZERO-CLICK SERP SPOILER GATE (TITLES & META DESCRIPTIONS) ────
+console.log('\n--- 13. Anti-Zero-Click SERP Spoiler Gate (Titles & Metas) ---');
+{
+  let gate13Ok = true;
+  const fail = (m) => { gate13Ok = false; reportError(m); };
+
+  // Block exact currency amounts ($1,380, 400,000 VND, 1500 USD — excluding "2026/27 AUD" year strings),
+  // single-answer month ranges (Nov–Feb, Feb–May, Nov-Apr), and exact yardage giveaways (6,554-yd / 6,793 yds)
+  // inside live <title> and <meta description> tags so Google SERPs & AI Overviews cannot extract zero-click answers.
+  const serpSpoilerRe =
+    /\$\s*\d|(?<!202\d\/)\b\d[\d,]*\s*(?:USD|AUD|VND|THB)\b|\b(?:USD|AUD|VND|THB)\s*\d|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s*[–—-]\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\b|\b[567],\d{3}(?:-yd|\s*yds?|\s*yards?)\b/i;
+
+  const jsonMetaDirs = [
+    'src/data/blog-posts',
+    'src/data/seo-articles',
+    'src/data/packages',
+    'src/data/courses/vietnam',
+    'src/data/courses/thailand',
+    'src/data/courses/cambodia',
+  ];
+
+  for (const relDir of jsonMetaDirs) {
+    const absDir = path.join(rootDir, relDir);
+    if (!fs.existsSync(absDir)) continue;
+    for (const jf of fs.readdirSync(absDir).filter((x) => x.endsWith('.json'))) {
+      const fullPath = path.join(absDir, jf);
+      const j = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+      if (j.status === 'draft' || j.status === 'retired' || j.noindex) continue;
+      const titleStr = (j.seoTitle || j.metadata?.title || j.title || '').trim();
+      const descStr = (j.metadata?.description || j.description || '').trim();
+      const titleHit = titleStr.match(serpSpoilerRe);
+      if (titleHit) {
+        fail(`${relDir}/${jf} leaks zero-click SERP spoiler ("${titleHit[0]}") in title: "${titleStr}"`);
+      }
+      const descHit = descStr.match(serpSpoilerRe);
+      if (descHit) {
+        fail(`${relDir}/${jf} leaks zero-click SERP spoiler ("${descHit[0]}") in description: "${descStr}"`);
+      }
+    }
+  }
+
+  // Also enforce package seoTitle length <= 54 chars so package <title> tags never chop mid-word
+  const pkgCheckDir = path.join(rootDir, 'src/data/packages');
+  if (fs.existsSync(pkgCheckDir)) {
+    for (const pf of fs.readdirSync(pkgCheckDir).filter((x) => x.endsWith('.json'))) {
+      const pj = JSON.parse(fs.readFileSync(path.join(pkgCheckDir, pf), 'utf-8'));
+      const effTitle = (pj.seoTitle || pj.title || '').trim();
+      if (effTitle.length > 54) {
+        fail(`src/data/packages/${pf} seoTitle/title exceeds 54 chars (${effTitle.length}): "${effTitle}"`);
+      }
+    }
+  }
+
+  const appTsxFiles = walkFiles(path.join(rootDir, 'src/app'), '.tsx');
+  for (const f of appTsxFiles) {
+    const rel = path.relative(rootDir, f).replace(/\\/g, '/');
+    if (rel.startsWith('src/app/trade-portal/') || rel.includes('/admin/')) continue;
+    const c = fs.readFileSync(f, 'utf-8');
+    const metaMatch = c.match(/export const metadata[\s\S]*?\n\};/);
+    if (!metaMatch) continue;
+    const block = metaMatch[0];
+    if (/index:\s*false/.test(block)) continue;
+
+    const tm = block.match(/title:\s*(?:\{\s*absolute:\s*)?(?:"([^"]+)"|'([^']+)')/);
+    const dm = block.match(/description:\s*(?:"([^"]+)"|'([^']+)')/);
+    const tStr = (tm && (tm[1] || tm[2])) || '';
+    const dStr = (dm && (dm[1] || dm[2])) || '';
+    const tHit = tStr.match(serpSpoilerRe);
+    if (tHit) {
+      fail(`${rel} leaks zero-click SERP spoiler ("${tHit[0]}") in metadata.title: "${tStr}"`);
+    }
+    const dHit = dStr.match(serpSpoilerRe);
+    if (dHit) {
+      fail(`${rel} leaks zero-click SERP spoiler ("${dHit[0]}") in metadata.description: "${dStr}"`);
+    }
+  }
+
+  if (gate13Ok) {
+    reportPass('Zero SERP price, tip, yardage, or month-range spoilers across all live TSX and JSON titles & meta descriptions');
+  }
+}
+
 console.log('\n========================================');
 console.log(`Pre-Flight Check Complete.`);
 console.log(`Errors: ${errorCount} | Warnings: ${warningCount}`);

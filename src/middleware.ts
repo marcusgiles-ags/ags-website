@@ -3,6 +3,19 @@ import type { NextRequest } from 'next/server';
 
 const BRAND_GUIDELINES_KEY = 'ags2026';
 
+// Held-back Australian competitor comparison drafts: serve explicit 410 Gone + X-Robots-Tag
+// so Google purges stale previously-indexed URLs (e.g. golfing-getaways, golf-explorer) rapidly.
+const HELD_BACK_DRAFT_RE =
+  /^\/(?:blog\/asia-golf-specialists-vs-|compare\/)(?:ata-holidays|golf-explorer|golfing-getaways|the-golf-travel-agency)\/?$/i;
+
+// Clean dark-social / bio vanity slugs -> 1-hop UTM-tagged homepage redirect
+const SOCIAL_VANITY_DESTINATIONS: Record<string, string> = {
+  '/ig': '/?utm_source=instagram&utm_medium=social&utm_campaign=ig_bio_2027',
+  '/fb': '/?utm_source=facebook&utm_medium=social&utm_campaign=fb_page_2027',
+  '/linkedin': '/?utm_source=linkedin&utm_medium=social&utm_campaign=marcus_linkedin_2027',
+  '/ausgolf': '/?utm_source=reddit_ausgolf&utm_medium=social&utm_campaign=ausgolf_community_2027',
+};
+
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const rawHost = (
@@ -36,6 +49,30 @@ export function middleware(request: NextRequest) {
     });
   }
 
+  // 1b. Return explicit HTTP 410 Gone for unpublished competitor comparison drafts
+  if (HELD_BACK_DRAFT_RE.test(pathname)) {
+    return new NextResponse('410 Gone — Article unpublished.', {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
+  }
+
+  // 1c. Social vanity bio shortlinks (/ig, /fb, /linkedin, /ausgolf)
+  const cleanVanityKey = pathname.toLowerCase().replace(/\/$/, '');
+  if (SOCIAL_VANITY_DESTINATIONS[cleanVanityKey]) {
+    const origin =
+      rawHost === 'asiagolfspecialists.com'
+        ? 'https://www.asiagolfspecialists.com'
+        : request.nextUrl.origin;
+    const res = NextResponse.redirect(`${origin}${SOCIAL_VANITY_DESTINATIONS[cleanVanityKey]}`, 307);
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
+  }
+
   // 2. Collapse non-www + uppercase + missing-trailing-slash into a single 1-hop 308 redirect
   const isBareProdDomain = rawHost === 'asiagolfspecialists.com';
   const isFileOrInternal =
@@ -52,7 +89,9 @@ export function middleware(request: NextRequest) {
       const targetOrigin = isBareProdDomain
         ? 'https://www.asiagolfspecialists.com'
         : request.nextUrl.origin;
-      return NextResponse.redirect(`${targetOrigin}${canonicalPath}${search}`, 308);
+      const res = NextResponse.redirect(`${targetOrigin}${canonicalPath}${search}`, 308);
+      res.headers.set('Link', `<https://www.asiagolfspecialists.com${canonicalPath}>; rel="canonical"`);
+      return res;
     }
   } else if (isBareProdDomain && !pathname.startsWith('/api')) {
     return NextResponse.redirect(

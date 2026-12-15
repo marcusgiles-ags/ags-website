@@ -9,15 +9,15 @@ import path from 'path';
 
 export const metadata = {
  title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
- description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
- keywords: "Cambodia golf tours, Siem Reap golf, Angkor Golf Resort, Cambodia hub",
+ description: "Compare 2026/27 Cambodia luxury golf tours across Siem Reap & Phnom Penh—Sir Nick Faldo layouts, Raffles & Rosewood stays, Angkor dawn access & AUD tiers.",
+ keywords: "Cambodia golf tours, Cambodia golf packages, Siem Reap golf, Angkor Golf Resort, Phnom Penh Vattanac golf",
  alternates: {
    canonical: "https://www.asiagolfspecialists.com/destinations/cambodia/",
  },
     openGraph: {
         type: "website",
         title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
-        description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
+        description: "Compare 2026/27 Cambodia luxury golf tours across Siem Reap & Phnom Penh—Sir Nick Faldo layouts, Raffles & Rosewood stays, Angkor dawn access & AUD tiers.",
         url: "https://www.asiagolfspecialists.com/destinations/cambodia/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Luxury Cambodia Golf Tours 2026/27 | AGS Ultimate Hub" },
-        description: "2026/27 Cambodia luxury golf tours from $2,140 AUD ($1,390 USD) pp. Play Angkor Golf Resort & Vattanac with Raffles stays, Angkor Wat dawn tours & private vans.",
+        description: "Compare 2026/27 Cambodia luxury golf tours across Siem Reap & Phnom Penh—Sir Nick Faldo layouts, Raffles & Rosewood stays, Angkor dawn access & AUD tiers.",
         images: ["https://www.asiagolfspecialists.com/images/destinations/cambodia/hero/cambodia-angkor-wat-majestic-hero.webp"],
     },
 };
@@ -313,6 +313,9 @@ export default function CambodiaHub() {
         </tbody>
       </table>
     </div>
+    <p style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>
+      <strong>More Bespoke Cambodia Sanctuary Packages:</strong> Explore our <Link href="/packages/amansara-angkor-vip-expedition/" style={{ color: "#D4AF37", textDecoration: "underline" }}>5-Day Amansara Angkor Ultra-Luxury Golf Expedition</Link>, <Link href="/packages/siem-reap-boutique-retreat-golf/" style={{ color: "#D4AF37", textDecoration: "underline" }}>Siem Reap Jaya House Boutique Golf &amp; Spa Retreat</Link>, and <Link href="/packages/song-saa-private-island-golf-retreat/" style={{ color: "#D4AF37", textDecoration: "underline" }}>9-Day Angkor Golf &amp; Song Saa Private Island Escape</Link>.
+    </p>
   </div>
  </div>
 }>

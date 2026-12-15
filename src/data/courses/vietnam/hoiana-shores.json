@@ -7,7 +7,7 @@
   "metadata": {
     "title": "Hoiana Shores Golf Club Review & 2026/27 Green Fees | AGS",
     "titleIsAbsolute": true,
-    "description": "Honest 2026/27 Hoiana Shores Golf Club review by Marcus Giles: Robert Trent Jones Jr. Par 71 coastal links, 6,554-yd Blue Tees, green fees & tee times.",
+    "description": "Expat review of Hoiana Shores Golf Club near Hoi An: RTJ II coastal links verdict, afternoon wind traps, AUD stay-and-play tiers & priority morning times.",
     "keywords": [
       "Hoiana Shores Golf Club",
       "Robert Trent Jones Jr Vietnam",
@@ -116,8 +116,8 @@
     "label": "Head-to-Head Comparison: Hoiana Shores vs. Ba Na Hills (2026/27)"
   },
   "decisionTables": {
-    "costHeading": "Hoiana Shores Golf Club 2026/27 Group Pricing (4 / 8 / 12 Golfers)",
-    "costIntro": "Quoted in USD (international benchmark) with approximate AUD conversions for Australian touring groups. Covers championship green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers (excludes customary $20–$25 USD / approx. ~$31–$38 AUD post-round cash caddie tip).",
+    "costHeading": "Hoiana Shores Golf Club 2026/27 Group Pricing (4 / 8 / 12 / 16 Golfers)",
+    "costIntro": "Land-only benchmarks in USD with approximate AUD conversions for Australian touring groups (international flights excluded). Covers championship green fee, mandatory 1-on-1 caddie fee, shared cart, and luxury private touring vehicle transfers (excludes customary $20–$25 USD / approx. ~$31–$38 AUD post-round cash caddie tip).",
     "costRows": [
       {
         "groupSize": "4-Ball (4 Golfers)",
@@ -142,6 +142,14 @@
         "stayPlayUsd": "From $1,485 USD pp",
         "stayPlayAudNote": "(approx. ~$2,290 AUD twin-share)",
         "includedHighlights": "Three consecutive morning tee times, optional 36-hole replay scheduling, clubhouse dining & full touring logistics (-10% pp)"
+      },
+      {
+        "groupSize": "16-Golfer Society Tournament",
+        "roundBandUsd": "$170 – $245 USD pp",
+        "roundBandAudNote": "(approx. ~$262 – $378 AUD)",
+        "stayPlayUsd": "From $1,420 USD pp",
+        "stayPlayAudNote": "(approx. ~$2,185 AUD twin-share)",
+        "includedHighlights": "Four locked early-morning tee blocks before East Sea winds rise, 2x luxury private touring vehicles + dedicated airport golf-bag van & Ryder Cup scoring (-13% pp)"
       }
     ],
     "playabilityHeading": "Hoiana Shores Links Playability & Coastal Wind Strategy",

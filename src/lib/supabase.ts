@@ -147,6 +147,96 @@ export function toIsoCountryCode(raw?: string | null): string | null {
   return null;
 }
 
+export interface LeadScoreInput {
+  inquiryType: 'quote' | 'guide' | 'general' | 'tournament';
+  isB2BTradeHold?: boolean;
+  groupSize?: number | string | null;
+  hotelTier?: string | null;
+  nationalityIso?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  message?: string | null;
+  utmSource?: string | null;
+  refCode?: string | null;
+  dwellSeconds?: number | null;
+}
+
+/**
+ * Deterministic 1..100 lead scoring engine for web_inquiries.lead_score.
+ * Prioritizes multi-flight groups (8-16+ golfers), 5-star/villa tiers, core
+ * AU/NZ/SG/GB/US markets, AI-search referrals (ChatGPT/Perplexity/Claude),
+ * and B2B wholesale holds so high-LTV enquiries never save with score 0.
+ */
+export function computeLeadScore(input: LeadScoreInput): number {
+  let score = 0;
+
+  // 1. Base intent weight
+  if (input.isB2BTradeHold) {
+    score += 35;
+  } else if (input.inquiryType === 'quote') {
+    score += 25;
+  } else if (input.inquiryType === 'tournament') {
+    score += 22;
+  } else if (input.inquiryType === 'general') {
+    score += 15;
+  } else {
+    score += 12; // guide download
+  }
+
+  // 2. Group size weight (largest GMV multiplier)
+  const pax = input.groupSize !== undefined && input.groupSize !== null
+    ? parseGroupSizeInt(input.groupSize, 1)
+    : 1;
+  if (pax >= 16) score += 30;
+  else if (pax >= 12) score += 25;
+  else if (pax >= 8) score += 18;
+  else if (pax >= 4) score += 10;
+  else if (pax >= 2) score += 5;
+
+  // 3. Accommodation / budget tier weight
+  const tier = (input.hotelTier || '').toLowerCase();
+  if (/villa|5-star|luxury|aman|four seasons|capella|ultra/i.test(tier)) {
+    score += 15;
+  } else if (/boutique|heritage/i.test(tier)) {
+    score += 10;
+  } else if (/4-star|premium/i.test(tier)) {
+    score += 6;
+  }
+
+  // 4. Core source market weight (AU, NZ, SG, GB, US, HK, CA)
+  const iso = (input.nationalityIso || '').toUpperCase();
+  const phoneStr = (input.phone || '').trim();
+  const emailStr = (input.email || '').toLowerCase();
+  if (
+    ['AU', 'NZ', 'SG', 'GB', 'US', 'CA', 'HK', 'IE'].includes(iso) ||
+    /^\+(?:61|64|65|44|1|852)\b/.test(phoneStr) ||
+    /\.(?:com\.au|co\.nz|com\.sg|co\.uk)$/.test(emailStr)
+  ) {
+    score += 10;
+  }
+
+  // 5. Contact & brief completeness
+  if (phoneStr.replace(/[^0-9]/g, '').length >= 7) {
+    score += 8;
+  }
+  const cleanMsg = (input.message || '').trim();
+  if (cleanMsg.length >= 25 && cleanMsg !== 'Guide Request') {
+    score += 7;
+  }
+
+  // 6. High-converting attribution (AI engines, Trade Partner ref, or 60s+ engagement)
+  const src = `${input.utmSource || ''} ${cleanMsg}`.toLowerCase();
+  if (
+    Boolean(input.refCode) ||
+    /chatgpt|openai|perplexity|claude|gemini|copilot|bing/i.test(src) ||
+    (typeof input.dwellSeconds === 'number' && input.dwellSeconds >= 60)
+  ) {
+    score += 10;
+  }
+
+  return Math.min(100, Math.max(1, Math.round(score)));
+}
+
 // ─────────────────────────────────────────────────────────────
 // Current policy version — bump on every Privacy Policy update
 // Format: "vMAJOR.MINOR-REGULATION-YEAR"

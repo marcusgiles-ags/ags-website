@@ -6,7 +6,7 @@ import { buildOrganizationIdRef } from "@/lib/schema";
 
 export const metadata: Metadata = {
     title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
-    description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
+    description: "Compare 14 bespoke 2026/27 luxury golf tours across Vietnam, Thailand & Cambodia—championship morning tee blocks, private villas & AUD group trip breakdowns.",
     keywords: [
         "luxury golf tours asia",
         "golf tours Southeast Asia",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
-        description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
+        description: "Compare 14 bespoke 2026/27 luxury golf tours across Vietnam, Thailand & Cambodia—championship morning tee blocks, private villas & AUD group trip breakdowns.",
         url: "https://www.asiagolfspecialists.com/tours/",
         siteName: "Asia Golf Specialists",
         images: [{
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: { absolute: "Luxury Golf Tours Southeast Asia (2026/27) | AGS" },
-        description: "14 bespoke 2026/27 luxury golf tours in Vietnam, Thailand & Cambodia from $1,380 AUD ($890 USD) pp. Championship courses, 5-star stays & Aussie expat hosts.",
+        description: "Compare 14 bespoke 2026/27 luxury golf tours across Vietnam, Thailand & Cambodia—championship morning tee blocks, private villas & AUD group trip breakdowns.",
         images: ["https://www.asiagolfspecialists.com/images/homepage/hero-slider/vietnam-coastal-golf-course-hoiana-shores-aerial-beachside.jpg"],
     },
 };

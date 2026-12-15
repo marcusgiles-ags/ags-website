@@ -111,6 +111,7 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
 
           {course.decisionTables?.costRows?.[0] && (
             <div
+              data-nosnippet
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -292,7 +293,7 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
               <p style={{ color: "rgba(248, 250, 252, 0.78)", fontSize: "1rem", lineHeight: 1.7, maxWidth: "820px", marginBottom: "1.5rem" }}>
                 {course.decisionTables.costIntro}
               </p>
-              <div style={{ overflowX: "auto", borderRadius: "8px", border: "1px solid rgba(212, 175, 55, 0.25)", backgroundColor: "rgba(5, 11, 26, 0.75)" }}>
+              <div data-nosnippet style={{ overflowX: "auto", borderRadius: "8px", border: "1px solid rgba(212, 175, 55, 0.25)", backgroundColor: "rgba(5, 11, 26, 0.75)" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.94rem", textAlign: "left" }}>
                   <thead>
                     <tr style={{ backgroundColor: "rgba(212, 175, 55, 0.1)", color: "#D4AF37" }}>

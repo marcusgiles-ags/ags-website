@@ -321,6 +321,21 @@ const nextConfig: NextConfig = {
         destination: "/blog/7-day-vietnam-golf-itinerary/",
         permanent: true,
       },
+      {
+        source: "/blog/7-day-vietnam-golf-itinerary-central-coast",
+        destination: "/blog/7-day-vietnam-golf-itinerary/",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-time-golf-vietnam/",
+        destination: "/blog/best-time-to-golf-in-vietnam/",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-time-golf-vietnam",
+        destination: "/blog/best-time-to-golf-in-vietnam/",
+        permanent: true,
+      },
       // Permanent (308) redirects for 6 legacy /tours/ slugs uncovered in Ahrefs 404 audit
       {
         source: "/tours/bangkok-hua-hin/",

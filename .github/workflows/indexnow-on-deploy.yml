@@ -1,0 +1,27 @@
+name: Post-Deploy IndexNow Ping (Bing, ChatGPT & Perplexity)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wait 90s for Vercel production build & sitemap propagation
+        run: sleep 90
+
+      - name: Submit priority changed URLs + full sitemap & llms-full.txt to IndexNow
+        run: |
+          node scripts/ping-indexnow.mjs --changed-only
+          node scripts/ping-indexnow.mjs

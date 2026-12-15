@@ -335,8 +335,8 @@ export default function QuoteForm() {
           minHeight: '100vh',
           display: 'flex',
           alignItems: 'flex-start',
-          paddingTop: 'clamp(5.75rem, 9vw, 7.25rem)',
-          paddingBottom: '4rem',
+          paddingTop: 'clamp(4.6rem, 7vw, 6.25rem)',
+          paddingBottom: '3rem',
           backgroundColor: '#0A1C3C',
         }}
       >
@@ -344,37 +344,40 @@ export default function QuoteForm() {
           <div
             style={{
               backgroundColor: 'rgba(5, 11, 26, 0.78)',
-              padding: 'clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem)',
+              padding: 'clamp(1.15rem, 3.2vw, 2.25rem) clamp(1.05rem, 3.5vw, 2.25rem)',
               borderRadius: '16px',
               border: '1px solid rgba(212, 175, 55, 0.24)',
               boxShadow: '0 24px 55px rgba(0,0,0,0.48)',
               backdropFilter: 'blur(10px)',
             }}
           >
-            <div className="text-center" style={{ marginBottom: '1.75rem' }}>
+            <div className="text-center" style={{ marginBottom: '1.15rem' }}>
               <span
                 style={{
                   display: 'inline-block',
                   color: '#D4AF37',
-                  fontSize: '0.72rem',
+                  fontSize: '0.7rem',
                   fontWeight: 700,
-                  letterSpacing: '0.16em',
+                  letterSpacing: '0.14em',
                   textTransform: 'uppercase',
-                  marginBottom: '0.5rem',
+                  marginBottom: '0.35rem',
                 }}
               >
                 60-Second Brief &bull; 24-Hour Proposal &bull; Australian Team in Da Nang
               </span>
-              <h1 style={{ fontSize: 'clamp(1.95rem, 4.5vw, 2.65rem)', marginBottom: '0.6rem', color: 'white', lineHeight: 1.12 }}>
+              <h1 style={{ fontSize: 'clamp(1.75rem, 4.2vw, 2.45rem)', marginBottom: '0.45rem', color: 'white', lineHeight: 1.12 }}>
                 Design Your <span style={{ color: '#D4AF37' }}>Escape.</span>
               </h1>
               <p
-                style={{ opacity: 0.85, color: 'white', fontSize: '0.96rem', lineHeight: 1.55, margin: 0 }}
+                style={{ opacity: 0.85, color: 'white', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 0.5rem 0' }}
                 itemProp="description"
                 id="exec-summary"
               >
                 Direct tee times, 5-star stays &amp; luxury private touring vehicles curated on the ground by Founder Marcus Giles — zero middleman markups.
               </p>
+              <div style={{ fontSize: '0.75rem', color: 'rgba(212, 175, 55, 0.9)', fontWeight: 600 }}>
+                ★ Trusted by 4–24 Golfer Aussie Club Groups &bull; Direct Hoi An &amp; Da Nang HQ
+              </div>
             </div>
 
             {configuredBrief && (
@@ -405,7 +408,7 @@ export default function QuoteForm() {
               </div>
             )}
 
-            <form onSubmit={submitLead} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <form onSubmit={submitLead} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
               {errorMsg && (
                 <div
                   role="alert"
@@ -440,7 +443,7 @@ export default function QuoteForm() {
               {/* Step 1A: Destination Pills */}
               <div>
                 <label style={labelStyle}>1. Destination</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.4rem' }}>
                   {DESTINATION_OPTIONS.map(dest => {
                     const active = formData.destination === dest;
                     return (
@@ -452,12 +455,12 @@ export default function QuoteForm() {
                           setFormData(prev => ({ ...prev, destination: dest }));
                         }}
                         style={{
-                          padding: '0.65rem 0.5rem',
+                          padding: '0.55rem 0.25rem',
                           borderRadius: '7px',
                           backgroundColor: active ? '#D4AF37' : 'rgba(255, 255, 255, 0.04)',
                           color: active ? '#020617' : '#F8FAFC',
                           border: active ? '1px solid #D4AF37' : '1px solid rgba(255, 255, 255, 0.14)',
-                          fontSize: '0.86rem',
+                          fontSize: 'clamp(0.74rem, 2.3vw, 0.85rem)',
                           fontWeight: 700,
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
@@ -473,7 +476,7 @@ export default function QuoteForm() {
               {/* Step 1B: Group Size Pills */}
               <div>
                 <label style={labelStyle}>2. Traveling Group Size</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: '0.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '0.35rem' }}>
                   {GROUP_SIZE_OPTIONS.map(opt => {
                     const active = formData.groupSize === opt.value;
                     return (
@@ -485,12 +488,12 @@ export default function QuoteForm() {
                           setFormData(prev => ({ ...prev, groupSize: opt.value }));
                         }}
                         style={{
-                          padding: '0.65rem 0.45rem',
+                          padding: '0.55rem 0.2rem',
                           borderRadius: '7px',
                           backgroundColor: active ? '#D4AF37' : 'rgba(255, 255, 255, 0.04)',
                           color: active ? '#020617' : '#F8FAFC',
                           border: active ? '1px solid #D4AF37' : '1px solid rgba(255, 255, 255, 0.14)',
-                          fontSize: '0.84rem',
+                          fontSize: 'clamp(0.72rem, 2.2vw, 0.83rem)',
                           fontWeight: 700,
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
