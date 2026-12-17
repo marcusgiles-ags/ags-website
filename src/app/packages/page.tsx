@@ -33,11 +33,15 @@ export const metadata = {
 const COUNTRIES = ['Vietnam', 'Thailand', 'Cambodia'] as const;
 type Country = typeof COUNTRIES[number];
 
-const countryData: Record<Country, { brief: string; link: string; anchor: string }> = {
+const countryData: Record<Country, { brief: string; link: string; anchor: string; regionalGuide?: { href: string; label: string } }> = {
   "Vietnam": {
     anchor: "vietnam",
     link: "/destinations/vietnam/",
-    brief: "From the world-class coastal links corridor of Da Nang and Hoi An to the mountain amphitheaters of Hanoi and the rugged dunes of The Bluffs Ho Tram, our 11 Vietnam itineraries pair championship layouts with handpicked 5-star sanctuaries."
+    brief: "From the world-class coastal links corridor of Da Nang and Hoi An to the mountain amphitheaters of Hanoi and the rugged dunes of The Bluffs Ho Tram, our 11 Vietnam itineraries pair championship layouts with handpicked 5-star sanctuaries.",
+    regionalGuide: {
+      href: "/destinations/vietnam/da-nang-hoi-an-golf-packages/",
+      label: "Compare All 6 Da Nang & Hoi An Golf Packages Side-by-Side (2026/27 Guide) →"
+    }
   },
   "Thailand": {
     anchor: "thailand",
@@ -287,6 +291,13 @@ export default function PackageDirectory() {
                   <p style={{ color: 'rgba(248, 250, 252, 0.8)', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '900px', marginTop: '0.75rem', marginBottom: 0 }}>
                     {info.brief}
                   </p>
+                  {info.regionalGuide && (
+                    <p style={{ marginTop: '0.6rem', marginBottom: 0, fontSize: '0.95rem' }}>
+                      <Link href={info.regionalGuide.href} style={{ color: '#D4AF37', textDecoration: 'underline', fontWeight: 600 }}>
+                        {info.regionalGuide.label}
+                      </Link>
+                    </p>
+                  )}
                 </div>
 
                 <Link

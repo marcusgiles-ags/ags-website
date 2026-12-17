@@ -87,8 +87,8 @@ export default function ThailandHub() {
  </div>
  <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '800px', paddingTop: '15vh' }}>
  <span style={{ color: '#D4AF37', letterSpacing: '0.25em', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '1.5rem', display: 'block', fontWeight: 600 }}>The AGS Collection</span>
- <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.5rem, 6vw, 5rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.1, fontWeight: 700 }}>
- Luxury Golf Tours<br /><span style={{ color: "#D4AF37", fontStyle: "italic" }}>in Thailand 2026/27</span>
+ <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.15rem, 5.4vw, 4.65rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.12, fontWeight: 700 }}>
+ Thailand Golf Holidays &amp;<br /><span style={{ color: "#D4AF37", fontStyle: "italic" }}>All-Inclusive Packages 2026/27</span>
  </h1>
  <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }} itemProp="description" id="exec-summary">
  Bespoke 2026/27 Thailand golf holidays and all-inclusive stay-and-play resort packages across Bangkok, Hua Hin, Phuket &amp; Chiang Mai—direct 8–9.5 hr flights from Australia, guaranteed morning tee blocks, 1:1 caddies, and luxury private touring vehicles.

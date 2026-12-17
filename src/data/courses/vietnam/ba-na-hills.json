@@ -27,28 +27,28 @@
   "images": [
     {
       "src": "/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-da-nang-vietnam-1.webp",
-      "alt": "ba-na-hills photo 1",
-      "caption": "Gallery image 1"
+      "alt": "Ba Na Hills Golf Club elevated mountain tee box overlooking forested Truong Son valleys near Da Nang, Vietnam",
+      "caption": "Elevated Truong Son mountain tee shot — Luke Donald championship routing"
     },
     {
       "src": "/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-mountain-course-2.webp",
-      "alt": "ba-na-hills photo 2",
-      "caption": "Gallery image 2"
+      "alt": "Ba Na Hills Golf Club SeaIsle Paspalum fairway and dramatic mountain bunker complexes in Da Nang",
+      "caption": "Sculpted valley corridors & crisp white bunkering 5–8°C cooler than the coast"
     },
     {
       "src": "/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-luke-donald-design-3.webp",
-      "alt": "ba-na-hills photo 3",
-      "caption": "Gallery image 3"
+      "alt": "Luke Donald signature downhill par-3 green protected by mountain stream and bunkers at Ba Na Hills Golf Club",
+      "caption": "Signature downhill par-3 amphitheater — Luke Donald / IMG design"
     },
     {
       "src": "/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-night-golf-4.webp",
-      "alt": "ba-na-hills photo 4",
-      "caption": "Gallery image 4"
+      "alt": "Ba Na Hills Golf Club full 18-hole LED floodlit night golf fairway and lake reflection in Da Nang",
+      "caption": "Twilight-to-LED floodlit back nine — Southeast Asia's premier night golf experience"
     },
     {
       "src": "/images/courses/vietnam/ba-na-hills/ba-na-hills-golf-club-vietnam-championship-5.webp",
-      "alt": "ba-na-hills photo 5",
-      "caption": "Gallery image 5"
+      "alt": "Ba Na Hills Golf Club championship 18th green and modern mountain clubhouse west of Da Nang",
+      "caption": "Water-framed closing stretch & IMG championship clubhouse terrace"
     }
   ],
   "specs": [
@@ -166,6 +166,27 @@
         "factor": "Transfer & Circuit Pairing",
         "recommendation": "30–35 min Da Nang / 50 min Hoi An",
         "tacticalNote": "Pair with coastal links Hoiana Shores and BRG Da Nang (Norman) so your group experiences contrasting mountain valley and seaside duneland."
+      }
+    ]
+  },
+  "golferDebriefs": {
+    "heading": "Ba Na Hills Golf Club Reviews: Visiting Australian Golfer Debriefs",
+    "intro": "Synthesized from post-round debriefs across our Australian 4-ball, 8-golfer, and 16-golfer Central Coast touring groups—covering tee selection, elevation clubbing, and twilight floodlight pacing:",
+    "items": [
+      {
+        "groupProfile": "Low-Handicap Matchplay Groups",
+        "teeAndHandicap": "Blue Tees (6,609 yds) • Scratch to 9 HCP",
+        "verdict": "Single-figure Australian players consistently rate Luke Donald's elevation drops and tucked SeaIsle Paspalum pin positions as the purest iron-play examination in Da Nang. Club down 1 to 1.5 clubs on the dramatic downhill front-nine par 3s, and resist the 7,858-yard Black tips unless playing tournament scratch."
+      },
+      {
+        "groupProfile": "Mid-Handicap Club & Society Tours",
+        "teeAndHandicap": "White Tees (6,022 yds) • 10 to 22 HCP",
+        "verdict": "With virtually zero coastal wind in the sheltered Truong Son foothills and temperatures 5–8°C cooler than seaside links, mid-handicappers post their best Stableford scores of the week here. Wide valley landing zones forgive slight driver misses while caddies nail the subtle mountain-grain break toward the valley floor."
+      },
+      {
+        "groupProfile": "2:30 PM Twilight-to-LED Night Golf Consensus",
+        "teeAndHandicap": "Full 18-Hole LED Floodlighting • All Groups",
+        "verdict": "Over 85% of returning AGS groups rank the 2:30 PM twilight slot as their standout memory in Vietnam—playing holes 1–9 in crisp golden mountain sunlight before high-mast stadium LEDs illuminate the water-laced back nine with zero glare or lost-ball frustration."
       }
     ]
   },

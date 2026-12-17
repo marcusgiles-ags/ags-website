@@ -51,6 +51,8 @@ const SAMPLE_ROUTES = [
   { path: '/destinations/vietnam/course-conditions/', label: 'Vietnam Course Conditions' },
 
   // The exact URL flagged by GSC Review Snippets + another destination article
+  { path: '/destinations/thailand/', label: 'Thailand Destination Hub' },
+  { path: '/destinations/vietnam/da-nang-hoi-an-golf-packages/', label: 'Da Nang & Hoi An Packages Hub' },
   { path: '/destinations/vietnam/true-cost-golf-vietnam-2026-da-nang-pricing-guide/', label: 'GSC Flagged Article (True Cost)' },
   { path: '/destinations/vietnam/planning-12-man-golf-trip-vietnam-logistics-caddies-costs-2026/', label: '12-Man Vietnam Guide' },
 

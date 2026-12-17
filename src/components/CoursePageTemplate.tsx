@@ -522,6 +522,88 @@ export default function CoursePageTemplate({ course }: { course: CourseData }) {
         </section>
       ) : null}
 
+      {/* Visiting Australian Golfer Play-Test Debriefs (Visible Reviews & Handicap Notes) */}
+      {course.golferDebriefs && course.golferDebriefs.items.length > 0 && (
+        <section
+          className="section"
+          style={{
+            background: "rgba(5, 11, 26, 0.88)",
+            padding: "4rem 1.5rem",
+            borderBottom: "1px solid rgba(212, 175, 55, 0.14)",
+          }}
+        >
+          <div className="container" style={{ maxWidth: "1020px", margin: "0 auto" }}>
+            <div style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto 2.25rem" }}>
+              <span
+                style={{
+                  color: "#D4AF37",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  fontWeight: 700,
+                  display: "block",
+                  marginBottom: "0.55rem",
+                }}
+              >
+                On-Ground Tour Feedback &amp; Handicap Playability
+              </span>
+              <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.35rem)", color: "#F8FAFC", marginBottom: "0.85rem" }}>
+                {course.golferDebriefs.heading}
+              </h2>
+              <p style={{ color: "rgba(248, 250, 252, 0.76)", fontSize: "1rem", lineHeight: 1.7 }}>
+                {course.golferDebriefs.intro}
+              </p>
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                gap: "1.5rem",
+              }}
+            >
+              {course.golferDebriefs.items.map((item) => (
+                <article
+                  key={item.groupProfile}
+                  style={{
+                    backgroundColor: "rgba(2, 6, 23, 0.78)",
+                    border: "1px solid rgba(212, 175, 55, 0.24)",
+                    borderRadius: "8px",
+                    padding: "1.5rem",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: "0.74rem",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.12em",
+                      color: "#D4AF37",
+                      fontWeight: 700,
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {item.teeAndHandicap}
+                  </div>
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-primary-serif)",
+                      fontSize: "1.2rem",
+                      color: "#F8FAFC",
+                      marginBottom: "0.75rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {item.groupProfile}
+                  </h3>
+                  <p style={{ color: "rgba(248, 250, 252, 0.82)", fontSize: "0.95rem", lineHeight: 1.7, margin: 0 }}>
+                    {item.verdict}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Curatorial Evaluation */}
       <CuratorScorecard
         itemType="GolfCourse"

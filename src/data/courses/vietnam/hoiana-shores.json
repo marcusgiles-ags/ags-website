@@ -176,6 +176,27 @@
       }
     ]
   },
+  "golferDebriefs": {
+    "heading": "Hoiana Shores Golf Club Reviews: Visiting Australian Golfer Debriefs",
+    "intro": "Compiled from on-ground play-test debriefs with Australian club groups, Melbourne Sandbelt members, and 12-to-16 golfer society tours hosted out of Hoi An and An Bang Beach:",
+    "items": [
+      {
+        "groupProfile": "Sandbelt & Coastal Links Purists",
+        "teeAndHandicap": "Blue Tees (6,554 yds, Par 71) • Scratch to 10 HCP",
+        "verdict": "Golfers accustomed to Royal Melbourne, Barnbougle, and NSW coastal links immediately praise Robert Trent Jones Jr.'s firm Zeon Zoysia aprons and zero-rough sand-waste framing. Holes 15–18 hugging the East Sea shoreline rival any modern closing stretch in Asia-Pacific—especially when keeping knockdown mid-irons beneath a 15-knot crosswind."
+      },
+      {
+        "groupProfile": "Club Touring Groups & Mixed Fourballs",
+        "teeAndHandicap": "White Tees (~6,000 yds) & Red (5,250 yds) • 11 to 26 HCP",
+        "verdict": "Despite its #1 Vietnam championship pedigree, visiting mid-handicappers find Hoiana Shores surprisingly playable because wide dune corridors eliminate lost balls in tropical jungle. Using the putter ('Texas wedge') from 25 yards off the green—guided by Hoiana's elite caddie corps—saves 4 to 6 strokes per round."
+      },
+      {
+        "groupProfile": "Morning vs. Afternoon Tee-Time Verdict",
+        "teeAndHandicap": "07:30–08:30 AM Priority Window • 15–20 Min from Hoi An",
+        "verdict": "Groups who play our locked 07:30–08:15 AM tee blocks finish the exposed coastal closing stretch before midday East Sea gusts peak at 18–22 knots, returning to their An Bang Beach pool villas by 12:45 PM. Two-round groups routinely request Hoiana Shores as both their opening benchmark and final trophy round."
+      }
+    ]
+  },
   "scorecard": {
     "itemName": "Hoiana Shores Golf Club",
     "itemImage": "https://www.asiagolfspecialists.com/images/courses/vietnam/hoiana-shores/hoiana-shores-golf-club-dunes-hoi-an-4.webp",

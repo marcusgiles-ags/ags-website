@@ -66,12 +66,15 @@ export default function VietnamCourses() {
                     <h1 style={{ fontFamily: 'var(--font-primary-serif)', fontSize: 'clamp(3.5rem, 6vw, 5rem)', marginBottom: '1.5rem', color: '#F8FAFC', lineHeight: 1.1, fontWeight: 700 }}>
                         Vietnam's <span style={{ color: '#D4AF37', fontStyle: 'italic' }}>Championship Layouts</span>
                     </h1>
-                    <p style={{ fontSize: '1.25rem', color: 'rgba(248, 250, 252, 0.7)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }} itemProp="description" id="exec-summary">
-                        Explore our curated selection of championship layouts below.
+                    <p style={{ fontSize: '1.2rem', color: 'rgba(248, 250, 252, 0.78)', lineHeight: 1.6, margin: '0 auto', maxWidth: '800px' }} itemProp="description" id="exec-summary">
+                        Browse our complete directory of 28 verified Vietnam championship golf courses across Da Nang, Hoi An, Hanoi, and Ho Tram—with official Blue-Tee yardages, architects, and seasonal turf windows.
                     </p>
-    <div style={{ marginTop: '2rem', textAlign: 'center', position: 'relative', zIndex: 10 }}>
-        <Link href="/destinations/vietnam/course-conditions/" className="btn-secondary" style={{ display: 'inline-block', padding: '0.75rem 2rem', border: '1px solid var(--color-gold)', color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '0.9rem', backgroundColor: 'rgba(5,11,26,0.8)' }}>
-            View Live Course Conditions Report (Oct 2026)
+    <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', position: 'relative', zIndex: 10 }}>
+        <Link href="/blog/top-10-golf-courses-vietnam-2026/" className="btn-secondary" style={{ display: 'inline-block', padding: '0.75rem 1.75rem', border: '1px solid var(--color-gold)', color: '#020617', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '0.85rem', backgroundColor: 'var(--color-gold)' }}>
+            10 Best Golf Courses in Vietnam Ranked (2026/27) &rarr;
+        </Link>
+        <Link href="/destinations/vietnam/course-conditions/" className="btn-secondary" style={{ display: 'inline-block', padding: '0.75rem 1.75rem', border: '1px solid var(--color-gold)', color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '0.85rem', backgroundColor: 'rgba(5,11,26,0.8)' }}>
+            Live Course Conditions Report
         </Link>
     </div>
                 </div>

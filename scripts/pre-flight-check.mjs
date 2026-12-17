@@ -719,6 +719,36 @@ console.log('\n--- 12. Next-Gen Tour Lock, Hydration, Schema & LLMs Data Gate --
     }
   }
 
+  // 4b. Package Course Spec Parity Check (against courses-catalog.json)
+  const pkgCatalogPath = path.join(rootDir, 'src/data/courses-catalog.json');
+  const pkgDirPath = path.join(rootDir, 'src/data/packages');
+  if (fs.existsSync(pkgCatalogPath) && fs.existsSync(pkgDirPath)) {
+    const courseByUrl = new Map(
+      JSON.parse(fs.readFileSync(pkgCatalogPath, 'utf-8')).map((c) => [c.url, c])
+    );
+    for (const pkgFile of fs.readdirSync(pkgDirPath).filter((f) => f.endsWith('.json'))) {
+      const pkgData = JSON.parse(fs.readFileSync(path.join(pkgDirPath, pkgFile), 'utf-8'));
+      for (const venue of pkgData.featuredVenues || []) {
+        if (venue.type === 'course' && courseByUrl.has(venue.href)) {
+          const c = courseByUrl.get(venue.href);
+          const expectedHighlight = `Par ${c.par} • ${Number(c.courseLengthBlueTeesYards).toLocaleString('en-US')} Yards`;
+          if (venue.highlight !== expectedHighlight) {
+            fail(`src/data/packages/${pkgFile} featuredVenues[${c.slug}] highlight "${venue.highlight}" mismatches courses-catalog.json "${expectedHighlight}"`);
+          }
+        }
+      }
+      for (const day of pkgData.itinerary || []) {
+        if (day.courseHref && courseByUrl.has(day.courseHref) && day.imageCaption && /\(Par \d+[^)]*Yards[^)]*\)/.test(day.imageCaption)) {
+          const c = courseByUrl.get(day.courseHref);
+          const expectedCap = `(Par ${c.par}, ${Number(c.courseLengthBlueTeesYards).toLocaleString('en-US')} Yards)`;
+          if (!day.imageCaption.includes(expectedCap)) {
+            fail(`src/data/packages/${pkgFile} day ${day.day} imageCaption "${day.imageCaption}" mismatches courses-catalog.json "${expectedCap}"`);
+          }
+        }
+      }
+    }
+  }
+
   // 5. RootLayout & Review Snippets Governance Guard (prevents WRS <head> duplication & multiple AggregateRating GSC errors)
   const rootLayoutSrc = fs.readFileSync(path.join(rootDir, 'src/app/layout.tsx'), 'utf-8');
   const headMatch = rootLayoutSrc.match(/<head>[\s\S]*?<\/head>/i);

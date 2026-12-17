@@ -46,6 +46,18 @@ export interface CourseDecisionTables {
   playabilityRows: CoursePlayabilityRow[];
 }
 
+export interface CourseGolferDebriefItem {
+  groupProfile: string;
+  teeAndHandicap: string;
+  verdict: string;
+}
+
+export interface CourseGolferDebriefs {
+  heading: string;
+  intro: string;
+  items: CourseGolferDebriefItem[];
+}
+
 export interface CourseData {
   country: CourseCountry;
   countryName: string;
@@ -88,6 +100,7 @@ export interface CourseData {
   };
   curatorBriefHtml: string[];
   decisionTables?: CourseDecisionTables;
+  golferDebriefs?: CourseGolferDebriefs;
   reviewLink?: { label: string; href: string };
   scorecard: {
     itemName: string;
